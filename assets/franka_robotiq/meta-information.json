@@ -1,0 +1,18 @@
+{
+    "robots": [
+        {
+            "name": "Franka Panda with Robotiq 2F-85",
+            "type": "manipulator",
+            "manufacturer": "Franka Emika / Robotiq",
+            "xacro-generated": false,
+            "urdf": [
+                "urdf/franka_robotiq.urdf"
+            ],
+            "variant": "panda_link8 direct Robotiq mount, self-contained local meshes",
+            "source-link": "https://github.com/frankarobotics/franka_ros + https://github.com/ros-industrial/robotiq",
+            "id": null,
+            "dependencies": [],
+            "notes": "Self-contained URDF assembled from Franka Panda arm meshes and Robotiq 2F-85 meshes. The default fixed mount is panda_link8 -> robotiq_arg2f_base_link at identity; see mount_candidates.json for DROID frame consistency notes."
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+  "hand_joints": [
+    "ruihand_fz11",
+    "ruihand_fz12",
+    "ruihand_fz13",
+    "ruihand_fz14",
+    "ruihand_fz21",
+    "ruihand_fz22",
+    "ruihand_fz23",
+    "ruihand_fz24",
+    "ruihand_fz31",
+    "ruihand_fz32",
+    "ruihand_fz33",
+    "ruihand_fz34",
+    "ruihand_fz41",
+    "ruihand_fz42",
+    "ruihand_fz43",
+    "ruihand_fz44",
+    "ruihand_fz51",
+    "ruihand_fz52",
+    "ruihand_fz53",
+    "ruihand_fz54"
+  ],
+  "arm_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ]
+}

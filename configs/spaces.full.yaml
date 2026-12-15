@@ -1,0 +1,589 @@
+# ─────────────────────────────────────────────────────────────────────────
+# SPACES unified CLI config
+#
+# One YAML that captures the arguments for every `python -m spaces.<...>` tool.
+# Command-line arguments ALWAYS override what's here. Precedence, highest first:
+#
+#   1. explicit command-line args     (e.g. --device cpu)
+#   2. the module's section below      (e.g. "extrinsic.fit_extrinsic":)
+#   3. the "common" section below      (shared across every module)
+#   4. the argparse hard-coded default
+#
+# Discovery order (first existing file wins):
+#   --config PATH  >  $SPACES_CONFIG  >  ./spaces.yaml  >  configs/spaces.yaml
+#
+# Inner keys are the argparse `dest` names — the `--flag` with dashes turned to
+# underscores (e.g. `--output_dir` -> `output_dir`, `--fp16` -> `fp16`).
+#
+# The values below reproduce each tool's current hard-coded defaults, so running
+# with this file shipped as-is changes NO behaviour. Edit a value to change that
+# tool's default; put a value under `common` to change it for every tool at once.
+#
+# `~` at the start of a string value is expanded to your home directory.
+#
+# NOTE: genuinely per-invocation, required inputs are intentionally NOT listed
+# here (they have no meaningful global default) and must be passed on the CLI:
+#   - extrinsic.fit_extrinsic : --urdf --joints --intrinsics --masks_dir --output
+#   - fitting.fit_cei         : --episode_json (or rely on --input_dir below)
+#   - rendering.render_cei_episode : --episode_json
+#   - cei.functional_alignment: --org_path/--episode_json and --output
+#   - cei.trajectory_visualizer: --source_json
+# Machine-specific interpreters (`--python`, `--robogs_python`) are also omitted
+# so they keep defaulting to the interpreter running the tool (sys.executable).
+# ─────────────────────────────────────────────────────────────────────────
+
+# Applied to EVERY module that has a matching argument. A module's own section
+# overrides anything here. Add keys to change a setting fleet-wide.
+common:
+  device: cuda
+  source: franka_robotiq
+  target: franka_leap
+  sam3_checkpoint: ~/.cache/modelscope/hub/models/facebook/sam3/sam3.pt
+  prompts: ["robotic arm"]      # spaces.masking.obtain_mask (list)
+  sam3_prompt: robotic arm      # spaces.pipeline.stream (string)
+
+
+# ── DROID -> CEI conversion ────────────────────────────────────────────────
+dataset.droid2cei:
+  input_dir: data/droid
+  output_dir: data/droid_cei
+  fps: 30.0
+  output_width: 640            # 0 keeps source width
+  output_height: 480           # 0 keeps source height
+  max_time_delta_ms: 100
+  droid_ext: false             # PATCH-ONLY: add cameras.<cam>.extrinsics (DROID's own
+                               #   <cam>_cam_extrinsics, serial-verified against
+                               #   trajectory.h5) to the episode JSONs ALREADY under
+                               #   output_dir, and do nothing else -- no video is decoded
+                               #   or re-encoded, so a whole dataset takes under a second.
+                               #   Use it to enable `fit_cei --warm_start droid` on a
+                               #   dataset converted before the field existed. Existing
+                               #   records are kept unless `overwrite`.
+  overwrite: false
+  continue_on_error: false
+
+
+# ── SAM3 robot masks ────────────────────────────────────────────────────────
+masking.obtain_mask:
+  input_dir: data/droid_cei    # dataset mode; --video (CLI) switches to single-video
+  output_dir: data/droid_cei_intermediate   # shared episode-first tree (same as stream)
+  cameras: [wrist, ext1, ext2]
+  sam3_prompt_frame: null      # null -> middle frame of each video
+  sam3_prompt_every_n: null    # null -> only the prompt frame
+  frame_cache: null
+  max_mask_gap: 2              # 0 disables gap filling
+  seg_downscale: 1.0           # segment at this fraction of source res
+  sam3_det_thresh: 0.6        # detection gate (lower recovers more arm; higher avoids background)
+  sam3_keep_top_k: 0          # keep top-K objects per frame when merging (0 = all)
+  sam3_prompt_frames: 3       # re-detect + merge the prompt at N frames (arm-dropout robustness)
+  sam3_temporal_stride: 3     # segment every 3rd frame + nearest-upsample masks (~3x faster, keeps k)
+  # Per-camera overrides (dataset mode). Empty {} = use the scalar above for all cameras.
+  sam3_det_thresh_by_camera: {wrist: 0.75}   # wrist needs a stricter gate (the close-up pan matches otherwise)
+  sam3_keep_top_k_by_camera: {wrist: 2}      # e.g. {wrist: 2}
+  sam3_prompt_frames_by_camera: {wrist: 1}   # e.g. {wrist: 1}
+  continue_on_error: false
+  skip_existing: false
+  sam3_compile: false          # torch.compile the SAM3 backbone (~1.24x steady-state, ~350s
+                               # one-time warmup) — only worth it when the model stays resident:
+                               # dataset mode or --serve, never a single --video. Needs libcuda.so.
+  # prompts / sam3_checkpoint come from `common`.
+
+
+# ── ProPainter inpainting ───────────────────────────────────────────────────
+inpainting.inpainting:
+  input_dir: data/droid_cei    # dataset mode; --video (CLI) switches to single-video
+  mask_root: data/droid_cei_intermediate     # where obtain_mask wrote the masks
+  output_dir: data/droid_cei_intermediate    # shared episode-first tree (same as stream)
+  cameras: [wrist, ext1, ext2]
+  height: -1                   # -1 keeps source
+  width: -1
+  resize_ratio: 1.0
+  mask_dilation: 8
+  ref_stride: 15               # denser references (global mode when subvideo >= clip)
+  neighbor_length: 10
+  subvideo_length: 120         # ProPainter reference REACH (~ +/-subvideo/2 frames). A sweep
+                               # scored vs the true background showed error drops sharply
+                               # 80->120 (-18%) then PLATEAUS: 120 matches 160/200/240 and is
+                               # the SMALLEST that maintains quality. (80 was the blur cause:
+                               # +/-40-frame reach missed long central occlusions.) Bigger GPUs
+                               # (e.g. H20 96GB) may raise this toward the clip length for GLOBAL
+                               # references, but the sweep gain past 120 is marginal.
+  raft_iter: 32
+  save_fps: null               # null -> source fps
+  save_frames: false
+  fp16: true                   # half precision -> fits the larger subvideo_length window
+  continue_on_error: false
+  skip_existing: false
+  # propainter_dir defaults to <repo>/thirdparty/ProPainter (uncomment to override):
+  # propainter_dir: thirdparty/ProPainter
+
+
+# ── Camera-extrinsic fit from a CEI episode ─────────────────────────────────
+fitting.fit_cei:
+  input_dir: data/droid_cei    # batch mode; --episode_json (CLI) fits one episode
+  mask_root: data/droid_cei_intermediate     # where obtain_mask wrote the masks
+  dataset_root: null           # null -> the CEI dataset root
+  camera: wrist                # wrist | ext1 | ext2
+  urdf: null                   # null -> camera-aware default URDF
+  joint_source: null           # null -> camera-aware (gripper for wrist, qpos for ext)
+  joint_names: null
+  joint_names_json: null
+  n_select: 24
+  min_area_frac: 0.01
+  n_points_per_link: 2000
+  warm_start: droid            # where a fresh warm start comes from (ignored when
+                               # --init_extrinsic is passed).
+                               # gui   = browser picker; BLOCKS until a human saves.
+                               # droid = DROID's own stored <cam>_cam_extrinsics,
+                               #   then coarse+fine CMA-ES. Unattended. ext1/ext2
+                               #   only (the wrist pose is per-frame and refused).
+  overlay_max_frames: null     # cap the debug overlay.mp4 at N evenly-spaced frames
+                               #   (0 = whole episode). null -> 48 for an unattended
+                               #   (warm_start=droid) fit, which only needs spot-checking,
+                               #   else 0 so the operator can scrub the full episode in
+                               #   the dashboard review.
+  coarse_iters: null           # null -> 4000 when warm_start=droid, else 0 (off).
+                               # The COARSE CMA-ES stage that precedes the finetune;
+                               # needed because the finetune's ~0.5 cm / 1.15 deg
+                               # steps cannot cross the stored pose's 12-28 cm error.
+  coarse_sigma_trans: 0.10     # coarse translation step size, METRES
+  coarse_sigma_rot_deg: 10.0   # coarse rotation step size, DEGREES (decoupled from
+                               # the translation sigma, unlike the lr-derived finetune)
+  coarse_size: 320             # mask resolution for the coarse stage
+  refine_iters: 1200
+  refine_size: 480
+  skip_existing: false
+  continue_on_error: false
+  no_debug_overlay: false
+  debug: false                 # render overlay.mp4 (~40 s per fit)
+  no_review: false             # true = don't ask the operator to approve a
+                               #        finished fit (no overlay review step)
+  # ── Per-episode estimation over a dataset (--stream) ──────────────────────
+  # Per (episode, camera): copy a well-estimated pooled extrinsic when its
+  # projection overlap clears the threshold, else fit a fresh one. Maintains
+  # <camera>_ext_param/extrinsic_map.json (episode -> extrinsic).
+  stream: false                # enable streaming pool estimation (batch or single episode)
+  gui_host: 0.0.0.0
+  gui_port: 8000
+  # Intrinsics fallback (ext cams): defaults from the JSON source_size/output_size
+  # + camera FoV (fallback_hfov_deg 87, fallback_vfov_deg 58 = RealSense D435).
+  # Override the FoV, or pin raw intrinsics at source_size:
+  # fallback_hfov_deg: 87.0
+  # fallback_vfov_deg: 58.0
+  # fallback_fx: 300.0
+  # fallback_fy: 300.0
+  # fallback_cx: 640.0
+  # fallback_cy: 360.0
+  # device from `common`.
+
+
+# ── Low-level silhouette extrinsic fitter ───────────────────────────────────
+# --urdf --joints --intrinsics --masks_dir --output are required on the CLI.
+extrinsic.fit_extrinsic:
+  mesh_search_dirs: null
+  n_points_per_link: 2000
+  joint_names: null
+  joint_names_json: null
+  n_select: 24
+  min_area_frac: 0.01
+  refine_iters: 1200
+  refine_lr: 0.0005
+  refine_popsize: 12
+  refine_seed: 17
+  coarse_iters: 0              # >0 enables a COARSE CMA-ES stage BEFORE the finetune.
+                               # The finetune's steps (from refine_lr: ~1.15 deg /
+                               # 0.5 cm) only polish a nearby pose; a warm start that
+                               # is tens of cm out needs this first. ~4000 is enough.
+  coarse_sigma_trans: 0.10     # coarse translation step size, METRES
+  coarse_sigma_rot_deg: 10.0   # coarse rotation step size, DEGREES
+  coarse_popsize: 16
+  coarse_size: 320             # mask resolution for the coarse stage
+  gripper_weight: 0.25         # weight of the gripper term in the objective (0 = off);
+                               #   mean IoU is area-weighted, so without it a 1 cm
+                               #   gripper error costs only ~0.0001 IoU
+  gripper_links: (?i)(robotiq|gripper|finger|knuckle|pad|hand)
+  no_ignore_missing_gt: false   # true = keep punishing the fit for projecting a part
+                               #   SAM3 missed (on DROID usually the robot base)
+  max_area_pct: 65.0           # drop masks above this area percentile
+  refine_size: 480             # 0 -> full-res masks
+  debug_overlay_dir: null
+  init_T_json: null
+  # device from `common`.
+
+
+# ── Browser 3D warm-start picker ────────────────────────────────────────────
+extrinsic.gui_web:
+  camera: ext1                 # wrist | ext1 | ext2
+  mask_root: null
+  joint_source: null
+  urdf: null
+  joints: null
+  joint_names_json: null
+  intrinsics: null
+  masks_dir: null
+  video: null
+  n_points_per_link: 1500
+  device: cpu                  # overrides `common`: the GUI runs on CPU
+  dataset_root: null
+  output: null                 # null -> <dataset_root>/<camera>_ext_param
+  host: 0.0.0.0                # SECURITY: 0.0.0.0 has NO auth — prefer an SSH tunnel
+  port: 8000
+  # fallback_fx/fy/cx/cy default to null; set for ext cameras if needed.
+
+
+# ── RoboGS 4D render (bundled case) ─────────────────────────────────────────
+rendering.render_embodiment:
+  asset_root: assets           # per-embodiment asset tree:
+                               #   <asset_root>/<embodiment>/{mjcf,data,robogs}/
+                               # mjcf = description + meshes; data = semantics
+                               # config + bind pose; robogs = trained Gaussians.
+                               # robogs_root is the vendored CODE checkout.
+  case: franka_leap
+  output_dir: null             # null -> <repo>/data/robogs_render/<case>
+  data_dir: null               # null -> derived from --case
+  semantic_ply: null
+  semantic_stats: null
+  semantic_config: null
+  bind_pose: null              # Gaussian capture pose used as the FK reference
+  trajectory: null
+  trajectory_index: 0
+  render_camera_source: null   # null -> case default (dataset | fixed)
+  render_camera_config: null
+  render_views: null
+  export_video: false
+  export_video_fps: 30
+  dry_run: false
+  # robogs_root defaults to <repo>/thirdparty/robogs; --python to sys.executable.
+
+
+# ── Render a full CEI episode through RoboGS ────────────────────────────────
+# --episode_json is required on the CLI.
+rendering.render_cei_episode:
+  asset_root: assets           # per-embodiment asset tree:
+                               #   <asset_root>/<embodiment>/{mjcf,data,robogs}/
+                               # mjcf = description + meshes; data = semantics
+                               # config + bind pose; robogs = trained Gaussians.
+                               # robogs_root is the vendored CODE checkout.
+  composite_only: false       # true = reuse rendered frames, redo only export+composite
+  frames_scratch: null        # render the PNG frames to this pod-local dir and copy only
+                             # the mp4s back; null = write them to the shared output dir
+  keep_frames: false          # with frames_scratch, also copy the PNGs back (keeps
+                             # --composite_only working, forfeits the I/O saving)
+  relight: true               # false = composite without matching lightness
+  relight_reference: robot    # robot = match the pixels the real robot occupied (default);
+                             # scene = match everything outside the mask, i.e. the ROOM —
+                             # measured near-inert (gain 0.971 where 0.70 was needed)
+  relight_fit: meanstd       # meanstd = gain+offset, matches contrast too (best in 83/100
+                             # cases); percentile = pure gain, cannot clip darks to black
+  relight_mode: luma          # luma = one gain (keeps the robot's colour); rgb = also white balance
+  relight_percentile: 50.0    # 50 = median lightness; 90 matches lit surfaces
+  relight_clamp: 5.0          # gain confined to [1/5, 5]; raise if the log says CLAMPED
+  relight_frames: 24          # frames sampled to estimate the one per-clip gain
+  camera: ext1                 # ext1 | ext2 (wrist is gripper-mounted, unsupported)
+  bind_pose: null              # null -> target case's calibrated capture pose
+  in_root: data/droid_cei
+  aligned_root: null           # null -> data/droid_cei_intermediate (where align_dataset wrote)
+  output_dir: null             # null -> data/droid_cei_intermediate/<ep>/<inner>/renders/<target>_<camera>
+  export_video: false
+  export_video_fps: 30
+  composite: false
+  inpainted_root: data/droid_cei_intermediate
+  inpainted_mp4: null
+  mask_source: alpha           # alpha | urdf | luminance
+  mask_threshold: 6
+  mask_hard: false
+  mask_dilate: 0
+  render_output_frame: robot   # robot | scene
+  render_scale: 1.0            # render at this fraction of the frame size
+  no_bridge: false
+  dry_run: false
+  # source/target/device from `common`; robogs_root/python default as above.
+
+
+# ── Cross-embodiment dataset alignment ──────────────────────────────────────
+cei.align_dataset:
+  skip_existing: false        # true = skip episodes already aligned for --target
+  in_root: data/droid_cei
+  out_root: null               # null -> data/droid_cei_intermediate (shared episode-first tree)
+  per_frame_epochs: 30
+  downsample_ratio: 6          # speed up alignment: only align every N-th
+                               # source frame; linearly interpolate back to
+                               # the full frame count. 1 disables.
+  smooth: 15                   # temporal moving-average window (1 = off)
+  weight: 0.05                 # chamfer's direction weight (dir_wts). Near-
+                               # balanced position/direction at ~2:1 inside
+                               # chamfer (see README); previous 0.5 saturated
+                               # direction and gave weaker per-finger corr.
+  pen_weight: 10.0             # self-penetration weight (target hand)
+  joint_weight: 1.0            # joint-limit violation weight (L1 hinge)
+  # Sequential-phase EE pose regularizers (default off: sim_loss drives finger match).
+  ee_pos_weight: 0.0
+  ee_rot_weight: 0.0
+  # Directional Earth Mover's Distance term added to sim_loss (Sinkhorn OT).
+  # Default 3.0 puts chamfer and EMD at ~1:1 magnitude in the total loss.
+  contact_groups: true         # match declared contact groups as a bijection when both
+                             # embodiments have contact_groups.json (else pooled). See README
+                             # stage 5: pooled matching lets any target finger claim any source
+                             # pad. Refuses emd_weight > 0, whose EMD term is still pooled.
+  emd_weight: 3.0
+  # EMD's own direction weight (dir_wts INSIDE the OT cost formula). Kept
+  # separate from chamfer's --weight because inside the OT plan direction
+  # saturates near ±dir_wts while position only contributes the actual
+  # transport distance (~few cm on hand-scale geometry). Default 0.05
+  # balances position vs direction to ~1:1; chamfer's 0.5 would make
+  # direction dominate ~13x in EMD.
+  emd_dir_weight: 0.05
+  emd_eps: 0.01
+  emd_iters: 20                # cold-start Sinkhorn iters (converges by ~15 on
+                               # hand-scale clouds; runs once/episode after warm-start)
+  emd_iters_warm: 10           # Sinkhorn iters when warm-started from the
+                               # previous SGD step (clouds barely move → fewer
+                               # iters converge). Cold start still uses emd_iters.
+  # Smooth gripper-modulation (Option B): scale the source contact cloud per
+  # frame to over-close (closed gripper → tighter target grasp) / over-open
+  # (open gripper → wider target clearance). strength 0 = off; ~0.1–0.3 typical.
+  grip_scale_strength: 0.2
+  grip_scale_gain: 6.0
+  # Metres each SOURCE functional point moves along its direction (the outward
+  # surface normal, into the grasp) when the similarity is computed, so the target
+  # closes onto the held object instead of stopping at the gripper's pad. 0 = off;
+  # the simulation test bed (spaces.sim.convert) passes 0.01.
+  functional_offset: 0.0
+  # Read configs/cei/<emb>/contact_groups.<variant>.json where it exists instead of
+  # contact_groups.json. null = the plain files; spaces.sim.convert passes "sim".
+  contact_groups_variant: null
+  # Mobile-base targets only (joint_config.json declares base_joints, e.g. tidybot_leaphand_mobile): the base DoFs
+  # are optimised with the arm, kept in their joint range; velocity penalty against the previous frame's base,
+  # and a posture term pulling the other arm joints toward arm_home, so the base takes over large hand motions.
+  base_weight: 1.0
+  posture_weight: 0.05
+  # Initialization-phase EE pose regularizers (heavy: pin target null-space at t=0).
+  init_epochs: 200
+  init_ee_pos_weight: 100.0
+  init_ee_rot_weight: 10.0
+  limit: 0                     # 0 = all episodes
+  # source/target/device from `common`.
+
+
+# ── Single-sequence cross-embodiment alignment ──────────────────────────────
+# --org_path/--episode_json and --output are required on the CLI.
+cei.functional_alignment:
+  source: robotiq_2f85         # overrides `common` (this tool's own default pair)
+  target: linkerhand_l10_right
+  field: qpos                  # qpos | gripper_position | joint_positions
+  sequential: true             # --slice (CLI) sets this false
+  weight: 0.5
+  epochs: 300
+  n_surface_points: 2000
+  is_visual: false
+  # device from `common`.
+
+
+# ── Contact-point authoring GUI ─────────────────────────────────────────────
+cei.functional_calibration:
+  embodiment: robotiq_2f85
+  is_visual: true              # load VISUAL meshes (geom group != 3): detailed multi-part
+                               # hands (e.g. Allegro, whose collision geoms are boxes) need
+                               # this to be pickable. --no-is_visual loads collision meshes.
+  host: 0.0.0.0                # SECURITY: 0.0.0.0 has NO auth — prefer an SSH tunnel
+  port: 8001
+  # device from `common`.
+
+
+# ── Functional-representation viewer ────────────────────────────────────────
+cei.functional_visualizer:
+  embodiment: robotiq_2f85
+  is_visual: true              # load VISUAL meshes (geom group != 3) so full robots
+                               # (incl. multi-part hands like Allegro) are shown;
+                               # --no-is_visual (or false) loads collision meshes.
+  host: 0.0.0.0
+  port: 8002
+  # device from `common`.
+
+
+# ── Source-vs-target trajectory viewer ──────────────────────────────────────
+# --source_json is required on the CLI.
+cei.trajectory_visualizer:
+  is_visual: true          # load VISUAL meshes (geom group != 3). Collision mode
+                           # loses any link whose collision geometry is primitives
+                           # rather than meshes — e.g. the inspirehand palm.
+  in_root: data/droid_cei
+  out_root: null               # null -> data/droid_cei_intermediate (shared episode-first tree)
+  target_json: null            # null -> source_json with --in_root swapped for --out_root
+  host: 0.0.0.0
+  port: 8003
+  # source/target/device from `common`.
+
+
+# ── End-to-end streaming orchestrator ───────────────────────────────────────
+pipeline.stream:
+  resume_matrix_max: 200      # print the per-episode matrix only below this size
+  targets: [franka_leap]      # align+render for each; masks/inpaint/extrinsic shared
+  dashboard_only: false       # true = serve the view only, run no stage
+  max_episode_frames: 4000    # exclude longer episodes: SAM3/ProPainter hold the whole clip in VRAM
+  input_dir: data/droid
+  cei_root: data/droid_cei
+  intermediate_root: data/droid_cei_intermediate
+  final_root: data/droid_cei_final
+  mask_root: null              # null -> intermediate_root
+  inpainted_root: null         # null -> intermediate_root
+  aligned_root: null           # null -> intermediate_root
+  render_root: null            # null -> intermediate_root
+  cameras: [ext1, ext2]
+  sam3_det_thresh: 0.7         # detection gate (lower recovers more arm; higher avoids background)
+  sam3_keep_top_k: 0           # keep top-K objects per frame when merging (0 = all)
+  sam3_prompt_frames: 3        # re-detect + merge the prompt at N evenly-spaced frames
+  sam3_temporal_stride: 3      # segment every 3rd frame + nearest-upsample masks (~3x faster,
+                               # keeps k=3 robustness; ~0.91 mask IoU / ~97% arm coverage vs full)
+  sam3_compile: false           # torch.compile the SAM3 backbone in the resident fused worker
+                               # (~350s one-time warmup, amortised; needs a linkable libcuda.so)
+  # Per-camera overrides. Empty {} = use the scalar above for every camera.
+  sam3_det_thresh_by_camera: {wrist: 0.75}   # wrist stricter (close-up pan matches otherwise)
+  sam3_keep_top_k_by_camera: {}      # e.g. {wrist: 2}
+  sam3_prompt_frames_by_camera: {}   # e.g. {wrist: 1}
+  fallback_fx: null            # null -> fit_cei derives intrinsics from JSON size + FoV
+  fallback_fy: null
+  fallback_cx: null
+  fallback_cy: null
+  fallback_hfov_deg: 87.0      # RealSense D435 depth FoV (H); derives fallback fx
+  fallback_vfov_deg: 58.0      # RealSense D435 depth FoV (V); derives fallback fy
+  limit_droid2cei: 4
+  # GPU-stage concurrency. null = adaptive: defaults to the GPU pool capacity
+  # (len(gpus) * jobs_per_gpu), so a single GPU runs 1 at a time (unchanged) and
+  # N GPUs are filled automatically. Set an integer to pin a stage regardless.
+  limit_sam3: null
+  limit_propainter: null
+  limit_fit_cei: null
+  limit_align: null
+  limit_render: null
+  limit_extrinsic: 1           # per-episode extrinsic-ensure (warm-start GUI blocks + fixed port -> serial)
+  # ── Streaming reuse-aware extrinsic estimation (per-episode, before render) ──
+  # For each (episode, camera) the orchestrator measures the projection overlap
+  # (silhouette IoU) of a pool of well-estimated extrinsics; it COPIES the best
+  # if overlap >= max(extrinsic_min_iou, extrinsic_iou_ratio * that extrinsic's
+  # fitted overlap), else the camera is UNESTIMATED for the episode and a fresh
+  # extrinsic is fit. The episode->extrinsic assignment is written to
+  # <camera>_ext_param/extrinsic_map.json and honored by the renderer.
+  ensure_extrinsics: true
+  # ── live web dashboard (progress + the human-in-the-loop PnP station) ──
+  # Extrinsic estimation needs a hand-picked pose, so a long run WILL stop and
+  # ask. The dashboard is where it asks: one page, one port, requests appear and
+  # are replaced automatically, and the pipeline blocks until they are answered.
+  dashboard: true
+  dashboard_host: 0.0.0.0
+  dashboard_port: 8100          # the next free port is used if this one is taken
+  dashboard_open: true          # open it in a browser when the run starts            # frames scored when measuring per-episode overlap
+  gui_host: 0.0.0.0                     # warm-start GUI bind host (warmstart_gui mode)
+  gui_port: 8000                        # warm-start GUI port
+  # ── Adaptive GPU + multi-node execution ──────────────────────────────────
+  gpus: null                   # null -> auto-detect (CUDA_VISIBLE_DEVICES, else nvidia-smi).
+                               # e.g. [0, 1, 2, 3] to pin the pool to specific GPUs.
+  jobs_per_gpu: 1              # concurrent GPU jobs per GPU (total capacity = len(gpus)*this)
+  num_nodes: null              # null -> auto-detect (SPACES_NUM_NODES / Slurm / OpenMPI), else 1
+  node_rank: null              # null -> auto-detect (SPACES_NODE_RANK / SLURM_NODEID / OMPI ...), else 0
+  node_barrier_timeout: 7200.0 # seconds a non-primary node waits for the shared extrinsic fit
+  rank_exit_timeout: 86400.0   # multi-node: how long a rank that finished its
+                               # own shard waits for the others before exiting.
+                               # It waits because a rank exiting 0 early makes the
+                               # job scheduler treat the whole run as complete and
+                               # terminate pods that are still rendering -- measured
+                               # as 951 lost composites on an 8-node run that then
+                               # reported success. 24h, because a render phase can
+                               # legitimately run for hours.
+  max_episodes: 0              # 0 = all
+  persistent_workers: true     # resident fused SAM3+ProPainter worker AND resident RoboGS
+                               # render worker (both load their models once, across episodes)
+  propainter_resize_ratio: 1.0 # inpaint at half res then upsample to full (~3.5x faster)
+  propainter_max_decode_frames: 2000
+                             # skip clips longer than this; ProPainter reads the whole video
+                             # into one tensor and dies in libswscale below max_episode_frames
+                             # (which is sized for SAM3, and chunks). 0 = no limit.
+  extrinsic_warm_start: droid  # warm start for a FRESH extrinsic fit.
+                               # gui   = browser picker; BLOCKS until a human saves a pose.
+                               # droid = DROID's own stored <cam>_cam_extrinsics, refined
+                               #   coarse+fine; unattended. The stored pose is 12-28 cm /
+                               #   up to 25 deg off on its own, so the coarse stage is
+                               #   required -- see fit_cei --warm_start.
+  order: stage                 # execution order across the DAG.
+                               # stage  = STAGE-MAJOR (default): each stage finishes the
+                               #   WHOLE dataset before the next starts — droid2cei -> sam3
+                               #   -> propainter -> align -> extrinsic -> render. Easiest to
+                               #   inspect stage by stage and it groups every warm-start GUI
+                               #   pick into one sitting, but stages cannot overlap so the
+                               #   GPU idles through CPU-bound phases (slower end-to-end).
+                               # stream = each episode runs sam3 -> propainter -> align ->
+                               #   extrinsic -> render independently, so all stages overlap
+                               #   across episodes (fastest).
+                               # wave   = finish every prepare before any render.
+  wave_barrier: false          # deprecated alias for `order: wave`. Only applies when
+                               # `order` is left at its default; an explicit order wins.
+  dry_run: false
+  # source/target/sam3_checkpoint/sam3_prompt from `common`.
+  # --python / --robogs_python default to the interpreter running the pipeline.
+
+# ── Final-deliverable review viewer (failure-mode survey) ────────────────────
+# python -m spaces.pipeline.final_review --port 8010
+# Browses the composited deliverables to find failure modes before filtering. Serves
+# mp4s straight off disk (range requests, no transcode); tags are written to
+# <final_root>/_review_tags.json so a filter script can be driven by them.
+pipeline.final_review:
+  final_root: null             # null -> every data/*_cei_final present
+  host: 0.0.0.0                # NO AUTH — use a trusted network or an SSH tunnel
+  port: 8010
+  workers: 64                  # catalogue probing is latency-bound on a network mount
+  no_cache: false              # true = rescan instead of using _review_catalogue.json
+  seed: 0                      # sampling seed; 0 = time-based
+
+# ── spaces.pipeline.label_review ───────────────────────────────────────────────
+# Review the filter's labels by eye and correct them, producing the ground truth
+# scripts/fit_filter_thresholds.py fits thresholds against. Standalone tool.
+pipeline.label_review:
+  final_root: [data/droid_cei_final]   # roots holding _filter_report.json
+  host: 0.0.0.0
+  port: 8011
+  order: boundary        # boundary | unlabelled | flagged | clean | random
+                         # 'boundary' shows items nearest a cutoff first — those are the
+                         # ones whose label actually moves a fitted threshold
+  labels_out: null       # default <first root>/_filter_labels.json
+  open: true
+
+# scripts/filter_final_data.py -- flag final deliverables hit by the known failure
+# modes. Not a pipeline stage: run it after a batch, tune it here rather than by
+# editing the script, since the cutoffs are what change. Command-line flags still win.
+scripts.filter_final_data:
+  # extrinsic (whole arm)
+  min_iou: 0.45               # flag extrinsic_low_iou below this silhouette IoU
+  # the offset, in pixel space (rendered hand vs the real gripper's mask)
+  max_grasp_shift_excess_px: 40.0   # px over the (target, camera) median
+  grasp_shift_sigmas: 0.0     # >0 makes the cutoff adaptive; OFF, see the script's docs
+  grasp_shift_stat: max       # max|mean over the two grasp edges
+  grasp_shift_flag_pct: 0.0   # >0 flags the worst N% of every group instead
+  max_grasp_shift_px: 100.0   # absolute, for groups with no median
+  min_grasp_cover: 0.25       # grasp_no_contact: hand covers this much of the gripper
+  grasp_cover_sigmas: 3.0     #   plus a relative arm, median - N sigma
+  # the extrinsic's own error AT THE GRIPPER (source geometry vs the real mask)
+  min_ext_gripper_cover: 0.40
+  max_seed_off_mask_px: 25.0
+  # retargeting, in millimetres between the authored contact surfaces
+  max_pad_tip_mm: 50.0
+  # arm configuration
+  max_descend_up_excess: 0.15
+  max_src_descend_up: 0.20
+  # plumbing
+  min_baseline_items: 8
+  grasp_window_px: 90
+  grasp_search_px: 70
+
+# scripts/cei_to_lerobot.py -- export the FILTERED deliverables as LeRobot v2.1 datasets
+# for openpi training. One dataset per target embodiment; the filter report decides what
+# is included. Command-line flags still win.
+scripts.cei_to_lerobot:
+  out_root: data/lerobot
+  repo_id_template: spaces/{target}
+  schema: full                # full | droid  (see the script's docstring)
+  cameras: [ext1, ext2]
+  wrist_from: none            # none | ext1 | ext2 -- a duplicate, NOT a wrist view
+  subsample: 1                # 2 gives DROID's 15 fps, and re-encodes the video
+  video_mode: auto            # hardlink -> symlink -> copy
+  default_prompt: perform the demonstrated task
+  workers: 32

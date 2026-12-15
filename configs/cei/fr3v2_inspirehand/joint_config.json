@@ -1,0 +1,25 @@
+{
+  "hand_joints": [
+    "inspirehand_thumb_proximal_yaw_joint",
+    "inspirehand_thumb_proximal_pitch_joint",
+    "inspirehand_thumb_intermediate_joint",
+    "inspirehand_thumb_distal_joint",
+    "inspirehand_index_proximal_joint",
+    "inspirehand_index_intermediate_joint",
+    "inspirehand_middle_proximal_joint",
+    "inspirehand_middle_intermediate_joint",
+    "inspirehand_ring_proximal_joint",
+    "inspirehand_ring_intermediate_joint",
+    "inspirehand_pinky_proximal_joint",
+    "inspirehand_pinky_intermediate_joint"
+  ],
+  "arm_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ]
+}

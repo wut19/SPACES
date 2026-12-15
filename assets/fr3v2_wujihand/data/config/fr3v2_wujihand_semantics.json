@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/fr3v2_wujihand.xml",
+  "initial_pose": "../initial_poses/fr3v2_wujihand_initial.npy",
+  "trajectory": "../trajectories/fr3v2_wujihand.npy",
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "wujihand_r_thumb_cmc_flex",
+    "wujihand_r_thumb_cmc_abd",
+    "wujihand_r_thumb_mcp",
+    "wujihand_r_thumb_ip",
+    "wujihand_r_index_finger_mcp_flex",
+    "wujihand_r_index_finger_mcp_abd",
+    "wujihand_r_index_finger_pip",
+    "wujihand_r_index_finger_dip",
+    "wujihand_r_middle_finger_mcp_flex",
+    "wujihand_r_middle_finger_mcp_abd",
+    "wujihand_r_middle_finger_pip",
+    "wujihand_r_middle_finger_dip",
+    "wujihand_r_ring_finger_mcp_flex",
+    "wujihand_r_ring_finger_mcp_abd",
+    "wujihand_r_ring_finger_pip",
+    "wujihand_r_ring_finger_dip",
+    "wujihand_r_pinky_mcp_flex",
+    "wujihand_r_pinky_mcp_abd",
+    "wujihand_r_pinky_pip",
+    "wujihand_r_pinky_dip"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "link0",
+      "driver_body": "link0",
+      "items": [
+        {
+          "body": "link0",
+          "geoms": [
+            "link0_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "link1",
+      "driver_body": "link1",
+      "items": [
+        {
+          "body": "link1",
+          "geoms": [
+            "link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "link2",
+      "driver_body": "link2",
+      "items": [
+        {
+          "body": "link2",
+          "geoms": [
+            "link2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "link3",
+      "driver_body": "link3",
+      "items": [
+        {
+          "body": "link3",
+          "geoms": [
+            "link3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "link4",
+      "driver_body": "link4",
+      "items": [
+        {
+          "body": "link4",
+          "geoms": [
+            "link4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "link5",
+      "driver_body": "link5",
+      "items": [
+        {
+          "body": "link5",
+          "geoms": [
+            "link5_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "link6",
+      "driver_body": "link6",
+      "items": [
+        {
+          "body": "link6",
+          "geoms": [
+            "link6_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "link7",
+      "driver_body": "link7",
+      "items": [
+        {
+          "body": "link7",
+          "geoms": [
+            "link7_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "wujihand_r_mount",
+      "driver_body": "wujihand_r_mount",
+      "items": [
+        {
+          "body": "wujihand_r_mount",
+          "geoms": [
+            "wujihand_r_mount_visual_0"
+          ]
+        },
+        {
+          "body": "wujihand_r_wrist",
+          "geoms": [
+            "wujihand_r_wrist_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "wujihand_r_thumb_proximal",
+      "driver_body": "wujihand_r_thumb_proximal",
+      "items": [
+        {
+          "body": "wujihand_r_thumb_proximal",
+          "geoms": [
+            "wujihand_r_thumb_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "wujihand_r_thumb_proximal_abd",
+      "driver_body": "wujihand_r_thumb_proximal_abd",
+      "items": [
+        {
+          "body": "wujihand_r_thumb_proximal_abd",
+          "geoms": [
+            "wujihand_r_thumb_proximal_abd_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "wujihand_r_thumb_middle",
+      "driver_body": "wujihand_r_thumb_middle",
+      "items": [
+        {
+          "body": "wujihand_r_thumb_middle",
+          "geoms": [
+            "wujihand_r_thumb_middle_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "wujihand_r_thumb_distal",
+      "driver_body": "wujihand_r_thumb_distal",
+      "items": [
+        {
+          "body": "wujihand_r_thumb_distal",
+          "geoms": [
+            "wujihand_r_thumb_distal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "wujihand_r_index_finger_proximal",
+      "driver_body": "wujihand_r_index_finger_proximal",
+      "items": [
+        {
+          "body": "wujihand_r_index_finger_proximal",
+          "geoms": [
+            "wujihand_r_index_finger_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "wujihand_r_index_finger_proximal_abd",
+      "driver_body": "wujihand_r_index_finger_proximal_abd",
+      "items": [
+        {
+          "body": "wujihand_r_index_finger_proximal_abd",
+          "geoms": [
+            "wujihand_r_index_finger_proximal_abd_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "wujihand_r_index_finger_middle",
+      "driver_body": "wujihand_r_index_finger_middle",
+      "items": [
+        {
+          "body": "wujihand_r_index_finger_middle",
+          "geoms": [
+            "wujihand_r_index_finger_middle_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "wujihand_r_index_finger_distal",
+      "driver_body": "wujihand_r_index_finger_distal",
+      "items": [
+        {
+          "body": "wujihand_r_index_finger_distal",
+          "geoms": [
+            "wujihand_r_index_finger_distal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "wujihand_r_middle_finger_proximal",
+      "driver_body": "wujihand_r_middle_finger_proximal",
+      "items": [
+        {
+          "body": "wujihand_r_middle_finger_proximal",
+          "geoms": [
+            "wujihand_r_middle_finger_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "wujihand_r_middle_finger_proximal_abd",
+      "driver_body": "wujihand_r_middle_finger_proximal_abd",
+      "items": [
+        {
+          "body": "wujihand_r_middle_finger_proximal_abd",
+          "geoms": [
+            "wujihand_r_middle_finger_proximal_abd_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "wujihand_r_middle_finger_middle",
+      "driver_body": "wujihand_r_middle_finger_middle",
+      "items": [
+        {
+          "body": "wujihand_r_middle_finger_middle",
+          "geoms": [
+            "wujihand_r_middle_finger_middle_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "wujihand_r_middle_finger_distal",
+      "driver_body": "wujihand_r_middle_finger_distal",
+      "items": [
+        {
+          "body": "wujihand_r_middle_finger_distal",
+          "geoms": [
+            "wujihand_r_middle_finger_distal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "wujihand_r_ring_finger_proximal",
+      "driver_body": "wujihand_r_ring_finger_proximal",
+      "items": [
+        {
+          "body": "wujihand_r_ring_finger_proximal",
+          "geoms": [
+            "wujihand_r_ring_finger_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "wujihand_r_ring_finger_proximal_abd",
+      "driver_body": "wujihand_r_ring_finger_proximal_abd",
+      "items": [
+        {
+          "body": "wujihand_r_ring_finger_proximal_abd",
+          "geoms": [
+            "wujihand_r_ring_finger_proximal_abd_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "wujihand_r_ring_finger_middle",
+      "driver_body": "wujihand_r_ring_finger_middle",
+      "items": [
+        {
+          "body": "wujihand_r_ring_finger_middle",
+          "geoms": [
+            "wujihand_r_ring_finger_middle_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "wujihand_r_ring_finger_distal",
+      "driver_body": "wujihand_r_ring_finger_distal",
+      "items": [
+        {
+          "body": "wujihand_r_ring_finger_distal",
+          "geoms": [
+            "wujihand_r_ring_finger_distal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "wujihand_r_pinky_proximal",
+      "driver_body": "wujihand_r_pinky_proximal",
+      "items": [
+        {
+          "body": "wujihand_r_pinky_proximal",
+          "geoms": [
+            "wujihand_r_pinky_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "wujihand_r_pinky_proximal_abd",
+      "driver_body": "wujihand_r_pinky_proximal_abd",
+      "items": [
+        {
+          "body": "wujihand_r_pinky_proximal_abd",
+          "geoms": [
+            "wujihand_r_pinky_proximal_abd_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "wujihand_r_pinky_middle",
+      "driver_body": "wujihand_r_pinky_middle",
+      "items": [
+        {
+          "body": "wujihand_r_pinky_middle",
+          "geoms": [
+            "wujihand_r_pinky_middle_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "wujihand_r_pinky_distal",
+      "driver_body": "wujihand_r_pinky_distal",
+      "items": [
+        {
+          "body": "wujihand_r_pinky_distal",
+          "geoms": [
+            "wujihand_r_pinky_distal_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_wuji_todo/fr3v2_wujihand/fr3v2_wuji_joint_angles_20260825_021354_904149.csv"
+  },
+  "mount_estimate": {
+    "connection": "direct_to_arm_endpoint",
+    "hand_mount_offset_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_root_pos_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hand_mount_rpy_rad": [
+      3.141592653589793,
+      0.0,
+      0.0
+    ],
+    "basis": "WujiHand r_mount connector attached directly to the arm endpoint"
+  }
+}

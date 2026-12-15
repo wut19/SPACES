@@ -1,0 +1,1015 @@
+{
+  "ur7e": {
+    "source": {
+      "repo": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description",
+      "commit": "c7a638ecac5a0e8ff970de67785b9ea472356874",
+      "files": "config/ur7e/visual_parameters.yaml -> meshes/ur5e/visual/*.dae"
+    },
+    "materials": {
+      "JointGrey": {
+        "rgba": [
+          0.2784,
+          0.2784,
+          0.2784,
+          1.0
+        ],
+        "specular": 0.0315,
+        "hex": "#474747"
+      },
+      "Black": {
+        "rgba": [
+          0.0331,
+          0.0331,
+          0.0331,
+          1.0
+        ],
+        "specular": 0.0315,
+        "hex": "#080808"
+      },
+      "URBlue": {
+        "rgba": [
+          0.4902,
+          0.6784,
+          0.8,
+          1.0
+        ],
+        "specular": 0.0312,
+        "hex": "#7DADCC"
+      },
+      "LinkGrey": {
+        "rgba": [
+          0.8204,
+          0.8204,
+          0.8204,
+          1.0
+        ],
+        "specular": 0.5,
+        "hex": "#D1D1D1"
+      }
+    },
+    "parts": {
+      "base": [
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/base_JointGrey.obj",
+          "triangles": 2598,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/base_Black.obj",
+          "triangles": 2240,
+          "normals": true
+        }
+      ],
+      "shoulder": [
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/shoulder_JointGrey.obj",
+          "triangles": 9587,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/shoulder_Black.obj",
+          "triangles": 2268,
+          "normals": true
+        },
+        {
+          "material": "URBlue",
+          "file": "ur7e_parts/shoulder_URBlue.obj",
+          "triangles": 11435,
+          "normals": true
+        }
+      ],
+      "upperarm": [
+        {
+          "material": "URBlue",
+          "file": "ur7e_parts/upperarm_URBlue.obj",
+          "triangles": 20756,
+          "normals": true
+        },
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/upperarm_JointGrey.obj",
+          "triangles": 14493,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/upperarm_Black.obj",
+          "triangles": 4255,
+          "normals": true
+        },
+        {
+          "material": "LinkGrey",
+          "file": "ur7e_parts/upperarm_LinkGrey.obj",
+          "triangles": 620,
+          "normals": true
+        }
+      ],
+      "forearm": [
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/forearm_JointGrey.obj",
+          "triangles": 4501,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/forearm_Black.obj",
+          "triangles": 3696,
+          "normals": true
+        },
+        {
+          "material": "LinkGrey",
+          "file": "ur7e_parts/forearm_LinkGrey.obj",
+          "triangles": 321,
+          "normals": true
+        },
+        {
+          "material": "URBlue",
+          "file": "ur7e_parts/forearm_URBlue.obj",
+          "triangles": 6540,
+          "normals": true
+        }
+      ],
+      "wrist1": [
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/wrist1_JointGrey.obj",
+          "triangles": 6626,
+          "normals": true
+        },
+        {
+          "material": "URBlue",
+          "file": "ur7e_parts/wrist1_URBlue.obj",
+          "triangles": 9513,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/wrist1_Black.obj",
+          "triangles": 1149,
+          "normals": true
+        }
+      ],
+      "wrist2": [
+        {
+          "material": "JointGrey",
+          "file": "ur7e_parts/wrist2_JointGrey.obj",
+          "triangles": 8519,
+          "normals": true
+        },
+        {
+          "material": "URBlue",
+          "file": "ur7e_parts/wrist2_URBlue.obj",
+          "triangles": 8310,
+          "normals": true
+        },
+        {
+          "material": "Black",
+          "file": "ur7e_parts/wrist2_Black.obj",
+          "triangles": 3451,
+          "normals": true
+        }
+      ],
+      "wrist3": [
+        {
+          "material": "LinkGrey",
+          "file": "ur7e_parts/wrist3_LinkGrey.obj",
+          "triangles": 911,
+          "normals": true
+        }
+      ]
+    }
+  },
+  "xhand": {
+    "source": {
+      "file": "XHAND1_URDF_ver 1.3.zip",
+      "urdf": "XHAND1_URDF_ver 1.3/xhand1_right/urdf/xhand_right.urdf",
+      "version": "1.3"
+    },
+    "frame_change": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "joint_sign": {
+      "right_hand_thumb_bend_joint": 1,
+      "right_hand_thumb_rota_joint1": 1,
+      "right_hand_thumb_rota_joint2": 1,
+      "right_hand_index_bend_joint": -1,
+      "right_hand_index_joint1": 1,
+      "right_hand_index_joint2": 1,
+      "right_hand_mid_joint1": 1,
+      "right_hand_mid_joint2": 1,
+      "right_hand_ring_joint1": 1,
+      "right_hand_ring_joint2": 1,
+      "right_hand_pinky_joint1": 1,
+      "right_hand_pinky_joint2": 1
+    },
+    "links": {
+      "right_hand_link": {
+        "body": "xhand_right_hand_link",
+        "file": "xhand1_v1.3/meshes/right_hand_link.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 17562
+      },
+      "right_hand_ee_link": {
+        "body": "xhand_right_hand_ee_link",
+        "file": "xhand1_v1.3/meshes/right_hand_ee_link.STL",
+        "pos": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      },
+      "right_hand_back_link": {
+        "body": "xhand_right_hand_link",
+        "file": "xhand1_v1.3/meshes/right_hand_back_link.STL",
+        "pos": [
+          0.0,
+          -0.0,
+          -0.065
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 7656
+      },
+      "right_hand_thumb_bend_link": {
+        "body": "xhand_right_hand_thumb_bend_link",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_bend_link.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 5698
+      },
+      "right_hand_thumb_rota_link1": {
+        "body": "xhand_right_hand_thumb_rota_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_rota_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          -0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 9942
+      },
+      "right_hand_thumb_rotaback_link1": {
+        "body": "xhand_right_hand_thumb_rota_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_rotaback_link1.STL",
+        "pos": [
+          0.0553,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          -0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 4496
+      },
+      "right_hand_thumb_rota_link2": {
+        "body": "xhand_right_hand_thumb_rota_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_rota_link2.STL",
+        "pos": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          -0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 6310
+      },
+      "right_hand_thumb_rotaback_link2": {
+        "body": "xhand_right_hand_thumb_rota_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_rotaback_link2.STL",
+        "pos": [
+          0.05022765,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          -0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 6842
+      },
+      "right_hand_thumb_rota_tip": {
+        "body": "xhand_right_hand_thumb_rota_tip",
+        "file": "xhand1_v1.3/meshes/right_hand_thumb_rota_tip.STL",
+        "pos": [
+          -0.000174805,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          -0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      },
+      "right_hand_index_bend_link": {
+        "body": "xhand_right_hand_index_bend_link",
+        "file": "xhand1_v1.3/meshes/right_hand_index_bend_link.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 5272
+      },
+      "right_hand_index_rota_link1": {
+        "body": "xhand_right_hand_index_rota_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_index_rota_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 5770
+      },
+      "right_hand_index_rotaback_link1": {
+        "body": "xhand_right_hand_index_rota_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_index_rotaback_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.0558
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 7056
+      },
+      "right_hand_index_rota_link2": {
+        "body": "xhand_right_hand_index_rota_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_index_rota_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 6372
+      },
+      "right_hand_index_rotaback_link2": {
+        "body": "xhand_right_hand_index_rota_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_index_rotaback_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.042248292
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 5332
+      },
+      "right_hand_index_rota_tip": {
+        "body": "xhand_right_hand_index_rota_tip",
+        "file": "xhand1_v1.3/meshes/right_hand_index_rota_tip.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.000251708
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      },
+      "right_hand_mid_link1": {
+        "body": "xhand_right_hand_mid_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_mid_link1.STL",
+        "pos": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 7730
+      },
+      "right_hand_midback_link1": {
+        "body": "xhand_right_hand_mid_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_midback_link1.STL",
+        "pos": [
+          -0.0,
+          -0.0,
+          -0.0558
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 7056
+      },
+      "right_hand_mid_link2": {
+        "body": "xhand_right_hand_mid_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_mid_link2.STL",
+        "pos": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 6372
+      },
+      "right_hand_midback_link2": {
+        "body": "xhand_right_hand_mid_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_midback_link2.STL",
+        "pos": [
+          -0.0,
+          -0.0,
+          -0.042248292
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 5332
+      },
+      "right_hand_mid_tip": {
+        "body": "xhand_right_hand_mid_tip",
+        "file": "xhand1_v1.3/meshes/right_hand_mid_tip.STL",
+        "pos": [
+          -0.0,
+          0.0,
+          -0.000141
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      },
+      "right_hand_ring_link1": {
+        "body": "xhand_right_hand_ring_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_ring_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 7730
+      },
+      "right_hand_ringback_link1": {
+        "body": "xhand_right_hand_ring_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_ringback_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.0558
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 7056
+      },
+      "right_hand_ring_link2": {
+        "body": "xhand_right_hand_ring_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_ring_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 6372
+      },
+      "right_hand_ringback_link2": {
+        "body": "xhand_right_hand_ring_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_ringback_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.042248292
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 5332
+      },
+      "right_hand_ring_tip": {
+        "body": "xhand_right_hand_ring_tip",
+        "file": "xhand1_v1.3/meshes/right_hand_ring_tip.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.000251708
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      },
+      "right_hand_pinky_link1": {
+        "body": "xhand_right_hand_pinky_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_pinky_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 7730
+      },
+      "right_hand_pinkyback_link1": {
+        "body": "xhand_right_hand_pinky_link1",
+        "file": "xhand1_v1.3/meshes/right_hand_pinkyback_link1.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.0558
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 7056
+      },
+      "right_hand_pinky_link2": {
+        "body": "xhand_right_hand_pinky_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_pinky_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 6372
+      },
+      "right_hand_pinkyback_link2": {
+        "body": "xhand_right_hand_pinky_link2",
+        "file": "xhand1_v1.3/meshes/right_hand_pinkyback_link2.STL",
+        "pos": [
+          0.0,
+          0.0,
+          -0.042248292
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.941,
+          0.941,
+          0.941,
+          1.0
+        ],
+        "triangles": 5332
+      },
+      "right_hand_pinky_tip": {
+        "body": "xhand_right_hand_pinky_tip",
+        "file": "xhand1_v1.3/meshes/right_hand_pinky_tip.STL",
+        "pos": [
+          0.0,
+          0.0,
+          0.000251708
+        ],
+        "quat": [
+          0.0,
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "rgba": [
+          0.055,
+          0.055,
+          0.063,
+          1.0
+        ],
+        "triangles": 128
+      }
+    },
+    "limits": {
+      "right_hand_thumb_bend_joint": {
+        "official": [
+          0.0,
+          1.832
+        ],
+        "ours": [
+          -0.05,
+          1.83
+        ]
+      },
+      "right_hand_thumb_rota_joint1": {
+        "official": [
+          -0.698,
+          1.57
+        ],
+        "ours": [
+          -1.05,
+          1.57
+        ]
+      },
+      "right_hand_thumb_rota_joint2": {
+        "official": [
+          0.0,
+          1.57
+        ],
+        "ours": [
+          -0.175,
+          1.83
+        ]
+      },
+      "right_hand_index_bend_joint": {
+        "official": [
+          -0.174,
+          0.174
+        ],
+        "ours": [
+          -0.175,
+          0.175
+        ]
+      },
+      "right_hand_index_joint1": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_index_joint2": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_mid_joint1": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_mid_joint2": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_ring_joint1": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_ring_joint2": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_pinky_joint1": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      },
+      "right_hand_pinky_joint2": {
+        "official": [
+          0.0,
+          1.919
+        ],
+        "ours": [
+          -0.05,
+          1.92
+        ]
+      }
+    },
+    "open_meshes": 30,
+    "checks": {
+      "palm_gap_mm": 0.4,
+      "drift_mm": 0.0,
+      "drift_deg": 0.0
+    }
+  }
+}

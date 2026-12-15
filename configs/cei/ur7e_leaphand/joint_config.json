@@ -1,0 +1,36 @@
+{
+  "hand_joints": [
+    "leaphand_1",
+    "leaphand_0",
+    "leaphand_2",
+    "leaphand_3",
+    "leaphand_5",
+    "leaphand_4",
+    "leaphand_6",
+    "leaphand_7",
+    "leaphand_9",
+    "leaphand_8",
+    "leaphand_10",
+    "leaphand_11",
+    "leaphand_12",
+    "leaphand_13",
+    "leaphand_14",
+    "leaphand_15"
+  ],
+  "arm_joints": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "arm_home": {
+    "shoulder_pan_joint": 0.0,
+    "shoulder_lift_joint": -1.47,
+    "elbow_joint": 1.91,
+    "wrist_1_joint": 0.46,
+    "wrist_2_joint": 1.74,
+    "wrist_3_joint": 0.0
+  }
+}

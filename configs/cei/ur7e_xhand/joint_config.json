@@ -1,0 +1,32 @@
+{
+  "hand_joints": [
+    "xhand_right_hand_thumb_bend_joint",
+    "xhand_right_hand_thumb_rota_joint1",
+    "xhand_right_hand_thumb_rota_joint2",
+    "xhand_right_hand_index_bend_joint",
+    "xhand_right_hand_index_joint1",
+    "xhand_right_hand_index_joint2",
+    "xhand_right_hand_mid_joint1",
+    "xhand_right_hand_mid_joint2",
+    "xhand_right_hand_ring_joint1",
+    "xhand_right_hand_ring_joint2",
+    "xhand_right_hand_pinky_joint1",
+    "xhand_right_hand_pinky_joint2"
+  ],
+  "arm_joints": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "arm_home": {
+    "shoulder_pan_joint": 0.0,
+    "shoulder_lift_joint": -1.47,
+    "elbow_joint": 1.91,
+    "wrist_1_joint": 0.46,
+    "wrist_2_joint": 1.74,
+    "wrist_3_joint": 0.0
+  }
+}

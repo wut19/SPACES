@@ -1,0 +1,152 @@
+# ============================================================
+# SPACES .gitignore
+# ============================================================
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+
+# ----- Virtual environments -----
+.env
+.venv
+env/
+venv/
+ENV/
+
+# ----- Jupyter -----
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ----- IDE / editor -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ----- OS -----
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Model weights / checkpoints (never committed)
+# ============================================================
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.tflite
+*.pb
+
+# ----- TensorBoard / training logs -----
+events.out.tfevents.*
+runs/
+tb_logs/
+lightning_logs/
+
+# ----- Misc large artifacts -----
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Keep small example npy/npz under assets/examples if any (add !path to override)
+
+# ----- Generated media / outputs -----
+output/
+outputs/
+results/
+tmp/
+temp/
+
+# Optional: ignore mp4 outputs (uncomment if needed)
+# *.mp4
+
+# ============================================================
+# Datasets / raw data (not committed)
+# ============================================================
+data/
+# thirdparty/sam3 ships a source package literally named `data/` (its dataset
+# loaders) — re-include it so the generic `data/` rule above doesn't hide code.
+!thirdparty/sam3/sam3/train/data/
+
+# (also listed above)
+__pycache__/
+*.egg-info/
+*.egg-info
+
+# ----- assets/<embodiment>/: everything for one robot in one directory -----
+#   mjcf/    robot description + meshes    -> TRACKED (source, reviewable)
+#   data/    semantics config + bind pose  -> TRACKED, small, required to render
+#   robogs/  trained Gaussians             -> IGNORED, ~160 MB per embodiment
+#
+# The trained Gaussians must be excluded explicitly. They used to live in
+# thirdparty/robogs/results/ and were caught by the generic `results/` rule; under their
+# new name nothing matched them, which would have committed 1.6 GB of .ply.
+assets/*/robogs/
+
+# Palette textures spaces.rendering.render_sim derives next to a robot's MJCF on first use.
+assets/*/mjcf/assets/cei_sim/
+# The generic `data/` rule above matches a directory named data at ANY depth, so it also
+# hides assets/<emb>/data/. That is the wrong outcome: the semantics config (104 KB total)
+# and the bind poses (40 KB) are small, authored, and REQUIRED to render — a clone without
+# them cannot run the renderer at all. Re-included deliberately, one file type at a time,
+# rather than left to the accident of a rule written for datasets.
+# (git will not descend into an excluded directory, so the directory is re-included first.)
+!assets/*/data/
+assets/*/data/**
+!assets/*/data/config/
+!assets/*/data/config/*.json
+!assets/*/data/initial_poses/
+!assets/*/data/initial_poses/*.npy
+
+# ----- thirdparty/robogs: vendor the source, skip large binaries / build -----
+thirdparty/robogs/.git/
+# compiled CUDA/C++ extension artifacts
+thirdparty/robogs/**/build/
+thirdparty/robogs/**/*.pdf
+# render outputs written into this repo
+data/robogs_render/
+
+.codex
+.agents
+.vscode
+
+# Local paper/manuscript sources.
+article/
+
+# Local pipeline run logs (orchestrator stdout captures).
+run_logs/
+
+# Kiro CLI local agent state.
+.kiro/

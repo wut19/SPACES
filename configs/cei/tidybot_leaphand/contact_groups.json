@@ -1,0 +1,23 @@
+{
+  "_comment": [
+    "Thumb against ALL THREE fingers (power grasp).",
+    "index/middle/ring contact normals agree pairwise at cos = +1.00, so they form",
+    "one functional surface and can only sensibly oppose ONE gripper jaw; the thumb",
+    "opposes the other. Pooled matching left this ambiguous: the index is the finger",
+    "nearest the thumb (113 mm at the zero pose vs 158 mm middle, 203 mm ring), so",
+    "the cheapest way to cover both jaws was index+thumb -- measured index 49 mm from",
+    "the thumb tip but 102 mm from the middle finger, i.e. the index had left its",
+    "own neighbours. Grouping forbids that: the three fingers are scored against a",
+    "single jaw, so they close together."
+  ],
+  "groups": {
+    "thumb": [
+      "leaphand_thumb_fingertip"
+    ],
+    "fingers": [
+      "leaphand_fingertip",
+      "leaphand_fingertip_2",
+      "leaphand_fingertip_3"
+    ]
+  }
+}

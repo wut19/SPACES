@@ -1,0 +1,115 @@
+{
+  "source": {
+    "repo": "https://github.com/fiveages-sim/robot-descriptions-common",
+    "path": "dexhands/xhand1_description/meshes",
+    "license": "Apache-2.0",
+    "upstream": "official XHAND1_URDF_ver 1.3 (per package README)"
+  },
+  "note": "white back covers, welded to their segment by the published fixed joints; vertices pre-transformed into this repo's link frames",
+  "covers": {
+    "xhand_right_hand_index_rota_link2": {
+      "parts": [
+        {
+          "mesh": "xhand_right_hand_index_rota_link2_body.stl",
+          "rgba": "0.004 0.004 0.004 1",
+          "source": "index_rota2.glb",
+          "role": "body",
+          "faces": 6372
+        },
+        {
+          "mesh": "xhand_right_hand_index_rota_link2_cover.stl",
+          "rgba": "0.871 0.871 0.871 1",
+          "source": "index_rotaback2.glb",
+          "role": "cover",
+          "faces": 5332
+        }
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0422482924089404
+      ],
+      "our_mesh_is": "body",
+      "rmse_m": 0.001258,
+      "worst_m": 0.003905
+    },
+    "xhand_right_hand_mid_link2": {
+      "parts": [
+        {
+          "mesh": "xhand_right_hand_mid_link2_body.stl",
+          "rgba": "0.004 0.004 0.004 1",
+          "source": "index_rota2.glb",
+          "role": "body",
+          "faces": 6372
+        },
+        {
+          "mesh": "xhand_right_hand_mid_link2_cover.stl",
+          "rgba": "0.871 0.871 0.871 1",
+          "source": "index_rotaback2.glb",
+          "role": "cover",
+          "faces": 5332
+        }
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0422482924089405
+      ],
+      "our_mesh_is": "body",
+      "rmse_m": 0.001258,
+      "worst_m": 0.003905
+    },
+    "xhand_right_hand_ring_link2": {
+      "parts": [
+        {
+          "mesh": "xhand_right_hand_ring_link2_body.stl",
+          "rgba": "0.004 0.004 0.004 1",
+          "source": "index_rota2.glb",
+          "role": "body",
+          "faces": 6372
+        },
+        {
+          "mesh": "xhand_right_hand_ring_link2_cover.stl",
+          "rgba": "0.871 0.871 0.871 1",
+          "source": "index_rotaback2.glb",
+          "role": "cover",
+          "faces": 5332
+        }
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0422482924089406
+      ],
+      "our_mesh_is": "body",
+      "rmse_m": 0.001258,
+      "worst_m": 0.003905
+    },
+    "xhand_right_hand_pinky_link2": {
+      "parts": [
+        {
+          "mesh": "xhand_right_hand_pinky_link2_body.stl",
+          "rgba": "0.004 0.004 0.004 1",
+          "source": "index_rota2.glb",
+          "role": "body",
+          "faces": 6372
+        },
+        {
+          "mesh": "xhand_right_hand_pinky_link2_cover.stl",
+          "rgba": "0.871 0.871 0.871 1",
+          "source": "index_rotaback2.glb",
+          "role": "cover",
+          "faces": 5332
+        }
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.042248
+      ],
+      "our_mesh_is": "body",
+      "rmse_m": 0.001258,
+      "worst_m": 0.003905
+    }
+  }
+}

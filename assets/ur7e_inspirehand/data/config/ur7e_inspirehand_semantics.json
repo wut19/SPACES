@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/ur7e_inspirehand.xml",
+  "initial_pose": "../initial_poses/ur7e_inspirehand_initial.npy",
+  "trajectory": "../trajectories/ur7e_inspirehand.npy",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+    "inspirehand_thumb_proximal_yaw_joint",
+    "inspirehand_thumb_proximal_pitch_joint",
+    "inspirehand_thumb_intermediate_joint",
+    "inspirehand_thumb_distal_joint",
+    "inspirehand_index_proximal_joint",
+    "inspirehand_index_intermediate_joint",
+    "inspirehand_middle_proximal_joint",
+    "inspirehand_middle_intermediate_joint",
+    "inspirehand_ring_proximal_joint",
+    "inspirehand_ring_intermediate_joint",
+    "inspirehand_pinky_proximal_joint",
+    "inspirehand_pinky_intermediate_joint"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "base_link_inertia",
+      "driver_body": "base_link_inertia",
+      "items": [
+        {
+          "body": "base_link_inertia",
+          "geoms": [
+            "base_link_inertia_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "shoulder_link",
+      "driver_body": "shoulder_link",
+      "items": [
+        {
+          "body": "shoulder_link",
+          "geoms": [
+            "shoulder_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "upper_arm_link",
+      "driver_body": "upper_arm_link",
+      "items": [
+        {
+          "body": "upper_arm_link",
+          "geoms": [
+            "upper_arm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "forearm_link",
+      "driver_body": "forearm_link",
+      "items": [
+        {
+          "body": "forearm_link",
+          "geoms": [
+            "forearm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "wrist_1_link",
+      "driver_body": "wrist_1_link",
+      "items": [
+        {
+          "body": "wrist_1_link",
+          "geoms": [
+            "wrist_1_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "wrist_2_link",
+      "driver_body": "wrist_2_link",
+      "items": [
+        {
+          "body": "wrist_2_link",
+          "geoms": [
+            "wrist_2_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "wrist_3_link",
+      "driver_body": "wrist_3_link",
+      "items": [
+        {
+          "body": "wrist_3_link",
+          "geoms": [
+            "wrist_3_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "inspirehand_hand_base_link",
+      "driver_body": "inspirehand_hand_base_link",
+      "items": [
+        {
+          "body": "inspirehand_connector",
+          "geoms": [
+            "inspirehand_connector_visual"
+          ]
+        },
+        {
+          "body": "inspirehand_hand_base_link",
+          "geoms": [
+            "inspirehand_hand_base_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "inspirehand_thumb_proximal_base",
+      "driver_body": "inspirehand_thumb_proximal_base",
+      "items": [
+        {
+          "body": "inspirehand_thumb_proximal_base",
+          "geoms": [
+            "inspirehand_thumb_proximal_base_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "inspirehand_thumb_proximal",
+      "driver_body": "inspirehand_thumb_proximal",
+      "items": [
+        {
+          "body": "inspirehand_thumb_proximal",
+          "geoms": [
+            "inspirehand_thumb_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "inspirehand_thumb_intermediate",
+      "driver_body": "inspirehand_thumb_intermediate",
+      "items": [
+        {
+          "body": "inspirehand_thumb_intermediate",
+          "geoms": [
+            "inspirehand_thumb_intermediate_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "inspirehand_thumb_distal",
+      "driver_body": "inspirehand_thumb_distal",
+      "items": [
+        {
+          "body": "inspirehand_thumb_distal",
+          "geoms": [
+            "inspirehand_thumb_distal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "inspirehand_index_proximal",
+      "driver_body": "inspirehand_index_proximal",
+      "items": [
+        {
+          "body": "inspirehand_index_proximal",
+          "geoms": [
+            "inspirehand_index_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "inspirehand_index_intermediate",
+      "driver_body": "inspirehand_index_intermediate",
+      "items": [
+        {
+          "body": "inspirehand_index_intermediate",
+          "geoms": [
+            "inspirehand_index_intermediate_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "inspirehand_middle_proximal",
+      "driver_body": "inspirehand_middle_proximal",
+      "items": [
+        {
+          "body": "inspirehand_middle_proximal",
+          "geoms": [
+            "inspirehand_middle_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "inspirehand_middle_intermediate",
+      "driver_body": "inspirehand_middle_intermediate",
+      "items": [
+        {
+          "body": "inspirehand_middle_intermediate",
+          "geoms": [
+            "inspirehand_middle_intermediate_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "inspirehand_ring_proximal",
+      "driver_body": "inspirehand_ring_proximal",
+      "items": [
+        {
+          "body": "inspirehand_ring_proximal",
+          "geoms": [
+            "inspirehand_ring_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "inspirehand_ring_intermediate",
+      "driver_body": "inspirehand_ring_intermediate",
+      "items": [
+        {
+          "body": "inspirehand_ring_intermediate",
+          "geoms": [
+            "inspirehand_ring_intermediate_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "inspirehand_pinky_proximal",
+      "driver_body": "inspirehand_pinky_proximal",
+      "items": [
+        {
+          "body": "inspirehand_pinky_proximal",
+          "geoms": [
+            "inspirehand_pinky_proximal_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "inspirehand_pinky_intermediate",
+      "driver_body": "inspirehand_pinky_intermediate",
+      "items": [
+        {
+          "body": "inspirehand_pinky_intermediate",
+          "geoms": [
+            "inspirehand_pinky_intermediate_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "arm_config": "thirdparty/robogs/data/ur7e/config/ur7e_semantics.json",
+    "hand_config": "thirdparty/robogs/data/inspirehand/config/inspirehand_semantics.json",
+    "arm_mjcf": "thirdparty/robogs/mjcf_asset/ur7e/ur7e.xml",
+    "hand_mjcf": "thirdparty/robogs/mjcf_asset/inspirehand/inspirehand.xml",
+    "initial_pose_policy": "one-time concatenation of the standalone arm and hand initial poses"
+  },
+  "mount": {
+    "parent_body": "tool0",
+    "child_body": "inspirehand_connector",
+    "position_m": [
+      -0.00596,
+      3.6145e-05,
+      0.0
+    ],
+    "rotation_quat_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "basis": "the InspireHand connector z=0 plane and physical connector axis are aligned to the arm endpoint plane and flange axis"
+  }
+}

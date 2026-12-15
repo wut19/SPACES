@@ -1,0 +1,21 @@
+Primary source:
+  https://github.com/peterdavidfagan/franka_robotiq
+
+Package:
+  franka_robotiq_description
+
+Declared license in upstream package.xml:
+  BSD
+
+Declared upstream author/maintainer:
+  Peter David Fagan <peterdavidfagan@gmail.com>
+
+Additional reference:
+  https://github.com/soibkhon/franka_robotiq_gripper
+
+Notes:
+  This directory stores ROS/Xacro reference descriptions for a Franka Panda arm
+  with a Robotiq 2F-85 gripper. The main Xacro still depends on external ROS
+  packages franka_description and robotiq_description. Mesh files are not
+  vendored here yet; use the dependency packages or build a separate
+  self-contained expanded URDF before using tools that require local meshes.

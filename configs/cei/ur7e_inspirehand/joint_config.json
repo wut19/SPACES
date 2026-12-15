@@ -1,0 +1,33 @@
+{
+  "hand_joints": [
+    "inspirehand_thumb_proximal_yaw_joint",
+    "inspirehand_thumb_proximal_pitch_joint",
+    "inspirehand_thumb_intermediate_joint",
+    "inspirehand_thumb_distal_joint",
+    "inspirehand_index_proximal_joint",
+    "inspirehand_index_intermediate_joint",
+    "inspirehand_middle_proximal_joint",
+    "inspirehand_middle_intermediate_joint",
+    "inspirehand_ring_proximal_joint",
+    "inspirehand_ring_intermediate_joint",
+    "inspirehand_pinky_proximal_joint",
+    "inspirehand_pinky_intermediate_joint"
+  ],
+  "arm_joints": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "arm_home": {
+    "shoulder_pan_joint": 0.0,
+    "shoulder_lift_joint": -1.47,
+    "elbow_joint": 1.91,
+    "wrist_1_joint": 0.46,
+    "wrist_2_joint": 1.74,
+    "wrist_3_joint": 0.0
+  },
+  "_arm_home_comment": "UR7e shares no joint NAMES with the franka_robotiq source, so 0 of 6 arm joints can be seeded from the recorded trajectory \u2014 this is a cross-arm retarget. Without a ready pose the arm therefore starts at its ZERO pose, which for a UR arm is fully extended, and the init IK reaches the source end-effector from that branch: the upper arm ends up slung below the work surface. Identical to the value used by ur7e_leaphand / ur7e_ruihand / ur7e_xhand, which is the same arm. The fr3v2 variants need no arm_home because their joints are named joint1..joint7 like the source and are seeded from its frame 0."
+}

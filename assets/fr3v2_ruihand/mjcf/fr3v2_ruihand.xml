@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="fr3v2_ruihand">
+  <compiler angle="radian" meshdir="assets" autolimits="true" balanceinertia="true" />
+  <option integrator="implicitfast" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.15 0.55 0.85 0.0" />
+    </default>
+  </default>
+  <asset>
+    <material name="fr3v2_material" rgba="0.82 0.82 0.80 1" />
+    <material name="ur7e_material" rgba="0.70 0.70 0.70 1" />
+    <material name="leaphand_material" rgba="0.08 0.08 0.08 1" />
+    <material name="ruihand_material" rgba="0.898 0.918 0.929 1" />
+    <material name="xhand_material" rgba="0.792 0.820 0.933 1" />
+    <material name="connector_material" rgba="0.55 0.55 0.52 1" />
+    <mesh name="fr3v2_ruihand_connector" file="connector/fr3v2_ruihand_connector.stl" scale="0.888888888889 0.888888888889 0.4" />
+    <mesh name="ruihand_connector_extension" file="connector/fr3v2_ruihand_connector.stl" scale="0.444444444444 0.444444444444 0.5" />
+    <mesh name="link0_collision_0" file="fr3v2/meshes/collision/link0.stl" />
+    <mesh name="link0_visual_0" file="fr3v2/meshes/visual/link0.obj" />
+    <mesh name="link1_collision_0" file="fr3v2/meshes/collision/link1.stl" />
+    <mesh name="link1_visual_0" file="fr3v2/meshes/visual/link1.obj" />
+    <mesh name="link2_collision_0" file="fr3v2/meshes/collision/link2.stl" />
+    <mesh name="link2_visual_0" file="fr3v2/meshes/visual/link2.obj" />
+    <mesh name="link3_collision_0" file="fr3v2/meshes/collision/link3.stl" />
+    <mesh name="link3_visual_0" file="fr3v2/meshes/visual/link3.obj" />
+    <mesh name="link4_collision_0" file="fr3v2/meshes/collision/link4.stl" />
+    <mesh name="link4_visual_0" file="fr3v2/meshes/visual/link4.obj" />
+    <mesh name="link5_collision_0" file="fr3v2/meshes/collision/link5.stl" />
+    <mesh name="link5_visual_0" file="fr3v2/meshes/visual/link5.obj" />
+    <mesh name="link6_collision_0" file="fr3v2/meshes/collision/link6.stl" />
+    <mesh name="link6_visual_0" file="fr3v2/meshes/visual/link6.obj" />
+    <mesh name="link7_collision_0" file="fr3v2/meshes/collision/link7.stl" />
+    <mesh name="link7_visual_0" file="fr3v2/meshes/visual/link7.obj" />
+    <mesh name="ruihand_basez_link_visual_0" file="ruihand/basez_link.STL" />
+    <mesh name="ruihand_fz11_Link_visual_0" file="ruihand/fz11_Link.STL" />
+    <mesh name="ruihand_fz12_Link_visual_0" file="ruihand/fz12_Link.STL" />
+    <mesh name="ruihand_fz13_Link_visual_0" file="ruihand/fz13_Link.STL" />
+    <mesh name="ruihand_fz14_Link_visual_0" file="ruihand/fz14_Link.STL" />
+    <mesh name="ruihand_fz15_Link_visual_0" file="ruihand/fz15_Link.STL" />
+    <mesh name="ruihand_fz21_Link_visual_0" file="ruihand/fz21_Link.STL" />
+    <mesh name="ruihand_fz22_Link_visual_0" file="ruihand/fz22_Link.STL" />
+    <mesh name="ruihand_fz23_Link_visual_0" file="ruihand/fz23_Link.STL" />
+    <mesh name="ruihand_fz24_Link_visual_0" file="ruihand/fz24_Link.STL" />
+    <mesh name="ruihand_fz25_Link_visual_0" file="ruihand/fz25_Link.STL" />
+    <mesh name="ruihand_fz31_Link_visual_0" file="ruihand/fz31_Link.STL" />
+    <mesh name="ruihand_fz32_Link_visual_0" file="ruihand/fz32_Link.STL" />
+    <mesh name="ruihand_fz33_Link_visual_0" file="ruihand/fz33_Link.STL" />
+    <mesh name="ruihand_fz34_Link_visual_0" file="ruihand/fz34_Link.STL" />
+    <mesh name="ruihand_fz35_Link_visual_0" file="ruihand/fz35_Link.STL" />
+    <mesh name="ruihand_fz41_Link_visual_0" file="ruihand/fz41_Link.STL" />
+    <mesh name="ruihand_fz42_Link_visual_0" file="ruihand/fz42_Link.STL" />
+    <mesh name="ruihand_fz43_Link_visual_0" file="ruihand/fz43_Link.STL" />
+    <mesh name="ruihand_fz44_Link_visual_0" file="ruihand/fz44_Link.STL" />
+    <mesh name="ruihand_fz45_Link_visual_0" file="ruihand/fz45_Link.STL" />
+    <mesh name="ruihand_fz51_Link_visual_0" file="ruihand/fz51_Link.STL" />
+    <mesh name="ruihand_fz52_Link_visual_0" file="ruihand/fz52_Link.STL" />
+    <mesh name="ruihand_fz53_Link_visual_0" file="ruihand/fz53_Link.STL" />
+    <mesh name="ruihand_fz54_Link_visual_0" file="ruihand/fz54_Link.STL" />
+    <mesh name="ruihand_fz55_Link_visual_0" file="ruihand/fz55_Link.STL" />
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 2" mode="trackcom" />
+    <body name="base">
+      <body name="link0">
+        <inertial pos="-0.0172 0.0004 0.0745" mass="2.3966" fullinertia="0.009 0.0115 0.0085 0 0.002 0" />
+        <geom name="link0_visual_0" type="mesh" mesh="link0_visual_0" class="visual" material="fr3v2_material" />
+        <geom name="link0_collision_0" type="mesh" mesh="link0_collision_0" class="collision" />
+        <body name="link0_accelerometer_top" pos="-0.017402 -0.007872 0.04715" quat="-3.67320510335e-06 0.999999999993 0 -0" />
+        <body name="link0_accelerometer_bottom" pos="-0.019739 0.0015506 0.05075" quat="0.707105482511 0 0 -0.707108079859" />
+        <body name="link1" pos="0 0 0.333">
+          <joint name="joint1" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+          <inertial pos="-0.00458 0.027016 -0.0618" mass="2.4377" fullinertia="0.02324 0.02146 0.0055 0.000333 -0.000676 0.003739" />
+          <geom name="link1_visual_0" type="mesh" mesh="link1_visual_0" class="visual" material="fr3v2_material" />
+          <geom name="link1_collision_0" type="mesh" mesh="link1_collision_0" class="collision" />
+          <body name="link1_accelerometer_top" pos="0.017402 -0.093352 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 -0.707108079855 0.707105482506" />
+          <body name="link1_accelerometer_bottom" pos="0.01974 -0.08975 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+          <body name="link2" quat="0.707106781187 -0.707106781187 0 0">
+            <joint name="joint2" type="hinge" axis="0 0 1" range="-1.83609001667 1.83609001667" damping="0.003" />
+            <inertial pos="0.004541 -0.180691 -0.010479" mass="2.2375" fullinertia="0.019026 0.00566 0.017114 0.001241 0.000499 -0.001804" />
+            <geom name="link2_visual_0" type="mesh" mesh="link2_visual_0" class="visual" material="fr3v2_material" />
+            <geom name="link2_collision_0" type="mesh" mesh="link2_collision_0" class="collision" />
+            <body name="link2_accelerometer_top" pos="0.017403 -0.11515 0.00787" quat="-2.59734346696e-06 -2.59735300756e-06 0.707108079855 0.707105482506" />
+            <body name="link2_accelerometer_bottom" pos="0.019737 -0.11875 -0.00155" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" />
+            <body name="link3" pos="0 -0.316 0" quat="0.707106781187 0.707106781187 0 0">
+              <joint name="joint3" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+              <inertial pos="0.08254 0.019082 0.042027" mass="2.193082" fullinertia="0.010225 0.012398 0.006877 0.001144 0.003497 0.002156" />
+              <geom name="link3_visual_0" type="mesh" mesh="link3_visual_0" class="visual" material="fr3v2_material" />
+              <geom name="link3_collision_0" type="mesh" mesh="link3_collision_0" class="collision" />
+              <body name="link3_accelerometer_top" pos="0.065099 0.077352 -0.00787" quat="0.707105482511 -0.707108079859 0 0" />
+              <body name="link3_accelerometer_bottom" pos="0.062769 0.073756 0.00155" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+              <body name="link4" pos="0.0825 0 0" quat="0.707106781187 0.707106781187 0 0">
+                <joint name="joint4" type="hinge" axis="0 0 1" range="-3.07702001667 -0.116937083333" damping="0.003" />
+                <inertial pos="-0.087533 0.096335 0.01012" mass="2.181537" fullinertia="0.008878 0.007628 0.010295 -0.003749 0.001139 -0.00046" />
+                <geom name="link4_visual_0" type="mesh" mesh="link4_visual_0" class="visual" material="fr3v2_material" />
+                <geom name="link4_collision_0" type="mesh" mesh="link4_collision_0" class="collision" />
+                <body name="link4_accelerometer_top" pos="-0.0651 0.046152 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 0.707108079855 -0.707105482506" />
+                <body name="link4_accelerometer_bottom" pos="-0.062775 0.049753 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+                <body name="link5" pos="-0.0825 0.384 0" quat="0.707106781187 -0.707106781187 0 0">
+                  <joint name="joint5" type="hinge" axis="0 0 1" range="-2.87630335 2.87630335" damping="0.003" />
+                  <inertial pos="0.008383 0.01018 -0.053265" mass="2.186881" fullinertia="0.031874 0.029674 0.004751 0.000134 -0.000265 -0.004734" />
+                  <geom name="link5_visual_0" type="mesh" mesh="link5_visual_0" class="visual" material="fr3v2_material" />
+                  <geom name="link5_collision_0" type="mesh" mesh="link5_collision_0" class="collision" />
+                  <body name="link5_accelerometer_top" pos="-0.017363 0.085872 -0.00795" quat="0.707105482511 -0.707108079859 0 0" />
+                  <body name="link5_accelerometer_bottom" pos="-0.019742 0.082275 0.00146" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+                  <body name="link6" quat="0.707106781187 0.707106781187 0 0">
+                    <joint name="joint6" type="hinge" axis="0 0 1" range="0.43982265 4.62163335" damping="0.003" />
+                    <inertial pos="0.070391 -0.016074 -0.035025" mass="1.579681" fullinertia="0.00286 0.00391 0.00453 -0.000553 -0.000638 -0.00024" />
+                    <geom name="link6_visual_0" type="mesh" mesh="link6_visual_0" class="visual" material="fr3v2_material" />
+                    <geom name="link6_collision_0" type="mesh" mesh="link6_collision_0" class="collision" />
+                    <body name="link7" pos="0.088 0 0" quat="0.707106781187 0.707106781187 0 0">
+                      <joint name="joint7" type="hinge" axis="0 0 1" range="-3.05083335 3.05083335" damping="0.003" />
+                      <inertial pos="-0.009108 0.018151 0.064946" mass="0.694841" fullinertia="0.000899 0.001099 0.000702 0 -1.3e-05 -2.2e-05" />
+                      <geom name="link7_visual_0" type="mesh" mesh="link7_visual_0" class="visual" material="fr3v2_material" />
+                      <geom name="link7_collision_0" type="mesh" mesh="link7_collision_0" class="collision" />
+                      <body name="link8" pos="0 0 0.107">
+                        <body name="fr3v2_ruihand_connector" pos="0 0 -0.004">
+                          <geom name="fr3v2_ruihand_connector_visual" type="mesh" mesh="fr3v2_ruihand_connector" pos="0 0 0.004" material="connector_material" class="visual" />
+                          <geom name="ruihand_connector_extension_visual" type="mesh" mesh="ruihand_connector_extension" pos="0 0 0.02" material="connector_material" class="visual" />
+                          <body name="ruihand_basez_link" pos="0 0 0.04" quat="6.12323399574e-17 0 0 1">
+                            <inertial pos="-0.000343173693196 -0.00107533196816 0.0538785364397" mass="0.227678923959" fullinertia="0.000233949235618 8.94875887691e-05 0.000204633059327 7.90989515642e-06 1.1172341211e-06 -2.89929640916e-07" />
+                            <geom name="ruihand_basez_link_visual_0" type="mesh" mesh="ruihand_basez_link_visual_0" class="visual" material="ruihand_material" />
+                            <geom name="ruihand_basez_link_collision_0" type="mesh" mesh="ruihand_basez_link_visual_0" class="collision" />
+                            <body name="ruihand_fz11_Link" pos="0.0432740521182 -0.028010361692 0.0198" quat="0.707106781187 0 0 0.707106781187">
+                              <joint name="ruihand_fz11" type="hinge" axis="0 0 1" range="-0.5236 0.5236" />
+                              <inertial pos="-1.7945714359e-15 9.40220123979e-16 0.00899061986242" mass="0.00121360929922" fullinertia="2.58560142515e-08 4.4415457101e-08 3.46380536471e-08 1.10591413463e-08 -4.04031326458e-23 1.90437680619e-23" />
+                              <geom name="ruihand_fz11_Link_visual_0" type="mesh" mesh="ruihand_fz11_Link_visual_0" class="visual" material="ruihand_material" />
+                              <geom name="ruihand_fz11_Link_collision_0" type="mesh" mesh="ruihand_fz11_Link_visual_0" class="collision" />
+                              <body name="ruihand_fz12_Link" pos="0.0085193 -0.0039726 0.0141" quat="0.596359879067 -0.596362069623 -0.379939624832 0.379938229239">
+                                <joint name="ruihand_fz12" type="hinge" axis="0 0 1" range="0 1.57" />
+                                <inertial pos="-0.0219931136715 -0.00242991883749 0.00939663411233" mass="0.00867971105241" fullinertia="4.19465389343e-07 1.48378274279e-06 1.72593124812e-06 -1.70828148824e-08 -3.80668629308e-11 -3.94675866684e-11" />
+                                <geom name="ruihand_fz12_Link_visual_0" type="mesh" mesh="ruihand_fz12_Link_visual_0" class="visual" material="ruihand_material" />
+                                <geom name="ruihand_fz12_Link_collision_0" type="mesh" mesh="ruihand_fz12_Link_visual_0" class="collision" />
+                                <body name="ruihand_fz13_Link" pos="-0.04 0.0020036 0.0004">
+                                  <joint name="ruihand_fz13" type="hinge" axis="0 0 1" range="0 1.57" />
+                                  <inertial pos="-0.0126990507925 -0.00157345468912 0.00900093072895" mass="0.00476430658437" fullinertia="2.0250958928e-07 4.48784909975e-07 5.20433152925e-07 -5.40162774811e-08 -8.05266363836e-12 -4.20947067171e-11" />
+                                  <geom name="ruihand_fz13_Link_visual_0" type="mesh" mesh="ruihand_fz13_Link_visual_0" class="visual" material="ruihand_material" />
+                                  <geom name="ruihand_fz13_Link_collision_0" type="mesh" mesh="ruihand_fz13_Link_visual_0" class="collision" />
+                                  <body name="ruihand_fz14_Link" pos="-0.026394 -0.0056891 0.0005">
+                                    <joint name="ruihand_fz14" type="hinge" axis="0 0 1" range="0 1.57" />
+                                    <inertial pos="-0.00453291060027 0.00472963864385 0.00850028531723" mass="0.00501763174574" fullinertia="2.42260748249e-07 5.10623486839e-07 5.23917809101e-07 1.32389385112e-07 1.48296682719e-11 -6.07620683645e-12" />
+                                    <geom name="ruihand_fz14_Link_visual_0" type="mesh" mesh="ruihand_fz14_Link_visual_0" class="visual" material="ruihand_material" />
+                                    <geom name="ruihand_fz14_Link_collision_0" type="mesh" mesh="ruihand_fz14_Link_visual_0" class="collision" />
+                                    <body name="ruihand_fz15_Link" pos="-0.022081 0.0064251 0.0085" quat="0.999953915554 0 0 -0.00960035252164">
+                                      <inertial pos="0.00807621626555 -0.00279518121402 1.05982805132e-06" mass="0.00471873167071" fullinertia="1.7439666877e-07 3.14361854246e-07 2.68192719087e-07 3.59592178537e-08 -8.47908450547e-12 3.75583978768e-11" />
+                                      <geom name="ruihand_fz15_Link_visual_0" type="mesh" mesh="ruihand_fz15_Link_visual_0" class="visual" material="ruihand_material" />
+                                      <geom name="ruihand_fz15_Link_collision_0" type="mesh" mesh="ruihand_fz15_Link_visual_0" class="collision" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="ruihand_fz21_Link" pos="-0.0127 -0.03525 0.1127" quat="0.499998163397 0.499999999997 0.500001836603 0.499999999997">
+                              <joint name="ruihand_fz21" type="hinge" axis="0 0 1" range="-0.5236 0.5236" />
+                              <inertial pos="8.67361737988e-18 -1.38777878078e-17 0.00889061986242" mass="0.00121360929922" fullinertia="2.06990519491e-08 4.95724194034e-08 3.46380536471e-08 -1.09024171461e-21 -2.87214945252e-23 4.73933075958e-24" />
+                              <geom name="ruihand_fz21_Link_visual_0" type="mesh" mesh="ruihand_fz21_Link_visual_0" class="visual" material="ruihand_material" />
+                              <geom name="ruihand_fz21_Link_collision_0" type="mesh" mesh="ruihand_fz21_Link_visual_0" class="collision" />
+                              <body name="ruihand_fz22_Link" pos="0.0097 0 0.014" quat="-2.59734346696e-06 0.707105482506 -2.59735300756e-06 -0.707108079855">
+                                <joint name="ruihand_fz22" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                <inertial pos="-0.00242244594877 -0.0218789324044 0.0097041704761" mass="0.0084627891652" fullinertia="1.45078674231e-06 4.05775375043e-07 1.69324372838e-06 -1.85847798063e-08 5.82745974533e-12 2.23927690149e-12" />
+                                <geom name="ruihand_fz22_Link_visual_0" type="mesh" mesh="ruihand_fz22_Link_visual_0" class="visual" material="ruihand_material" />
+                                <geom name="ruihand_fz22_Link_collision_0" type="mesh" mesh="ruihand_fz22_Link_visual_0" class="collision" />
+                                <body name="ruihand_fz23_Link" pos="0.0020036 -0.04 0.0018" quat="-3.67320510335e-06 -0 0 0.999999999993">
+                                  <joint name="ruihand_fz23" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                  <inertial pos="0.00144556303041 0.0125380664486 0.0079121175602" mass="0.00427370521068" fullinertia="3.63123749139e-07 1.52556733134e-07 4.64266435903e-07 -4.77067794625e-08 -4.57504043951e-11 -1.35005307557e-10" />
+                                  <geom name="ruihand_fz23_Link_visual_0" type="mesh" mesh="ruihand_fz23_Link_visual_0" class="visual" material="ruihand_material" />
+                                  <geom name="ruihand_fz23_Link_collision_0" type="mesh" mesh="ruihand_fz23_Link_visual_0" class="collision" />
+                                  <body name="ruihand_fz24_Link" pos="0.0056891 0.026394 -0.0002">
+                                    <joint name="ruihand_fz24" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                    <inertial pos="-0.00466154898634 0.00436249932743 0.00810000010908" mass="0.00479708690079" fullinertia="4.75009026472e-07 2.17004046492e-07 5.04290146759e-07 1.27106630361e-07 2.70514553945e-13 -2.79529033156e-12" />
+                                    <geom name="ruihand_fz24_Link_visual_0" type="mesh" mesh="ruihand_fz24_Link_visual_0" class="visual" material="ruihand_material" />
+                                    <geom name="ruihand_fz24_Link_collision_0" type="mesh" mesh="ruihand_fz24_Link_visual_0" class="collision" />
+                                    <body name="ruihand_fz25_Link" pos="-0.00642512289447 0.022080710944 0.0081">
+                                      <inertial pos="0.00297644010695 -0.00793433108985 -1.04454911381e-06" mass="0.00435559867303" fullinertia="2.74467453829e-07 1.46865599403e-07 2.5072998555e-07 3.73354169241e-08 9.96459120675e-12 -1.59369412038e-11" />
+                                      <geom name="ruihand_fz25_Link_visual_0" type="mesh" mesh="ruihand_fz25_Link_visual_0" class="visual" material="ruihand_material" />
+                                      <geom name="ruihand_fz25_Link_collision_0" type="mesh" mesh="ruihand_fz25_Link_visual_0" class="collision" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="ruihand_fz31_Link" pos="-0.0127 -0.01175 0.1127" quat="0.499998163397 0.499999999997 0.500001836603 0.499999999997">
+                              <joint name="ruihand_fz31" type="hinge" axis="0 0 1" range="-0.5236 0.5236" />
+                              <inertial pos="3.46944695195e-17 0 0.00889061986242" mass="0.00121360929922" fullinertia="2.06990534269e-08 4.95724179256e-08 3.46380536471e-08 -6.53214829601e-12 5.44852685711e-23 -1.5673656972e-24" />
+                              <geom name="ruihand_fz31_Link_visual_0" type="mesh" mesh="ruihand_fz31_Link_visual_0" class="visual" material="ruihand_material" />
+                              <geom name="ruihand_fz31_Link_collision_0" type="mesh" mesh="ruihand_fz31_Link_visual_0" class="collision" />
+                              <body name="ruihand_fz32_Link" pos="0.0097 0 0.014" quat="-2.59734346696e-06 0.707105482506 -2.59735300756e-06 -0.707108079855">
+                                <joint name="ruihand_fz32" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                <inertial pos="-0.00230635436551 -0.0245468872463 0.00970601769879" mass="0.00970085709495" fullinertia="2.01206764507e-06 4.68755263352e-07 2.28717289308e-06 7.24905883191e-09 2.25496571418e-11 3.9784694521e-10" />
+                                <geom name="ruihand_fz32_Link_visual_0" type="mesh" mesh="ruihand_fz32_Link_visual_0" class="visual" material="ruihand_material" />
+                                <geom name="ruihand_fz32_Link_collision_0" type="mesh" mesh="ruihand_fz32_Link_visual_0" class="collision" />
+                                <body name="ruihand_fz33_Link" pos="0.0020038 -0.044999 0.0016102" quat="-3.67320507985e-06 -4.15494594379e-10 0.000113114999758 0.999999993596">
+                                  <joint name="ruihand_fz33" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                  <inertial pos="0.0016771977874 0.0171106598149 0.00809931802814" mass="0.00562429907358" fullinertia="7.47389909509e-07 2.15986389361e-07 8.96836484178e-07 -6.65996272978e-08 6.85392395706e-12 1.14697442406e-11" />
+                                  <geom name="ruihand_fz33_Link_visual_0" type="mesh" mesh="ruihand_fz33_Link_visual_0" class="visual" material="ruihand_material" />
+                                  <geom name="ruihand_fz33_Link_collision_0" type="mesh" mesh="ruihand_fz33_Link_visual_0" class="collision" />
+                                  <body name="ruihand_fz34_Link" pos="0.0054853 0.03558 0">
+                                    <joint name="ruihand_fz34" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                    <inertial pos="-0.00474818242682 0.00426803960633 0.00809999951756" mass="0.00479709005492" fullinertia="4.69802764695e-07 2.22210684193e-07 5.04290367342e-07 1.32182616135e-07 3.43103424235e-13 -2.8027629317e-12" />
+                                    <geom name="ruihand_fz34_Link_visual_0" type="mesh" mesh="ruihand_fz34_Link_visual_0" class="visual" material="ruihand_material" />
+                                    <geom name="ruihand_fz34_Link_collision_0" type="mesh" mesh="ruihand_fz34_Link_visual_0" class="collision" />
+                                    <body name="ruihand_fz35_Link" pos="-0.0068671 0.021947 0.0081" quat="0.99980716447 -0.000113008204281 -2.21959697161e-06 0.0196372375666">
+                                      <inertial pos="0.00282355930593 -0.00799001063525 -2.85317253618e-06" mass="0.00435560069957" fullinertia="2.75853550242e-07 1.45479125624e-07 2.50729960536e-07 3.4858325424e-08 1.75457817412e-11 -3.99641518988e-11" />
+                                      <geom name="ruihand_fz35_Link_visual_0" type="mesh" mesh="ruihand_fz35_Link_visual_0" class="visual" material="ruihand_material" />
+                                      <geom name="ruihand_fz35_Link_collision_0" type="mesh" mesh="ruihand_fz35_Link_visual_0" class="collision" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="ruihand_fz41_Link" pos="-0.0127 0.01175 0.1127" quat="0.499998163397 0.499999999997 0.500001836603 0.499999999997">
+                              <joint name="ruihand_fz41" type="hinge" axis="0 0 1" range="-0.5236 0.5236" />
+                              <inertial pos="8.25728374565e-16 -5.6898930012e-16 0.00889061986242" mass="0.00121360929922" fullinertia="2.06990519491e-08 4.95724194034e-08 3.46380536471e-08 -1.08986684791e-21 -3.07117145713e-23 3.97681601575e-24" />
+                              <geom name="ruihand_fz41_Link_visual_0" type="mesh" mesh="ruihand_fz41_Link_visual_0" class="visual" material="ruihand_material" />
+                              <geom name="ruihand_fz41_Link_collision_0" type="mesh" mesh="ruihand_fz41_Link_visual_0" class="collision" />
+                              <body name="ruihand_fz42_Link" pos="0.0097 0 0.014" quat="-2.59734346696e-06 0.707105482506 -2.59735300756e-06 -0.707108079855">
+                                <joint name="ruihand_fz42" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                <inertial pos="-0.00242239436152 -0.0218790022844 0.00970418924875" mass="0.00846272090336" fullinertia="1.4507811667e-06 4.05772553485e-07 1.69323532311e-06 -1.8588795844e-08 6.27252281664e-12 1.73232689183e-12" />
+                                <geom name="ruihand_fz42_Link_visual_0" type="mesh" mesh="ruihand_fz42_Link_visual_0" class="visual" material="ruihand_material" />
+                                <geom name="ruihand_fz42_Link_collision_0" type="mesh" mesh="ruihand_fz42_Link_visual_0" class="collision" />
+                                <body name="ruihand_fz43_Link" pos="0.0020036 -0.04 0.0018" quat="-3.67320510335e-06 0 -0 -0.999999999993">
+                                  <joint name="ruihand_fz43" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                  <inertial pos="0.00144556444581 0.0125380783509 0.00791209798733" mass="0.00427370927138" fullinertia="3.63124223109e-07 1.52556575388e-07 4.64266840054e-07 -4.77064764036e-08 -4.57671956632e-11 -1.348180751e-10" />
+                                  <geom name="ruihand_fz43_Link_visual_0" type="mesh" mesh="ruihand_fz43_Link_visual_0" class="visual" material="ruihand_material" />
+                                  <geom name="ruihand_fz43_Link_collision_0" type="mesh" mesh="ruihand_fz43_Link_visual_0" class="collision" />
+                                  <body name="ruihand_fz44_Link" pos="0.0056891 0.026394 -0.0002">
+                                    <joint name="ruihand_fz44" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                    <inertial pos="-0.00466154898628 0.00436249932743 0.00810000010908" mass="0.00479708690079" fullinertia="4.75009026472e-07 2.17004046492e-07 5.04290146759e-07 1.2710663036e-07 2.70514541165e-13 -2.79529030768e-12" />
+                                    <geom name="ruihand_fz44_Link_visual_0" type="mesh" mesh="ruihand_fz44_Link_visual_0" class="visual" material="ruihand_material" />
+                                    <geom name="ruihand_fz44_Link_collision_0" type="mesh" mesh="ruihand_fz44_Link_visual_0" class="collision" />
+                                    <body name="ruihand_fz45_Link" pos="-0.00642512289441 0.022080710944 0.0081" quat="0.9999539171 0 0 0.00960019147178">
+                                      <inertial pos="0.00282354560719 -0.00799001272647 -1.05215824539e-06" mass="0.00435559018942" fullinertia="2.75853690423e-07 1.4547887908e-07 2.5072973944e-07 3.48584083125e-08 9.82181470283e-12 -1.61338316882e-11" />
+                                      <geom name="ruihand_fz45_Link_visual_0" type="mesh" mesh="ruihand_fz45_Link_visual_0" class="visual" material="ruihand_material" />
+                                      <geom name="ruihand_fz45_Link_collision_0" type="mesh" mesh="ruihand_fz45_Link_visual_0" class="collision" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="ruihand_fz51_Link" pos="-0.0127999999999 0.0352499999999 0.1127" quat="0.5 0.5 0.5 0.5">
+                              <joint name="ruihand_fz51" type="hinge" axis="0 0 1" range="-0.5236 0.5236" />
+                              <inertial pos="5.33739719089e-14 5.94524429687e-14 0.00899061986241" mass="0.00121360929922" fullinertia="2.06990534269e-08 4.95724179256e-08 3.46380536471e-08 6.53214829729e-12 -3.67710626651e-23 -4.64323103012e-24" />
+                              <geom name="ruihand_fz51_Link_visual_0" type="mesh" mesh="ruihand_fz51_Link_visual_0" class="visual" material="ruihand_material" />
+                              <geom name="ruihand_fz51_Link_collision_0" type="mesh" mesh="ruihand_fz51_Link_visual_0" class="collision" />
+                              <body name="ruihand_fz52_Link" pos="0.0097 0 0.0141" quat="-0.707108076824 6.55161114177e-05 0.707105479476 6.55158516828e-05">
+                                <joint name="ruihand_fz52" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                <inertial pos="0.00246342248238 0.0167158509286 0.00966233264716" mass="0.00657269018137" fullinertia="6.88453851345e-07 2.94941097626e-07 8.75198238359e-07 -2.29350346466e-08 -1.92686903909e-11 -1.74500028514e-11" />
+                                <geom name="ruihand_fz52_Link_visual_0" type="mesh" mesh="ruihand_fz52_Link_visual_0" class="visual" material="ruihand_material" />
+                                <geom name="ruihand_fz52_Link_collision_0" type="mesh" mesh="ruihand_fz52_Link_visual_0" class="collision" />
+                                <body name="ruihand_fz53_Link" pos="-0.0020025 0.03 0.00155">
+                                  <joint name="ruihand_fz53" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                  <inertial pos="0.00139189295249 0.0105623722213 0.00810000876525" mass="0.00345238243726" fullinertia="2.49744964794e-07 1.34595723825e-07 3.07778556251e-07 -3.38118460336e-08 -1.0692347457e-11 4.22671685071e-12" />
+                                  <geom name="ruihand_fz53_Link_visual_0" type="mesh" mesh="ruihand_fz53_Link_visual_0" class="visual" material="ruihand_material" />
+                                  <geom name="ruihand_fz53_Link_collision_0" type="mesh" mesh="ruihand_fz53_Link_visual_0" class="collision" />
+                                  <body name="ruihand_fz54_Link" pos="0.0060847 0.022181 0.0001">
+                                    <joint name="ruihand_fz54" type="hinge" axis="0 0 -1" range="0 1.57" />
+                                    <inertial pos="-0.00453320968863 0.00449571825323 0.00800000047783" mass="0.00479708561029" fullinertia="4.82154239672e-07 2.09858766539e-07 5.04290144169e-07 1.19421786593e-07 1.88776072808e-13 -2.81174441444e-12" />
+                                    <geom name="ruihand_fz54_Link_visual_0" type="mesh" mesh="ruihand_fz54_Link_visual_0" class="visual" material="ruihand_material" />
+                                    <geom name="ruihand_fz54_Link_collision_0" type="mesh" mesh="ruihand_fz54_Link_visual_0" class="collision" />
+                                    <body name="ruihand_fz55_Link" pos="-0.0057827 0.022258 0.008" quat="0.999988051263 0.000113123648782 -5.52862297987e-07 -0.00488718051385">
+                                      <inertial pos="0.00282352245482 -0.00798999558296 7.6574761923e-07" mass="0.00435558936642" fullinertia="2.75853696457e-07 1.45478024665e-07 2.50729317322e-07 3.48582810673e-08 2.17708080581e-12 7.45351204291e-12" />
+                                      <geom name="ruihand_fz55_Link_visual_0" type="mesh" mesh="ruihand_fz55_Link_visual_0" class="visual" material="ruihand_material" />
+                                      <geom name="ruihand_fz55_Link_collision_0" type="mesh" mesh="ruihand_fz55_Link_visual_0" class="collision" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,14 @@
+{
+  "_comment": [
+    "Functional contact regions of the Robotiq 2F-85: two opposing jaws.",
+    "Their contact normals are measured at cos = -0.99 (i.e. facing each other),",
+    "so a grasp is defined by which target region opposes which jaw. Alignment",
+    "matches these groups one-to-one against the target's groups, instead of",
+    "pooling all 44 points into one cloud where any finger may claim any jaw.",
+    "Which target group takes which jaw is chosen by the optimiser, not here."
+  ],
+  "groups": {
+    "jaw_left": ["left_follower"],
+    "jaw_right": ["right_follower"]
+  }
+}

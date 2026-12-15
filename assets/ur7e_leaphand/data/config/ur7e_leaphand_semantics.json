@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/ur7e_leaphand.xml",
+  "initial_pose": "../initial_poses/ur7e_leaphand_initial.npy",
+  "trajectory": "../trajectories/ur7e_leaphand.npy",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+    "leaphand_1",
+    "leaphand_0",
+    "leaphand_2",
+    "leaphand_3",
+    "leaphand_5",
+    "leaphand_4",
+    "leaphand_6",
+    "leaphand_7",
+    "leaphand_9",
+    "leaphand_8",
+    "leaphand_10",
+    "leaphand_11",
+    "leaphand_12",
+    "leaphand_13",
+    "leaphand_14",
+    "leaphand_15"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "base_link_inertia",
+      "driver_body": "base_link_inertia",
+      "items": [
+        {
+          "body": "base_link_inertia",
+          "geoms": [
+            "base_link_inertia_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "shoulder_link",
+      "driver_body": "shoulder_link",
+      "items": [
+        {
+          "body": "shoulder_link",
+          "geoms": [
+            "shoulder_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "upper_arm_link",
+      "driver_body": "upper_arm_link",
+      "items": [
+        {
+          "body": "upper_arm_link",
+          "geoms": [
+            "upper_arm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "forearm_link",
+      "driver_body": "forearm_link",
+      "items": [
+        {
+          "body": "forearm_link",
+          "geoms": [
+            "forearm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "wrist_1_link",
+      "driver_body": "wrist_1_link",
+      "items": [
+        {
+          "body": "wrist_1_link",
+          "geoms": [
+            "wrist_1_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "wrist_2_link",
+      "driver_body": "wrist_2_link",
+      "items": [
+        {
+          "body": "wrist_2_link",
+          "geoms": [
+            "wrist_2_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "wrist_3_link",
+      "driver_body": "wrist_3_link",
+      "items": [
+        {
+          "body": "wrist_3_link",
+          "geoms": [
+            "wrist_3_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "leaphand_palm_lower",
+      "driver_body": "leaphand_palm_lower",
+      "items": [
+        {
+          "body": "leaphand_palm_lower",
+          "geoms": [
+            "leaphand_palm_lower_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "leaphand_mcp_joint",
+      "driver_body": "leaphand_mcp_joint",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint",
+          "geoms": [
+            "leaphand_mcp_joint_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "leaphand_pip",
+      "driver_body": "leaphand_pip",
+      "items": [
+        {
+          "body": "leaphand_pip",
+          "geoms": [
+            "leaphand_pip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "leaphand_dip",
+      "driver_body": "leaphand_dip",
+      "items": [
+        {
+          "body": "leaphand_dip",
+          "geoms": [
+            "leaphand_dip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "leaphand_fingertip",
+      "driver_body": "leaphand_fingertip",
+      "items": [
+        {
+          "body": "leaphand_fingertip",
+          "geoms": [
+            "leaphand_fingertip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "leaphand_mcp_joint_2",
+      "driver_body": "leaphand_mcp_joint_2",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint_2",
+          "geoms": [
+            "leaphand_mcp_joint_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "leaphand_pip_2",
+      "driver_body": "leaphand_pip_2",
+      "items": [
+        {
+          "body": "leaphand_pip_2",
+          "geoms": [
+            "leaphand_pip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "leaphand_dip_2",
+      "driver_body": "leaphand_dip_2",
+      "items": [
+        {
+          "body": "leaphand_dip_2",
+          "geoms": [
+            "leaphand_dip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "leaphand_fingertip_2",
+      "driver_body": "leaphand_fingertip_2",
+      "items": [
+        {
+          "body": "leaphand_fingertip_2",
+          "geoms": [
+            "leaphand_fingertip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "leaphand_mcp_joint_3",
+      "driver_body": "leaphand_mcp_joint_3",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint_3",
+          "geoms": [
+            "leaphand_mcp_joint_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "leaphand_pip_3",
+      "driver_body": "leaphand_pip_3",
+      "items": [
+        {
+          "body": "leaphand_pip_3",
+          "geoms": [
+            "leaphand_pip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "leaphand_dip_3",
+      "driver_body": "leaphand_dip_3",
+      "items": [
+        {
+          "body": "leaphand_dip_3",
+          "geoms": [
+            "leaphand_dip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "leaphand_fingertip_3",
+      "driver_body": "leaphand_fingertip_3",
+      "items": [
+        {
+          "body": "leaphand_fingertip_3",
+          "geoms": [
+            "leaphand_fingertip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "leaphand_pip_4",
+      "driver_body": "leaphand_pip_4",
+      "items": [
+        {
+          "body": "leaphand_pip_4",
+          "geoms": [
+            "leaphand_pip_4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "leaphand_thumb_pip",
+      "driver_body": "leaphand_thumb_pip",
+      "items": [
+        {
+          "body": "leaphand_thumb_pip",
+          "geoms": [
+            "leaphand_thumb_pip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "leaphand_thumb_dip",
+      "driver_body": "leaphand_thumb_dip",
+      "items": [
+        {
+          "body": "leaphand_thumb_dip",
+          "geoms": [
+            "leaphand_thumb_dip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "leaphand_thumb_fingertip",
+      "driver_body": "leaphand_thumb_fingertip",
+      "items": [
+        {
+          "body": "leaphand_thumb_fingertip",
+          "geoms": [
+            "leaphand_thumb_fingertip_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_todo/ur7e_leaphand/joint_angles_20260812_191125_874851.csv"
+  },
+  "mount_estimate": {
+    "connection": "direct_to_arm_endpoint",
+    "hand_mount_offset_xyz_m": [
+      0.03272799,
+      0.05878856,
+      0.0112776
+    ],
+    "hand_root_pos_m": [
+      0.03272799,
+      0.05878856,
+      0.0112776
+    ],
+    "hand_mount_rpy_rad": [
+      3.141592653589793,
+      0.0,
+      1.5707963267948966
+    ],
+    "basis": "LEAP hand back mounted directly to the arm endpoint"
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/fr3v2_xhand.xml",
+  "initial_pose": "../initial_poses/fr3v2_xhand_initial.npy",
+  "trajectory": "../trajectories/fr3v2_xhand.npy",
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "xhand_right_hand_thumb_bend_joint",
+    "xhand_right_hand_thumb_rota_joint1",
+    "xhand_right_hand_thumb_rota_joint2",
+    "xhand_right_hand_index_bend_joint",
+    "xhand_right_hand_index_joint1",
+    "xhand_right_hand_index_joint2",
+    "xhand_right_hand_mid_joint1",
+    "xhand_right_hand_mid_joint2",
+    "xhand_right_hand_ring_joint1",
+    "xhand_right_hand_ring_joint2",
+    "xhand_right_hand_pinky_joint1",
+    "xhand_right_hand_pinky_joint2"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "link0",
+      "driver_body": "link0",
+      "items": [
+        {
+          "body": "link0",
+          "geoms": [
+            "link0_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "link1",
+      "driver_body": "link1",
+      "items": [
+        {
+          "body": "link1",
+          "geoms": [
+            "link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "link2",
+      "driver_body": "link2",
+      "items": [
+        {
+          "body": "link2",
+          "geoms": [
+            "link2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "link3",
+      "driver_body": "link3",
+      "items": [
+        {
+          "body": "link3",
+          "geoms": [
+            "link3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "link4",
+      "driver_body": "link4",
+      "items": [
+        {
+          "body": "link4",
+          "geoms": [
+            "link4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "link5",
+      "driver_body": "link5",
+      "items": [
+        {
+          "body": "link5",
+          "geoms": [
+            "link5_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "link6",
+      "driver_body": "link6",
+      "items": [
+        {
+          "body": "link6",
+          "geoms": [
+            "link6_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "link7",
+      "driver_body": "link7",
+      "items": [
+        {
+          "body": "link7",
+          "geoms": [
+            "link7_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "xhand_right_hand_link",
+      "driver_body": "xhand_right_hand_link",
+      "items": [
+        {
+          "body": "fr3v2_xhand_connector",
+          "geoms": [
+            "fr3v2_xhand_connector_visual"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_link",
+          "geoms": [
+            "xhand_right_hand_link_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_ee_link",
+          "geoms": [
+            "xhand_right_hand_ee_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "xhand_right_hand_thumb_bend_link",
+      "driver_body": "xhand_right_hand_thumb_bend_link",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_bend_link",
+          "geoms": [
+            "xhand_right_hand_thumb_bend_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "xhand_right_hand_thumb_rota_link1",
+      "driver_body": "xhand_right_hand_thumb_rota_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_rota_link1",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "xhand_right_hand_thumb_rota_link2",
+      "driver_body": "xhand_right_hand_thumb_rota_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_rota_link2",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_thumb_rota_tip",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "xhand_right_hand_index_bend_link",
+      "driver_body": "xhand_right_hand_index_bend_link",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_bend_link",
+          "geoms": [
+            "xhand_right_hand_index_bend_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "xhand_right_hand_index_rota_link1",
+      "driver_body": "xhand_right_hand_index_rota_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_rota_link1",
+          "geoms": [
+            "xhand_right_hand_index_rota_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "xhand_right_hand_index_rota_link2",
+      "driver_body": "xhand_right_hand_index_rota_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_rota_link2",
+          "geoms": [
+            "xhand_right_hand_index_rota_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_index_rota_tip",
+          "geoms": [
+            "xhand_right_hand_index_rota_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "xhand_right_hand_mid_link1",
+      "driver_body": "xhand_right_hand_mid_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_mid_link1",
+          "geoms": [
+            "xhand_right_hand_mid_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "xhand_right_hand_mid_link2",
+      "driver_body": "xhand_right_hand_mid_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_mid_link2",
+          "geoms": [
+            "xhand_right_hand_mid_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_mid_tip",
+          "geoms": [
+            "xhand_right_hand_mid_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "xhand_right_hand_ring_link1",
+      "driver_body": "xhand_right_hand_ring_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_ring_link1",
+          "geoms": [
+            "xhand_right_hand_ring_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "xhand_right_hand_ring_link2",
+      "driver_body": "xhand_right_hand_ring_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_ring_link2",
+          "geoms": [
+            "xhand_right_hand_ring_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_ring_tip",
+          "geoms": [
+            "xhand_right_hand_ring_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "xhand_right_hand_pinky_link1",
+      "driver_body": "xhand_right_hand_pinky_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_pinky_link1",
+          "geoms": [
+            "xhand_right_hand_pinky_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "xhand_right_hand_pinky_link2",
+      "driver_body": "xhand_right_hand_pinky_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_pinky_link2",
+          "geoms": [
+            "xhand_right_hand_pinky_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_pinky_tip",
+          "geoms": [
+            "xhand_right_hand_pinky_tip_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_todo/fr3v2_xhand/fr3v2_xhand_joint_angles_20260812_233455_821663.csv"
+  },
+  "mount_estimate": {
+    "connection": "connector",
+    "hand_mount_offset_xyz_m": [
+      0.0,
+      0.0,
+      -0.018
+    ],
+    "hand_root_pos_m": [
+      0.0,
+      0.0,
+      0.0173849999607
+    ],
+    "hand_mount_rpy_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connector_shape": "round",
+    "connector_radius_m": 0.0315,
+    "connector_height_m": 0.0353849999607,
+    "basis": "ur_xhand-style cylinder sized to the 63 mm arm endpoint flange"
+  }
+}

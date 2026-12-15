@@ -1,0 +1,108 @@
+{
+  "source": {
+    "repo": "https://github.com/fiveages-sim/robot-descriptions-common",
+    "path": "dexhands/xhand1_description/meshes",
+    "license": "Apache-2.0",
+    "upstream": "official XHAND1_URDF_ver 1.3 (per package README)"
+  },
+  "note": "face-weighted glTF baseColorFactor per published part; the official white *_rotaback covers are separate links absent from this repo's meshes, so a faithful render of our geometry is darker than product photography",
+  "links": {
+    "xhand_right_hand_link": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "hand_link.glb"
+    },
+    "xhand_right_hand_thumb_bend_link": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "thumb_bend.glb"
+    },
+    "xhand_right_hand_thumb_rota_link1": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "thumb_rota1.glb",
+      "note": "long link (74.6 mm) -> grey"
+    },
+    "xhand_right_hand_thumb_rota_link2": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "thumb_rota2.glb",
+      "note": "long link (60.2 mm) -> grey"
+    },
+    "xhand_right_hand_thumb_rota_tip": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "thumb_rota2.glb"
+    },
+    "xhand_right_hand_index_bend_link": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "index_bend.glb",
+      "note": "long link (68.8 mm) -> grey"
+    },
+    "xhand_right_hand_index_rota_link1": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "index_rota1.glb",
+      "note": "long link (74.7 mm) -> grey"
+    },
+    "xhand_right_hand_index_rota_link2": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_index_rota_tip": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_mid_link1": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "mid_link1.glb",
+      "note": "long link (74.7 mm) -> grey"
+    },
+    "xhand_right_hand_mid_link2": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_mid_tip": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_ring_link1": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "mid_link1.glb",
+      "note": "long link (74.7 mm) -> grey"
+    },
+    "xhand_right_hand_ring_link2": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_ring_tip": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_pinky_link1": {
+      "rgba": "0.565 0.565 0.565 1",
+      "part": "mid_link1.glb",
+      "note": "long link (74.7 mm) -> grey"
+    },
+    "xhand_right_hand_pinky_link2": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_pinky_tip": {
+      "rgba": "0.004 0.004 0.004 1",
+      "part": "index_rota2.glb"
+    },
+    "xhand_right_hand_ee_link": {
+      "rgba": "0.871 0.871 0.871 1",
+      "part": "hand_back.glb"
+    }
+  },
+  "grey_override": {
+    "rule": "hand links whose longest mesh extent is >= 60.0 mm, excluding the palm",
+    "rgba": "0.565 0.565 0.565 1",
+    "measured": {
+      "xhand_right_hand_thumb_rota_link1": 74.6,
+      "xhand_right_hand_thumb_rota_link2": 60.2,
+      "xhand_right_hand_index_bend_link": 68.8,
+      "xhand_right_hand_index_rota_link1": 74.7,
+      "xhand_right_hand_mid_link1": 74.7,
+      "xhand_right_hand_ring_link1": 74.7,
+      "xhand_right_hand_pinky_link1": 74.7
+    },
+    "note": "AUTHORED, unlike the black: the manufacturer's hand has only black bodies and white back covers, and our meshes carry no cover geometry to paint white (every finger link is 22-34% on both sides of its dorsal axis, i.e. a plain tube). The grey is 144/255, a value already present on the UR7e arm palette, applied to the long segments so the hand reads as a hand rather than a single black silhouette."
+  }
+}

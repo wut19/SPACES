@@ -1,0 +1,29 @@
+{
+  "hand_joints": [
+    "dex3_right_hand_thumb_0_joint",
+    "dex3_right_hand_thumb_1_joint",
+    "dex3_right_hand_thumb_2_joint",
+    "dex3_right_hand_middle_0_joint",
+    "dex3_right_hand_middle_1_joint",
+    "dex3_right_hand_index_0_joint",
+    "dex3_right_hand_index_1_joint"
+  ],
+  "arm_joints": [
+    "xarm7_joint1",
+    "xarm7_joint2",
+    "xarm7_joint3",
+    "xarm7_joint4",
+    "xarm7_joint5",
+    "xarm7_joint6",
+    "xarm7_joint7"
+  ],
+  "arm_home": {
+    "xarm7_joint1": 0.0,
+    "xarm7_joint2": -0.0111,
+    "xarm7_joint3": -0.0,
+    "xarm7_joint4": 0.947,
+    "xarm7_joint5": -0.0,
+    "xarm7_joint6": 0.9581,
+    "xarm7_joint7": -0.0
+  }
+}

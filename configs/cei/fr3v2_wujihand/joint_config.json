@@ -1,0 +1,33 @@
+{
+  "hand_joints": [
+    "wujihand_r_thumb_cmc_flex",
+    "wujihand_r_thumb_cmc_abd",
+    "wujihand_r_thumb_mcp",
+    "wujihand_r_thumb_ip",
+    "wujihand_r_index_finger_mcp_flex",
+    "wujihand_r_index_finger_mcp_abd",
+    "wujihand_r_index_finger_pip",
+    "wujihand_r_index_finger_dip",
+    "wujihand_r_middle_finger_mcp_flex",
+    "wujihand_r_middle_finger_mcp_abd",
+    "wujihand_r_middle_finger_pip",
+    "wujihand_r_middle_finger_dip",
+    "wujihand_r_ring_finger_mcp_flex",
+    "wujihand_r_ring_finger_mcp_abd",
+    "wujihand_r_ring_finger_pip",
+    "wujihand_r_ring_finger_dip",
+    "wujihand_r_pinky_mcp_flex",
+    "wujihand_r_pinky_mcp_abd",
+    "wujihand_r_pinky_pip",
+    "wujihand_r_pinky_dip"
+  ],
+  "arm_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ]
+}

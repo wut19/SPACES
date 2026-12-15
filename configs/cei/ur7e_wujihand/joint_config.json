@@ -1,0 +1,41 @@
+{
+  "hand_joints": [
+    "wujihand_r_thumb_cmc_flex",
+    "wujihand_r_thumb_cmc_abd",
+    "wujihand_r_thumb_mcp",
+    "wujihand_r_thumb_ip",
+    "wujihand_r_index_finger_mcp_flex",
+    "wujihand_r_index_finger_mcp_abd",
+    "wujihand_r_index_finger_pip",
+    "wujihand_r_index_finger_dip",
+    "wujihand_r_middle_finger_mcp_flex",
+    "wujihand_r_middle_finger_mcp_abd",
+    "wujihand_r_middle_finger_pip",
+    "wujihand_r_middle_finger_dip",
+    "wujihand_r_ring_finger_mcp_flex",
+    "wujihand_r_ring_finger_mcp_abd",
+    "wujihand_r_ring_finger_pip",
+    "wujihand_r_ring_finger_dip",
+    "wujihand_r_pinky_mcp_flex",
+    "wujihand_r_pinky_mcp_abd",
+    "wujihand_r_pinky_pip",
+    "wujihand_r_pinky_dip"
+  ],
+  "arm_joints": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "arm_home": {
+    "shoulder_pan_joint": 0.0,
+    "shoulder_lift_joint": -1.47,
+    "elbow_joint": 1.91,
+    "wrist_1_joint": 0.46,
+    "wrist_2_joint": 1.74,
+    "wrist_3_joint": 0.0
+  },
+  "_arm_home_comment": "UR7e shares no joint NAMES with the franka_robotiq source, so 0 of 6 arm joints can be seeded from the recorded trajectory \u2014 this is a cross-arm retarget. Without a ready pose the arm therefore starts at its ZERO pose, which for a UR arm is fully extended, and the init IK reaches the source end-effector from that branch: the upper arm ends up slung below the work surface. Identical to the value used by ur7e_leaphand / ur7e_ruihand / ur7e_xhand, which is the same arm. The fr3v2 variants need no arm_home because their joints are named joint1..joint7 like the source and are seeded from its frame 0."
+}

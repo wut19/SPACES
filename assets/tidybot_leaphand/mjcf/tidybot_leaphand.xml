@@ -1,0 +1,207 @@
+<mujoco model="tidybot_leaphand">
+  <compiler angle="radian" meshdir="assets" autolimits="true" balanceinertia="true" />
+  <option integrator="implicitfast" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.15 0.55 0.85 0.0" />
+    </default>
+  </default>
+  <asset>
+    <material name="tidybot_black" rgba="0.11372549 0.11372549 0.10196078 1" />
+    <material name="tidybot_gray" rgba="0.62745098 0.65098039 0.64705882 1" />
+    <material name="tidybot_dark_gray" rgba="0.35294118 0.37647059 0.37254902 1" />
+    <material name="gen3_material" rgba="0.75294 0.75294 0.75294 1" />
+    <material name="leaphand_material" rgba="0.08 0.08 0.08 1" />
+    <mesh name="gen3_base_link" file="gen3/base_link.stl" />
+    <mesh name="gen3_bracelet_with_vision_link" file="gen3/bracelet_with_vision_link.stl" />
+    <mesh name="gen3_forearm_link" file="gen3/forearm_link.stl" />
+    <mesh name="gen3_half_arm_1_link" file="gen3/half_arm_1_link.stl" />
+    <mesh name="gen3_half_arm_2_link" file="gen3/half_arm_2_link.stl" />
+    <mesh name="gen3_shoulder_link" file="gen3/shoulder_link.stl" />
+    <mesh name="gen3_spherical_wrist_1_link" file="gen3/spherical_wrist_1_link.stl" />
+    <mesh name="gen3_spherical_wrist_2_link" file="gen3/spherical_wrist_2_link.stl" />
+    <mesh name="leaphand_dip_visual_0" file="leaphand/dip.stl" />
+    <mesh name="leaphand_fingertip_visual_0" file="leaphand/fingertip.stl" />
+    <mesh name="leaphand_mcp_joint_visual_0" file="leaphand/mcp_joint.stl" />
+    <mesh name="leaphand_palm_lower_visual_0" file="leaphand/palm_lower.stl" />
+    <mesh name="leaphand_pip_visual_0" file="leaphand/pip.stl" />
+    <mesh name="leaphand_thumb_dip_visual_0" file="leaphand/thumb_dip.stl" />
+    <mesh name="leaphand_thumb_fingertip_visual_0" file="leaphand/thumb_fingertip.stl" />
+    <mesh name="leaphand_thumb_pip_visual_0" file="leaphand/thumb_pip.stl" />
+    <mesh name="tidybot_arm_plate" file="tidybot/arm_plate.stl" />
+    <mesh name="tidybot_body" file="tidybot/body.stl" />
+    <mesh name="tidybot_bottom_plate" file="tidybot/bottom_plate.stl" />
+    <mesh name="tidybot_bumper" file="tidybot/bumper.stl" />
+    <mesh name="tidybot_top_plate" file="tidybot/top_plate.stl" />
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 2" mode="trackcom" />
+    <body name="tidybot_mount">
+      <body name="tidybot_base" pos="0 0 0" quat="1 0 0 0">
+        <geom name="tidybot_base_visual_0" type="mesh" mesh="tidybot_bumper" class="visual" material="tidybot_black" mass="0" />
+        <geom name="tidybot_base_visual_1" type="mesh" mesh="tidybot_bottom_plate" class="visual" material="tidybot_dark_gray" mass="0" />
+        <geom name="tidybot_base_visual_2" type="mesh" mesh="tidybot_body" class="visual" material="tidybot_gray" mass="0" />
+        <geom name="tidybot_base_visual_3" type="mesh" mesh="tidybot_top_plate" class="visual" material="tidybot_dark_gray" mass="0" />
+        <geom name="tidybot_base_visual_4" type="mesh" mesh="tidybot_arm_plate" class="visual" material="tidybot_gray" mass="0" />
+        <geom name="tidybot_base_collision_0" type="mesh" mesh="tidybot_bumper" class="collision" mass="0" />
+        <geom name="tidybot_base_collision_1" type="mesh" mesh="tidybot_bottom_plate" class="collision" mass="0" />
+        <geom name="tidybot_base_collision_2" type="mesh" mesh="tidybot_body" class="collision" mass="0" />
+        <geom name="tidybot_base_collision_3" type="mesh" mesh="tidybot_top_plate" class="collision" mass="0" />
+        <geom name="tidybot_base_collision_4" type="mesh" mesh="tidybot_arm_plate" class="collision" mass="0" />
+        <body name="gen3_base_link" pos="0 0 0.335" quat="1 0 0 0">
+          <inertial pos="-0.000648 -0.000166 0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755" />
+          <geom name="gen3_base_link_visual_0" type="mesh" mesh="gen3_base_link" class="visual" material="gen3_material" />
+          <geom name="gen3_base_link_collision_0" type="mesh" mesh="gen3_base_link" class="collision" />
+          <body name="gen3_shoulder_link" pos="0 0 0.15643" quat="0 1 0 0">
+            <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+            <joint name="gen3_joint_1" type="hinge" axis="0 0 1" range="-6.28318531 6.28318531" armature="0.1" />
+            <geom name="gen3_shoulder_link_visual_0" type="mesh" mesh="gen3_shoulder_link" class="visual" material="gen3_material" />
+            <geom name="gen3_shoulder_link_collision_0" type="mesh" mesh="gen3_shoulder_link" class="collision" />
+            <body name="gen3_half_arm_1_link" pos="0 0.005375 -0.12838" quat="1 1 0 0">
+              <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+              <joint name="gen3_joint_2" type="hinge" axis="0 0 1" range="-2.24 2.24" armature="0.1" />
+              <geom name="gen3_half_arm_1_link_visual_0" type="mesh" mesh="gen3_half_arm_1_link" class="visual" material="gen3_material" />
+              <geom name="gen3_half_arm_1_link_collision_0" type="mesh" mesh="gen3_half_arm_1_link" class="collision" />
+              <body name="gen3_half_arm_2_link" pos="0 -0.21038 -0.006375" quat="1 -1 0 0">
+                <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+                <joint name="gen3_joint_3" type="hinge" axis="0 0 1" range="-6.28318531 6.28318531" armature="0.1" />
+                <geom name="gen3_half_arm_2_link_visual_0" type="mesh" mesh="gen3_half_arm_2_link" class="visual" material="gen3_material" />
+                <geom name="gen3_half_arm_2_link_collision_0" type="mesh" mesh="gen3_half_arm_2_link" class="collision" />
+                <body name="gen3_forearm_link" pos="0 0.006375 -0.21038" quat="1 1 0 0">
+                  <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+                  <joint name="gen3_joint_4" type="hinge" axis="0 0 1" range="-2.57 2.57" armature="0.1" />
+                  <geom name="gen3_forearm_link_visual_0" type="mesh" mesh="gen3_forearm_link" class="visual" material="gen3_material" />
+                  <geom name="gen3_forearm_link_collision_0" type="mesh" mesh="gen3_forearm_link" class="collision" />
+                  <body name="gen3_spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="1 -1 0 0">
+                    <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                    <joint name="gen3_joint_5" type="hinge" axis="0 0 1" range="-6.28318531 6.28318531" armature="0.1" />
+                    <geom name="gen3_spherical_wrist_1_link_visual_0" type="mesh" mesh="gen3_spherical_wrist_1_link" class="visual" material="gen3_material" />
+                    <geom name="gen3_spherical_wrist_1_link_collision_0" type="mesh" mesh="gen3_spherical_wrist_1_link" class="collision" />
+                    <body name="gen3_spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="1 1 0 0">
+                      <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                      <joint name="gen3_joint_6" type="hinge" axis="0 0 1" range="-2.09 2.09" armature="0.1" />
+                      <geom name="gen3_spherical_wrist_2_link_visual_0" type="mesh" mesh="gen3_spherical_wrist_2_link" class="visual" material="gen3_material" />
+                      <geom name="gen3_spherical_wrist_2_link_collision_0" type="mesh" mesh="gen3_spherical_wrist_2_link" class="collision" />
+                      <body name="gen3_bracelet_link" pos="0 -0.10593 -0.00017505" quat="1 -1 0 0">
+                        <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                        <joint name="gen3_joint_7" type="hinge" axis="0 0 1" range="-6.28318531 6.28318531" armature="0.1" />
+                        <geom name="gen3_bracelet_link_visual_0" type="mesh" mesh="gen3_bracelet_with_vision_link" class="visual" material="gen3_material" />
+                        <geom name="gen3_bracelet_link_collision_0" type="mesh" mesh="gen3_bracelet_with_vision_link" class="collision" />
+                        <body name="gen3_tool0" pos="0 0 -0.06149039" quat="0 -1 1 0">
+                          <body name="leaphand_palm_lower" pos="0.03272799 0.05878856 0.0112776" quat="4.32978028118e-17 0.707106781187 0.707106781187 4.32978028118e-17">
+                            <inertial pos="0 0 0" mass="0.237" fullinertia="0.000354094 0.000260915 0.000529257 -1.193e-06 -2.445e-06 -2.905e-06" />
+                            <geom pos="-0.0200952496529 0.0257577561349 -0.0347224035785" name="leaphand_palm_lower_visual_0" type="mesh" mesh="leaphand_palm_lower_visual_0" class="visual" material="leaphand_material" />
+                            <geom pos="-0.0200952496529 0.0257577561349 -0.0347224035785" name="leaphand_palm_lower_collision_0" type="mesh" mesh="leaphand_palm_lower_visual_0" class="collision" />
+                            <body name="leaphand_mcp_joint" pos="-0.00709524965286 0.0230577561349 -0.0187224035785" quat="0.5 0.5 0.5 -0.5">
+                              <joint name="leaphand_1" type="hinge" axis="0 0 -1" range="-0.314 2.23" />
+                              <inertial pos="0 0 0" mass="0.044" fullinertia="1.1499e-05 7.796e-06 1.4759e-05 3.049e-06 1.21e-07 1.12e-07" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_visual_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="visual" material="leaphand_material" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_collision_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="collision" />
+                              <body name="leaphand_pip" pos="-0.0122 0.0381 0.0145" quat="0.5 -0.5 -0.5 0.5">
+                                <joint name="leaphand_0" type="hinge" axis="0 0 -1" range="-1.047 1.047" />
+                                <inertial pos="0 0 0" mass="0.032" fullinertia="4.798e-06 2.862e-06 4.234e-06 1.2e-08 4e-09 1.1e-08" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_visual_0" type="mesh" mesh="leaphand_pip_visual_0" class="visual" material="leaphand_material" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_collision_0" type="mesh" mesh="leaphand_pip_visual_0" class="collision" />
+                                <body name="leaphand_dip" pos="0.015 0.0143 -0.013" quat="0.5 0.5 -0.5 0.5">
+                                  <joint name="leaphand_2" type="hinge" axis="0 0 -1" range="-0.506 1.885" />
+                                  <inertial pos="0 0 0" mass="0.037" fullinertia="5.542e-06 5.727e-06 6.682e-06 -6.07e-07 -1.7e-08 -2.3e-08" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -2.2197740527e-32 2.25375556211e-32" name="leaphand_dip_visual_0" type="mesh" mesh="leaphand_dip_visual_0" class="visual" material="leaphand_material" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -2.2197740527e-32 2.25375556211e-32" name="leaphand_dip_collision_0" type="mesh" mesh="leaphand_dip_visual_0" class="collision" />
+                                  <body name="leaphand_fingertip" pos="-4.08805824956e-09 -0.0361000042104 0.0002">
+                                    <joint name="leaphand_3" type="hinge" axis="0 0 -1" range="-0.366 2.042" />
+                                    <inertial pos="0 0 0" mass="0.016" fullinertia="3.368e-06 1.556e-06 2.863e-06 1.15e-07 0 0" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 2.2197740527e-32 -5.99655898503e-34" name="leaphand_fingertip_visual_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="visual" material="leaphand_material" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 2.2197740527e-32 -5.99655898503e-34" name="leaphand_fingertip_collision_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="collision" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="leaphand_mcp_joint_2" pos="-0.00709524965286 -0.0223922438651 -0.0187224035785" quat="0.5 0.5 0.5 -0.5">
+                              <joint name="leaphand_5" type="hinge" axis="0 0 -1" range="-0.314 2.23" />
+                              <inertial pos="0 0 0" mass="0.044" fullinertia="1.1499e-05 7.796e-06 1.4759e-05 3.049e-06 1.21e-07 1.12e-07" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_2_visual_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="visual" material="leaphand_material" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_2_collision_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="collision" />
+                              <body name="leaphand_pip_2" pos="-0.0122 0.0381 0.0145" quat="0.5 -0.5 -0.5 0.5">
+                                <joint name="leaphand_4" type="hinge" axis="0 0 -1" range="-1.047 1.047" />
+                                <inertial pos="0 0 0" mass="0.032" fullinertia="4.798e-06 2.862e-06 4.234e-06 1.2e-08 4e-09 1.1e-08" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_2_visual_0" type="mesh" mesh="leaphand_pip_visual_0" class="visual" material="leaphand_material" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_2_collision_0" type="mesh" mesh="leaphand_pip_visual_0" class="collision" />
+                                <body name="leaphand_dip_2" pos="0.015 0.0143 -0.013" quat="0.5 0.5 -0.5 0.5">
+                                  <joint name="leaphand_6" type="hinge" axis="0 0 -1" range="-0.506 1.885" />
+                                  <inertial pos="0 0 0" mass="0.037" fullinertia="5.542e-06 5.727e-06 6.682e-06 -6.07e-07 -1.7e-08 -2.3e-08" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -7.20409160826e-32 1.05734668926e-32" name="leaphand_dip_2_visual_0" type="mesh" mesh="leaphand_dip_visual_0" class="visual" material="leaphand_material" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -7.20409160826e-32 1.05734668926e-32" name="leaphand_dip_2_collision_0" type="mesh" mesh="leaphand_dip_visual_0" class="collision" />
+                                  <body name="leaphand_fingertip_2" pos="1.00613961607e-16 -0.0361 0.0002">
+                                    <joint name="leaphand_7" type="hinge" axis="0 0 -1" range="-0.366 2.042" />
+                                    <inertial pos="0 0 0" mass="0.016" fullinertia="3.368e-06 1.556e-06 2.863e-06 1.15e-07 0 0" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 7.20409160826e-32 2.15897989414e-33" name="leaphand_fingertip_2_visual_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="visual" material="leaphand_material" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 7.20409160826e-32 2.15897989414e-33" name="leaphand_fingertip_2_collision_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="collision" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="leaphand_mcp_joint_3" pos="-0.00709524544264 -0.0678422438651 -0.0187224076664" quat="0.5 0.5 0.5 -0.5">
+                              <joint name="leaphand_9" type="hinge" axis="0 0 -1" range="-0.314 2.23" />
+                              <inertial pos="0 0 0" mass="0.044" fullinertia="1.1499e-05 7.796e-06 1.4759e-05 3.049e-06 1.21e-07 1.12e-07" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_3_visual_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="visual" material="leaphand_material" />
+                              <geom pos="0.00840690226117 0.00776624385972 0.014657354985" name="leaphand_mcp_joint_3_collision_0" type="mesh" mesh="leaphand_mcp_joint_visual_0" class="collision" />
+                              <body name="leaphand_pip_3" pos="-0.0122 0.0381 0.0145" quat="0.5 -0.5 -0.5 0.5">
+                                <joint name="leaphand_8" type="hinge" axis="0 0 -1" range="-1.047 1.047" />
+                                <inertial pos="0 0 0" mass="0.032" fullinertia="4.798e-06 2.862e-06 4.234e-06 1.2e-08 4e-09 1.1e-08" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_3_visual_0" type="mesh" mesh="leaphand_pip_visual_0" class="visual" material="leaphand_material" />
+                                <geom pos="0.00964336309227 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_3_collision_0" type="mesh" mesh="leaphand_pip_visual_0" class="collision" />
+                                <body name="leaphand_dip_3" pos="0.015 0.0143 -0.013" quat="0.5 0.5 -0.5 0.5">
+                                  <joint name="leaphand_10" type="hinge" axis="0 0 -1" range="-0.506 1.885" />
+                                  <inertial pos="0 0 0" mass="0.037" fullinertia="5.542e-06 5.727e-06 6.682e-06 -6.07e-07 -1.7e-08 -2.3e-08" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -7.78270580381e-33 -7.04782555696e-34" name="leaphand_dip_3_visual_0" type="mesh" mesh="leaphand_dip_visual_0" class="visual" material="leaphand_material" />
+                                  <geom pos="0.0211333528952 -0.0084321191467 0.0097850881621" quat="6.12323399574e-17 -1 -7.78270580381e-33 -7.04782555696e-34" name="leaphand_dip_3_collision_0" type="mesh" mesh="leaphand_dip_visual_0" class="collision" />
+                                  <body name="leaphand_fingertip_3" pos="9.71445146547e-17 -0.0361 0.0002">
+                                    <joint name="leaphand_11" type="hinge" axis="0 0 -1" range="-0.366 2.042" />
+                                    <inertial pos="0 0 0" mass="0.016" fullinertia="3.368e-06 1.556e-06 2.863e-06 1.15e-07 0 0" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 7.78270580381e-33 -4.30853584753e-33" name="leaphand_fingertip_3_visual_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="visual" material="leaphand_material" />
+                                    <geom pos="0.0132864241085 -0.00611423838654 0.0145" quat="6.12323399574e-17 1 7.78270580381e-33 -4.30853584753e-33" name="leaphand_fingertip_3_collision_0" type="mesh" mesh="leaphand_fingertip_visual_0" class="collision" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="leaphand_pip_4" pos="-0.0693952496529 -0.0012422438651 -0.0216224035785" quat="0.707106781187 -2.91263528567e-17 0.707106781187 2.91263528567e-17">
+                              <joint name="leaphand_12" type="hinge" axis="0 0 -1" range="-0.349 2.094" />
+                              <inertial pos="0 0 0" mass="0.032" fullinertia="4.798e-06 2.862e-06 4.234e-06 1.2e-08 4e-09 1.1e-08" />
+                              <geom pos="-0.00535663690773 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_4_visual_0" type="mesh" mesh="leaphand_pip_visual_0" class="visual" material="leaphand_material" />
+                              <geom pos="-0.00535663690773 0.0003 0.000784034010417" quat="0.5 -0.5 -0.5 -0.5" name="leaphand_pip_4_collision_0" type="mesh" mesh="leaphand_pip_visual_0" class="collision" />
+                              <body name="leaphand_thumb_pip" pos="-2.77555756156e-17 0.0143 -0.013" quat="0.5 0.5 -0.5 0.5">
+                                <joint name="leaphand_13" type="hinge" axis="0 0 -1" range="-0.47 2.443" />
+                                <inertial pos="0 0 0" mass="0.003" fullinertia="5.93e-07 5.49e-07 2.24e-07 0 0 0" />
+                                <geom pos="0.0119619207706 -5.30825383649e-16 -0.0158526489567" quat="0.707106781187 0.707106781187 5.67460207932e-47 -5.67460207933e-47" name="leaphand_thumb_pip_visual_0" type="mesh" mesh="leaphand_thumb_pip_visual_0" class="visual" material="leaphand_material" />
+                                <geom pos="0.0119619207706 -5.30825383649e-16 -0.0158526489567" quat="0.707106781187 0.707106781187 5.67460207932e-47 -5.67460207933e-47" name="leaphand_thumb_pip_collision_0" type="mesh" mesh="leaphand_thumb_pip_visual_0" class="collision" />
+                                <body name="leaphand_thumb_dip" pos="0 0.0145 -0.017" quat="0.707106781187 -0.707106781187 6.97261119368e-32 -6.97261119368e-32">
+                                  <joint name="leaphand_14" type="hinge" axis="0 0 -1" range="-1.2 1.9" />
+                                  <inertial pos="0 0 0" mass="0.038" fullinertia="8.474e-06 3.841e-06 7.679e-06 2.41e-07 2.6e-08 2.5e-08" />
+                                  <geom pos="0.0439687157072 0.0579529529737 -0.00862867644937" name="leaphand_thumb_dip_visual_0" type="mesh" mesh="leaphand_thumb_dip_visual_0" class="visual" material="leaphand_material" />
+                                  <geom pos="0.0439687157072 0.0579529529737 -0.00862867644937" name="leaphand_thumb_dip_collision_0" type="mesh" mesh="leaphand_thumb_dip_visual_0" class="collision" />
+                                  <body name="leaphand_thumb_fingertip" pos="-1.2490009027e-16 0.0466 0.0002" quat="6.12323399574e-17 -2.7117093617e-31 7.5485836767e-45 1">
+                                    <joint name="leaphand_15" type="hinge" axis="0 0 -1" range="-1.34 1.88" />
+                                    <inertial pos="0 0 0" mass="0.049" fullinertia="2.0372e-05 4.336e-06 1.9845e-05 -4.89e-07 -3e-08 -9.7e-08" />
+                                    <geom pos="0.0625595384627 0.0784596829114 0.0489929118073" name="leaphand_thumb_fingertip_visual_0" type="mesh" mesh="leaphand_thumb_fingertip_visual_0" class="visual" material="leaphand_material" />
+                                    <geom pos="0.0625595384627 0.0784596829114 0.0489929118073" name="leaphand_thumb_fingertip_collision_0" type="mesh" mesh="leaphand_thumb_fingertip_visual_0" class="collision" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

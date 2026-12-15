@@ -1,0 +1,23 @@
+{
+  "_comment": [
+    "Simulation test bed only (spaces.sim.convert passes --contact_groups_variant sim to",
+    "spaces.cei.align_dataset). Thumb against ALL FOUR fingers (power grasp), matching the two",
+    "opposing jaws of the Robotiq source one-to-one instead of pooling all five pads into one",
+    "cloud. Which target group takes which jaw is chosen by the optimiser, not declared here.",
+    "",
+    "Production retargeting to ur7e_xhand keeps pooled matching (there is no",
+    "contact_groups.json for it): grouping the XHand lowered the gripper correlation of",
+    "real-data retargets (+0.442 -> +0.324, see ../ur7e_wujihand/contact_groups.json)."
+  ],
+  "groups": {
+    "thumb": [
+      "xhand_right_hand_thumb_rota_link2"
+    ],
+    "fingers": [
+      "xhand_right_hand_index_rota_link2",
+      "xhand_right_hand_mid_link2",
+      "xhand_right_hand_ring_link2",
+      "xhand_right_hand_pinky_link2"
+    ]
+  }
+}

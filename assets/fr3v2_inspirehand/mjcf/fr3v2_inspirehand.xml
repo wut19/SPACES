@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="fr3v2_inspirehand">
+  <compiler angle="radian" meshdir="assets" autolimits="true" balanceinertia="true" />
+  <option integrator="implicitfast" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.15 0.55 0.85 0.0" />
+    </default>
+  </default>
+  <asset>
+    <material name="fr3v2_material" rgba="0.82 0.82 0.80 1" />
+    <mesh name="link0_collision_0" file="fr3v2/meshes/collision/link0.stl" />
+    <mesh name="link0_visual_0" file="fr3v2/meshes/visual/link0.obj" />
+    <mesh name="link1_collision_0" file="fr3v2/meshes/collision/link1.stl" />
+    <mesh name="link1_visual_0" file="fr3v2/meshes/visual/link1.obj" />
+    <mesh name="link2_collision_0" file="fr3v2/meshes/collision/link2.stl" />
+    <mesh name="link2_visual_0" file="fr3v2/meshes/visual/link2.obj" />
+    <mesh name="link3_collision_0" file="fr3v2/meshes/collision/link3.stl" />
+    <mesh name="link3_visual_0" file="fr3v2/meshes/visual/link3.obj" />
+    <mesh name="link4_collision_0" file="fr3v2/meshes/collision/link4.stl" />
+    <mesh name="link4_visual_0" file="fr3v2/meshes/visual/link4.obj" />
+    <mesh name="link5_collision_0" file="fr3v2/meshes/collision/link5.stl" />
+    <mesh name="link5_visual_0" file="fr3v2/meshes/visual/link5.obj" />
+    <mesh name="link6_collision_0" file="fr3v2/meshes/collision/link6.stl" />
+    <mesh name="link6_visual_0" file="fr3v2/meshes/visual/link6.obj" />
+    <mesh name="link7_collision_0" file="fr3v2/meshes/collision/link7.stl" />
+    <mesh name="link7_visual_0" file="fr3v2/meshes/visual/link7.obj" />
+    <material name="inspirehand_material" rgba="0.18 0.20 0.22 1" />
+    <material name="connector_material" rgba="0.55 0.55 0.52 1" />
+    <mesh name="inspirehand_connector" file="connector/inspirehand_connector.stl" />
+    <mesh name="inspirehand_hand_base_link_visual_0" file="inspirehand/visual/right_base_link.obj" />
+    <mesh name="inspirehand_index_intermediate_collision_0" file="inspirehand/collision/right_index_intermediate.obj" />
+    <mesh name="inspirehand_index_intermediate_visual_0" file="inspirehand/visual/right_index_intermediate.obj" />
+    <mesh name="inspirehand_index_proximal_collision_0" file="inspirehand/collision/right_index_proximal.obj" />
+    <mesh name="inspirehand_index_proximal_visual_0" file="inspirehand/visual/right_index_proximal.obj" />
+    <mesh name="inspirehand_middle_intermediate_collision_0" file="inspirehand/collision/right_middle_intermediate.obj" />
+    <mesh name="inspirehand_middle_intermediate_visual_0" file="inspirehand/visual/right_middle_intermediate.obj" />
+    <mesh name="inspirehand_pinky_intermediate_collision_0" file="inspirehand/collision/right_pinky_intermediate.obj" />
+    <mesh name="inspirehand_pinky_intermediate_visual_0" file="inspirehand/visual/right_pinky_intermediate.obj" />
+    <mesh name="inspirehand_thumb_distal_collision_0" file="inspirehand/collision/right_thumb_distal.obj" />
+    <mesh name="inspirehand_thumb_distal_visual_0" file="inspirehand/visual/right_thumb_distal.obj" />
+    <mesh name="inspirehand_thumb_intermediate_collision_0" file="inspirehand/collision/right_thumb_intermediate.obj" />
+    <mesh name="inspirehand_thumb_intermediate_visual_0" file="inspirehand/visual/right_thumb_intermediate.obj" />
+    <mesh name="inspirehand_thumb_proximal_base_collision_0" file="inspirehand/collision/right_thumb_proximal_base.obj" />
+    <mesh name="inspirehand_thumb_proximal_base_visual_0" file="inspirehand/visual/right_thumb_proximal_base.obj" />
+    <mesh name="inspirehand_thumb_proximal_collision_0" file="inspirehand/collision/right_thumb_proximal.obj" />
+    <mesh name="inspirehand_thumb_proximal_visual_0" file="inspirehand/visual/right_thumb_proximal.obj" />
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 2" mode="trackcom" />
+    <body name="base">
+      <body name="link0">
+        <inertial pos="-0.0172 0.0004 0.0745" mass="2.3966" fullinertia="0.009 0.0115 0.0085 0 0.002 0" />
+        <geom name="link0_visual_0" type="mesh" mesh="link0_visual_0" class="visual" material="fr3v2_material" />
+        <geom name="link0_collision_0" type="mesh" mesh="link0_collision_0" class="collision" />
+        <body name="link0_accelerometer_top" pos="-0.017402 -0.007872 0.04715" quat="-3.67320510335e-06 0.999999999993 0 -0" />
+        <body name="link0_accelerometer_bottom" pos="-0.019739 0.0015506 0.05075" quat="0.707105482511 0 0 -0.707108079859" />
+        <body name="link1" pos="0 0 0.333">
+          <joint name="joint1" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+          <inertial pos="-0.00458 0.027016 -0.0618" mass="2.4377" fullinertia="0.02324 0.02146 0.0055 0.000333 -0.000676 0.003739" />
+          <geom name="link1_visual_0" type="mesh" mesh="link1_visual_0" class="visual" material="fr3v2_material" />
+          <geom name="link1_collision_0" type="mesh" mesh="link1_collision_0" class="collision" />
+          <body name="link1_accelerometer_top" pos="0.017402 -0.093352 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 -0.707108079855 0.707105482506" />
+          <body name="link1_accelerometer_bottom" pos="0.01974 -0.08975 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+          <body name="link2" quat="0.707106781187 -0.707106781187 0 0">
+            <joint name="joint2" type="hinge" axis="0 0 1" range="-1.83609001667 1.83609001667" damping="0.003" />
+            <inertial pos="0.004541 -0.180691 -0.010479" mass="2.2375" fullinertia="0.019026 0.00566 0.017114 0.001241 0.000499 -0.001804" />
+            <geom name="link2_visual_0" type="mesh" mesh="link2_visual_0" class="visual" material="fr3v2_material" />
+            <geom name="link2_collision_0" type="mesh" mesh="link2_collision_0" class="collision" />
+            <body name="link2_accelerometer_top" pos="0.017403 -0.11515 0.00787" quat="-2.59734346696e-06 -2.59735300756e-06 0.707108079855 0.707105482506" />
+            <body name="link2_accelerometer_bottom" pos="0.019737 -0.11875 -0.00155" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" />
+            <body name="link3" pos="0 -0.316 0" quat="0.707106781187 0.707106781187 0 0">
+              <joint name="joint3" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+              <inertial pos="0.08254 0.019082 0.042027" mass="2.193082" fullinertia="0.010225 0.012398 0.006877 0.001144 0.003497 0.002156" />
+              <geom name="link3_visual_0" type="mesh" mesh="link3_visual_0" class="visual" material="fr3v2_material" />
+              <geom name="link3_collision_0" type="mesh" mesh="link3_collision_0" class="collision" />
+              <body name="link3_accelerometer_top" pos="0.065099 0.077352 -0.00787" quat="0.707105482511 -0.707108079859 0 0" />
+              <body name="link3_accelerometer_bottom" pos="0.062769 0.073756 0.00155" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+              <body name="link4" pos="0.0825 0 0" quat="0.707106781187 0.707106781187 0 0">
+                <joint name="joint4" type="hinge" axis="0 0 1" range="-3.07702001667 -0.116937083333" damping="0.003" />
+                <inertial pos="-0.087533 0.096335 0.01012" mass="2.181537" fullinertia="0.008878 0.007628 0.010295 -0.003749 0.001139 -0.00046" />
+                <geom name="link4_visual_0" type="mesh" mesh="link4_visual_0" class="visual" material="fr3v2_material" />
+                <geom name="link4_collision_0" type="mesh" mesh="link4_collision_0" class="collision" />
+                <body name="link4_accelerometer_top" pos="-0.0651 0.046152 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 0.707108079855 -0.707105482506" />
+                <body name="link4_accelerometer_bottom" pos="-0.062775 0.049753 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+                <body name="link5" pos="-0.0825 0.384 0" quat="0.707106781187 -0.707106781187 0 0">
+                  <joint name="joint5" type="hinge" axis="0 0 1" range="-2.87630335 2.87630335" damping="0.003" />
+                  <inertial pos="0.008383 0.01018 -0.053265" mass="2.186881" fullinertia="0.031874 0.029674 0.004751 0.000134 -0.000265 -0.004734" />
+                  <geom name="link5_visual_0" type="mesh" mesh="link5_visual_0" class="visual" material="fr3v2_material" />
+                  <geom name="link5_collision_0" type="mesh" mesh="link5_collision_0" class="collision" />
+                  <body name="link5_accelerometer_top" pos="-0.017363 0.085872 -0.00795" quat="0.707105482511 -0.707108079859 0 0" />
+                  <body name="link5_accelerometer_bottom" pos="-0.019742 0.082275 0.00146" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+                  <body name="link6" quat="0.707106781187 0.707106781187 0 0">
+                    <joint name="joint6" type="hinge" axis="0 0 1" range="0.43982265 4.62163335" damping="0.003" />
+                    <inertial pos="0.070391 -0.016074 -0.035025" mass="1.579681" fullinertia="0.00286 0.00391 0.00453 -0.000553 -0.000638 -0.00024" />
+                    <geom name="link6_visual_0" type="mesh" mesh="link6_visual_0" class="visual" material="fr3v2_material" />
+                    <geom name="link6_collision_0" type="mesh" mesh="link6_collision_0" class="collision" />
+                    <body name="link7" pos="0.088 0 0" quat="0.707106781187 0.707106781187 0 0">
+                      <joint name="joint7" type="hinge" axis="0 0 1" range="-3.05083335 3.05083335" damping="0.003" />
+                      <inertial pos="-0.009108 0.018151 0.064946" mass="0.694841" fullinertia="0.000899 0.001099 0.000702 0 -1.3e-05 -2.2e-05" />
+                      <geom name="link7_visual_0" type="mesh" mesh="link7_visual_0" class="visual" material="fr3v2_material" />
+                      <geom name="link7_collision_0" type="mesh" mesh="link7_collision_0" class="collision" />
+                      <body name="link8" pos="0 0 0.107">
+                        <body name="inspirehand_connector" pos="-0.00596 3.6145e-05 0" quat="1 0 0 0">
+                          <geom name="inspirehand_connector_visual" type="mesh" mesh="inspirehand_connector" material="connector_material" class="visual" />
+                          <body name="inspirehand_base" pos="0 0 0.01" quat="6.12323399574e-17 0 0 1">
+                            <body name="inspirehand_hand_base_link" quat="9.38188636534e-07 -9.38182700826e-07 -0.707104544323 0.707109018042">
+                              <inertial pos="-0.0025264 -0.066047 0.0019598" mass="0.14143" fullinertia="0.00012281 8.3832e-05 7.6663e-05 2.1711e-06 1.7709e-06 -1.6551e-06" />
+                              <geom name="inspirehand_hand_base_link_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_hand_base_link_visual_0" />
+                              <geom pos="0 -0.0136 0" quat="0.707109018043 0.707104544323 0 0" name="inspirehand_hand_base_link_collision_0" class="collision" type="cylinder" size="0.028 0.0139" />
+                              <geom pos="-0.0032 -0.038 0" name="inspirehand_hand_base_link_collision_1" class="collision" type="box" size="0.01955 0.0101 0.0287" />
+                              <geom pos="-0.0032 -0.0682 0" name="inspirehand_hand_base_link_collision_2" class="collision" type="box" size="0.01955 0.02 0.0407" />
+                              <geom pos="0 -0.1081 0" name="inspirehand_hand_base_link_collision_3" class="collision" type="box" size="0.0161 0.02 0.0407" />
+                              <geom pos="-0.0016 -0.134 0.0309" name="inspirehand_hand_base_link_collision_4" class="collision" type="box" size="0.00625 0.00555 0.00445" />
+                              <geom pos="-0.0016 -0.134 0.0118" name="inspirehand_hand_base_link_collision_5" class="collision" type="box" size="0.00625 0.00555 0.00445" />
+                              <geom pos="-0.0016 -0.134 -0.007" name="inspirehand_hand_base_link_collision_6" class="collision" type="box" size="0.00625 0.00555 0.00445" />
+                              <geom pos="-0.0016 -0.134 -0.0262" name="inspirehand_hand_base_link_collision_7" class="collision" type="box" size="0.00625 0.00555 0.00445" />
+                              <body name="inspirehand_thumb_proximal_base" pos="-0.01696 -0.0691 -0.02045" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603">
+                                <joint name="inspirehand_thumb_proximal_yaw_joint" type="hinge" axis="0 0 -1" range="0 1.308" />
+                                <inertial pos="-0.0048064 0.0009382 -0.00757" mass="0.0018869" fullinertia="5.816e-08 7.9161e-08 6.7433e-08 1.4539e-08 4.491e-09 -1.8727e-09" />
+                                <geom name="inspirehand_thumb_proximal_base_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_thumb_proximal_base_visual_0" />
+                                <geom name="inspirehand_thumb_proximal_base_collision_0" class="collision" type="mesh" mesh="inspirehand_thumb_proximal_base_collision_0" />
+                                <body name="inspirehand_thumb_proximal" pos="-0.0088099 0.010892 -0.00925" quat="0.0996842973055 0.099684663467 0.700046287378 0.700043715969">
+                                  <joint name="inspirehand_thumb_proximal_pitch_joint" type="hinge" axis="0 0 1" range="0 0.6" />
+                                  <inertial pos="0.021932 0.012785 -0.0080386" mass="0.0066075" fullinertia="1.5686e-06 1.7353e-06 2.786e-06 -7.8296e-07 8.9143e-10 -1.0191e-09" />
+                                  <geom name="inspirehand_thumb_proximal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_thumb_proximal_visual_0" />
+                                  <geom name="inspirehand_thumb_proximal_collision_0" class="collision" type="mesh" mesh="inspirehand_thumb_proximal_collision_0" />
+                                  <body name="inspirehand_thumb_intermediate" pos="0.04407 0.034553 -0.0008">
+                                    <joint name="inspirehand_thumb_intermediate_joint" type="hinge" axis="0 0 1" range="0 0.8" />
+                                    <inertial pos="0.0095544 -0.0016282 -0.0071997" mass="0.0037847" fullinertia="3.6981e-07 3.2394e-07 4.6531e-07 -9.8581e-08 -4.7469e-12 1.0939e-12" />
+                                    <geom name="inspirehand_thumb_intermediate_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_thumb_intermediate_visual_0" />
+                                    <geom name="inspirehand_thumb_intermediate_collision_0" class="collision" type="mesh" mesh="inspirehand_thumb_intermediate_collision_0" />
+                                    <body name="inspirehand_thumb_distal" pos="0.020248 0.010156 -0.0012">
+                                      <joint name="inspirehand_thumb_distal_joint" type="hinge" axis="0 0 1" range="0 0.4" />
+                                      <inertial pos="0.0092888 0.0049529 -0.0060033" mass="0.0033441" fullinertia="1.3632e-07 1.4052e-07 2.0026e-07 -5.6788e-08 -9.2764e-11 -1.2283e-10" />
+                                      <geom name="inspirehand_thumb_distal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_thumb_distal_visual_0" />
+                                      <geom name="inspirehand_thumb_distal_collision_0" class="collision" type="mesh" mesh="inspirehand_thumb_distal_collision_0" />
+                                      <body name="inspirehand_thumb_tip" pos="0.0202 0.014 -0.006" />
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="inspirehand_index_proximal" pos="0.00028533 -0.13653 -0.032268" quat="0.0174454417727 -0.999847816701 0 0">
+                                <joint name="inspirehand_index_proximal_joint" type="hinge" axis="0 0 1" range="0 1.47" />
+                                <inertial pos="0.0012259 0.011942 -0.0060001" mass="0.0042403" fullinertia="6.6232e-07 2.1146e-07 6.9398e-07 -1.5775e-08 1.8515e-12 -5.0828e-12" />
+                                <geom name="inspirehand_index_proximal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_proximal_visual_0" />
+                                <geom name="inspirehand_index_proximal_collision_0" class="collision" type="mesh" mesh="inspirehand_index_proximal_collision_0" />
+                                <body name="inspirehand_index_intermediate" pos="-0.0026138 0.032026 -0.001">
+                                  <joint name="inspirehand_index_intermediate_joint" type="hinge" axis="0 0 1" range="-0.04545 1.56" />
+                                  <inertial pos="0.0019697 0.019589 -0.005" mass="0.0045683" fullinertia="7.6111e-07 9.6076e-08 7.8179e-07 8.7637e-08 -3.7751e-13 9.9444e-13" />
+                                  <geom name="inspirehand_index_intermediate_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_intermediate_visual_0" />
+                                  <geom name="inspirehand_index_intermediate_collision_0" class="collision" type="mesh" mesh="inspirehand_index_intermediate_collision_0" />
+                                  <body name="inspirehand_index_tip" pos="-0.0008 0.045 -0.005" />
+                                </body>
+                              </body>
+                              <body name="inspirehand_middle_proximal" pos="0.00028533 -0.1371 -0.01295" quat="-3.67320510335e-06 -0.999999999993 -0 0">
+                                <joint name="inspirehand_middle_proximal_joint" type="hinge" axis="0 0 1" range="0 1.47" />
+                                <inertial pos="0.001297 0.011934 -0.0060001" mass="0.0042403" fullinertia="6.6211e-07 2.1167e-07 6.9397e-07 -1.8461e-08 1.8002e-12 -6.6808e-12" />
+                                <geom name="inspirehand_middle_proximal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_proximal_visual_0" />
+                                <geom name="inspirehand_middle_proximal_collision_0" class="collision" type="mesh" mesh="inspirehand_index_proximal_collision_0" />
+                                <body name="inspirehand_middle_intermediate" pos="-0.0024229 0.032041 -0.001">
+                                  <joint name="inspirehand_middle_intermediate_joint" type="hinge" axis="0 0 1" range="-0.04545 1.56" />
+                                  <inertial pos="0.001921 0.020796 -0.005" mass="0.0050396" fullinertia="9.5822e-07 1.0646e-07 9.8384e-07 1.1425e-07 -2.4791e-12 5.9173e-12" />
+                                  <geom name="inspirehand_middle_intermediate_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_middle_intermediate_visual_0" />
+                                  <geom name="inspirehand_middle_intermediate_collision_0" class="collision" type="mesh" mesh="inspirehand_middle_intermediate_collision_0" />
+                                  <body name="inspirehand_middle_tip" pos="-0.001 0.048 -0.005" />
+                                </body>
+                              </body>
+                              <body name="inspirehand_ring_proximal" pos="0.00028533 -0.13691 0.0062872" quat="0.0261933307036 0.999656895853 0 0">
+                                <joint name="inspirehand_ring_proximal_joint" type="hinge" axis="0 0 1" range="0 1.47" />
+                                <inertial pos="0.001297 0.011934 -0.0060002" mass="0.0042403" fullinertia="6.6211e-07 2.1167e-07 6.9397e-07 -1.8461e-08 1.5793e-12 -6.6868e-12" />
+                                <geom name="inspirehand_ring_proximal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_proximal_visual_0" />
+                                <geom name="inspirehand_ring_proximal_collision_0" class="collision" type="mesh" mesh="inspirehand_index_proximal_collision_0" />
+                                <body name="inspirehand_ring_intermediate" pos="-0.0024229 0.032041 -0.001">
+                                  <joint name="inspirehand_ring_intermediate_joint" type="hinge" axis="0 0 1" range="-0.04545 1.56" />
+                                  <inertial pos="0.0021753 0.019567 -0.005" mass="0.0045683" fullinertia="7.6286e-07 9.431e-08 7.8177e-07 8.0635e-08 -6.1562e-13 5.8619e-13" />
+                                  <geom name="inspirehand_ring_intermediate_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_intermediate_visual_0" />
+                                  <geom name="inspirehand_ring_intermediate_collision_0" class="collision" type="mesh" mesh="inspirehand_index_intermediate_collision_0" />
+                                  <body name="inspirehand_ring_tip" pos="-0.0008 0.045 -0.005" />
+                                </body>
+                              </body>
+                              <body name="inspirehand_pinky_proximal" pos="0.00028533 -0.13571 0.025488" quat="0.0523224240441 0.998630243855 0 0">
+                                <joint name="inspirehand_pinky_proximal_joint" type="hinge" axis="0 0 1" range="0 1.47" />
+                                <inertial pos="0.001297 0.011934 -0.0060001" mass="0.0042403" fullinertia="6.6211e-07 2.1167e-07 6.9397e-07 -1.8461e-08 1.6907e-12 -6.9334e-12" />
+                                <geom name="inspirehand_pinky_proximal_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_index_proximal_visual_0" />
+                                <geom name="inspirehand_pinky_proximal_collision_0" class="collision" type="mesh" mesh="inspirehand_index_proximal_collision_0" />
+                                <body name="inspirehand_pinky_intermediate" pos="-0.0024229 0.032041 -0.001">
+                                  <joint name="inspirehand_pinky_intermediate_joint" type="hinge" axis="0 0 1" range="-0.04545 1.56" />
+                                  <inertial pos="0.0024748 0.016203 -0.0050031" mass="0.0035996" fullinertia="4.3913e-07 7.0247e-08 4.4867e-07 4.1418e-08 3.7168e-11 5.8613e-11" />
+                                  <geom name="inspirehand_pinky_intermediate_visual_0" class="visual" material="inspirehand_material" type="mesh" mesh="inspirehand_pinky_intermediate_visual_0" />
+                                  <geom name="inspirehand_pinky_intermediate_collision_0" class="collision" type="mesh" mesh="inspirehand_pinky_intermediate_collision_0" />
+                                  <body name="inspirehand_pinky_tip" pos="-0.0008 0.037 -0.005" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="inspirehand_thumb_intermediate_joint_mimic" joint1="inspirehand_thumb_intermediate_joint" joint2="inspirehand_thumb_proximal_pitch_joint" polycoef="0 1.334 0 0 0" />
+    <joint name="inspirehand_thumb_distal_joint_mimic" joint1="inspirehand_thumb_distal_joint" joint2="inspirehand_thumb_proximal_pitch_joint" polycoef="0 0.667 0 0 0" />
+    <joint name="inspirehand_index_intermediate_joint_mimic" joint1="inspirehand_index_intermediate_joint" joint2="inspirehand_index_proximal_joint" polycoef="-0.04545 1.06399 0 0 0" />
+    <joint name="inspirehand_middle_intermediate_joint_mimic" joint1="inspirehand_middle_intermediate_joint" joint2="inspirehand_middle_proximal_joint" polycoef="-0.04545 1.06399 0 0 0" />
+    <joint name="inspirehand_ring_intermediate_joint_mimic" joint1="inspirehand_ring_intermediate_joint" joint2="inspirehand_ring_proximal_joint" polycoef="-0.04545 1.06399 0 0 0" />
+    <joint name="inspirehand_pinky_intermediate_joint_mimic" joint1="inspirehand_pinky_intermediate_joint" joint2="inspirehand_pinky_proximal_joint" polycoef="-0.04545 1.06399 0 0 0" />
+  </equality>
+</mujoco>

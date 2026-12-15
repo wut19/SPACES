@@ -1,0 +1,48 @@
+{
+  "_comment": [
+    "Unitree H1-2 upper body + right Inspire hand (scripts/build_h1_2_inspire.py). hand_joints are all",
+    "12 finger joints (the SPACES kinematic model treats them as free); actuated_hand_joints are the 6 the",
+    "hand drives (spaces.sim controls these, the other 6 follow by the MJCF's joint couplings). arm_home:",
+    "the palm-down pinch's grasp frame at (0.42, 0, 0.28) with the Franka home TCP's orientation (IK, natural ranges, the solution farthest from the joint limits): the seed of the SPACES first-frame IK."
+  ],
+  "hand_joints": [
+    "R_thumb_proximal_yaw_joint",
+    "R_thumb_proximal_pitch_joint",
+    "R_thumb_intermediate_joint",
+    "R_thumb_distal_joint",
+    "R_index_proximal_joint",
+    "R_index_intermediate_joint",
+    "R_middle_proximal_joint",
+    "R_middle_intermediate_joint",
+    "R_ring_proximal_joint",
+    "R_ring_intermediate_joint",
+    "R_pinky_proximal_joint",
+    "R_pinky_intermediate_joint"
+  ],
+  "actuated_hand_joints": [
+    "R_thumb_proximal_yaw_joint",
+    "R_thumb_proximal_pitch_joint",
+    "R_index_proximal_joint",
+    "R_middle_proximal_joint",
+    "R_ring_proximal_joint",
+    "R_pinky_proximal_joint"
+  ],
+  "arm_joints": [
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "arm_home": {
+    "right_shoulder_pitch_joint": 0.3669,
+    "right_shoulder_roll_joint": -0.5025,
+    "right_shoulder_yaw_joint": 0.0337,
+    "right_elbow_joint": -0.7276,
+    "right_wrist_roll_joint": -1.1609,
+    "right_wrist_pitch_joint": -0.3466,
+    "right_wrist_yaw_joint": 0.4561
+  }
+}

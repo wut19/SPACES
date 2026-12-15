@@ -1,0 +1,29 @@
+{
+  "hand_joints": [
+    "leaphand_1",
+    "leaphand_0",
+    "leaphand_2",
+    "leaphand_3",
+    "leaphand_5",
+    "leaphand_4",
+    "leaphand_6",
+    "leaphand_7",
+    "leaphand_9",
+    "leaphand_8",
+    "leaphand_10",
+    "leaphand_11",
+    "leaphand_12",
+    "leaphand_13",
+    "leaphand_14",
+    "leaphand_15"
+  ],
+  "arm_joints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/fr3v2_leaphand.xml",
+  "initial_pose": "../initial_poses/fr3v2_leaphand_initial.npy",
+  "trajectory": "../trajectories/fr3v2_leaphand.npy",
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "leaphand_1",
+    "leaphand_0",
+    "leaphand_2",
+    "leaphand_3",
+    "leaphand_5",
+    "leaphand_4",
+    "leaphand_6",
+    "leaphand_7",
+    "leaphand_9",
+    "leaphand_8",
+    "leaphand_10",
+    "leaphand_11",
+    "leaphand_12",
+    "leaphand_13",
+    "leaphand_14",
+    "leaphand_15"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "link0",
+      "driver_body": "link0",
+      "items": [
+        {
+          "body": "link0",
+          "geoms": [
+            "link0_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "link1",
+      "driver_body": "link1",
+      "items": [
+        {
+          "body": "link1",
+          "geoms": [
+            "link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "link2",
+      "driver_body": "link2",
+      "items": [
+        {
+          "body": "link2",
+          "geoms": [
+            "link2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "link3",
+      "driver_body": "link3",
+      "items": [
+        {
+          "body": "link3",
+          "geoms": [
+            "link3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "link4",
+      "driver_body": "link4",
+      "items": [
+        {
+          "body": "link4",
+          "geoms": [
+            "link4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "link5",
+      "driver_body": "link5",
+      "items": [
+        {
+          "body": "link5",
+          "geoms": [
+            "link5_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "link6",
+      "driver_body": "link6",
+      "items": [
+        {
+          "body": "link6",
+          "geoms": [
+            "link6_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "link7",
+      "driver_body": "link7",
+      "items": [
+        {
+          "body": "link7",
+          "geoms": [
+            "link7_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "leaphand_palm_lower",
+      "driver_body": "leaphand_palm_lower",
+      "items": [
+        {
+          "body": "leaphand_palm_lower",
+          "geoms": [
+            "leaphand_palm_lower_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "leaphand_mcp_joint",
+      "driver_body": "leaphand_mcp_joint",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint",
+          "geoms": [
+            "leaphand_mcp_joint_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "leaphand_pip",
+      "driver_body": "leaphand_pip",
+      "items": [
+        {
+          "body": "leaphand_pip",
+          "geoms": [
+            "leaphand_pip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "leaphand_dip",
+      "driver_body": "leaphand_dip",
+      "items": [
+        {
+          "body": "leaphand_dip",
+          "geoms": [
+            "leaphand_dip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "leaphand_fingertip",
+      "driver_body": "leaphand_fingertip",
+      "items": [
+        {
+          "body": "leaphand_fingertip",
+          "geoms": [
+            "leaphand_fingertip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "leaphand_mcp_joint_2",
+      "driver_body": "leaphand_mcp_joint_2",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint_2",
+          "geoms": [
+            "leaphand_mcp_joint_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "leaphand_pip_2",
+      "driver_body": "leaphand_pip_2",
+      "items": [
+        {
+          "body": "leaphand_pip_2",
+          "geoms": [
+            "leaphand_pip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "leaphand_dip_2",
+      "driver_body": "leaphand_dip_2",
+      "items": [
+        {
+          "body": "leaphand_dip_2",
+          "geoms": [
+            "leaphand_dip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "leaphand_fingertip_2",
+      "driver_body": "leaphand_fingertip_2",
+      "items": [
+        {
+          "body": "leaphand_fingertip_2",
+          "geoms": [
+            "leaphand_fingertip_2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "leaphand_mcp_joint_3",
+      "driver_body": "leaphand_mcp_joint_3",
+      "items": [
+        {
+          "body": "leaphand_mcp_joint_3",
+          "geoms": [
+            "leaphand_mcp_joint_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "leaphand_pip_3",
+      "driver_body": "leaphand_pip_3",
+      "items": [
+        {
+          "body": "leaphand_pip_3",
+          "geoms": [
+            "leaphand_pip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "leaphand_dip_3",
+      "driver_body": "leaphand_dip_3",
+      "items": [
+        {
+          "body": "leaphand_dip_3",
+          "geoms": [
+            "leaphand_dip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "leaphand_fingertip_3",
+      "driver_body": "leaphand_fingertip_3",
+      "items": [
+        {
+          "body": "leaphand_fingertip_3",
+          "geoms": [
+            "leaphand_fingertip_3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "leaphand_pip_4",
+      "driver_body": "leaphand_pip_4",
+      "items": [
+        {
+          "body": "leaphand_pip_4",
+          "geoms": [
+            "leaphand_pip_4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "leaphand_thumb_pip",
+      "driver_body": "leaphand_thumb_pip",
+      "items": [
+        {
+          "body": "leaphand_thumb_pip",
+          "geoms": [
+            "leaphand_thumb_pip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "leaphand_thumb_dip",
+      "driver_body": "leaphand_thumb_dip",
+      "items": [
+        {
+          "body": "leaphand_thumb_dip",
+          "geoms": [
+            "leaphand_thumb_dip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "leaphand_thumb_fingertip",
+      "driver_body": "leaphand_thumb_fingertip",
+      "items": [
+        {
+          "body": "leaphand_thumb_fingertip",
+          "geoms": [
+            "leaphand_thumb_fingertip_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_todo/fr3v2_leaphand/fr3v2_leaphand_joint_angles_20260813_000527_647245.csv"
+  },
+  "mount_estimate": {
+    "connection": "direct_to_arm_endpoint",
+    "hand_mount_offset_xyz_m": [
+      0.03272799,
+      0.05878856,
+      0.0112776
+    ],
+    "hand_root_pos_m": [
+      0.03272799,
+      0.05878856,
+      0.0112776
+    ],
+    "hand_mount_rpy_rad": [
+      3.141592653589793,
+      0.0,
+      1.5707963267948966
+    ],
+    "basis": "LEAP hand back mounted directly to the arm endpoint"
+  }
+}

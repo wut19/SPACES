@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "Finger correspondence for retargeting the Dex3-1 right hand (xarm7_dex3-1) onto the",
+    "XHand right hand (ur7e_xhand): thumb to thumb, the",
+    "XHand's index + middle to one Dex3-1 finger, its ring + little to the other.",
+    "",
+    "Which Dex3-1 finger takes which pair follows the hands' geometry (both right hands).",
+    "Spread axis s = approach x (fingers -> thumb), at the neutral / a half-closed pose:",
+    "XHand index +11.0 mm, middle +4.1, ring -3.4, little -11.7; Dex3-1 index +23.8,",
+    "middle -23.8. So the Dex3-1 index is on the side of the XHand's index and middle.",
+    "",
+    "Fixed pairing (no search), replacing both embodiments' contact_groups.json for this",
+    "pair; the frame-0 IK's roll follows it (thumb on the thumb's side)."
+  ],
+  "correspondence": [
+    {"name": "thumb",
+     "source": ["dex3_right_hand_thumb_2_link"],
+     "target": ["xhand_right_hand_thumb_rota_link2"]},
+    {"name": "index_middle",
+     "source": ["dex3_right_hand_index_1_link"],
+     "target": ["xhand_right_hand_index_rota_link2", "xhand_right_hand_mid_link2"]},
+    {"name": "ring_little",
+     "source": ["dex3_right_hand_middle_1_link"],
+     "target": ["xhand_right_hand_ring_link2", "xhand_right_hand_pinky_link2"]}
+  ]
+}

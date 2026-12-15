@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "The declared correspondence of the Dex3-1 / XHand pair (thumb to thumb, the XHand's",
+    "index + middle to one Dex3-1 finger, its ring + little to the other), for the reverse",
+    "direction: retargeting the UR7e-XHand's native demos onto the xArm7-Dex3-1.",
+    "Same finger assignment as xarm7_dex3-1__ur7e_xhand.json (by the two right hands' geometry,",
+    "the Dex3-1 index is on the side of the XHand's index and middle), source and target swapped."
+  ],
+  "correspondence": [
+    {"name": "thumb",
+     "source": ["xhand_right_hand_thumb_rota_link2"],
+     "target": ["dex3_right_hand_thumb_2_link"]},
+    {"name": "index_middle",
+     "source": ["xhand_right_hand_index_rota_link2", "xhand_right_hand_mid_link2"],
+     "target": ["dex3_right_hand_index_1_link"]},
+    {"name": "ring_little",
+     "source": ["xhand_right_hand_ring_link2", "xhand_right_hand_pinky_link2"],
+     "target": ["dex3_right_hand_middle_1_link"]}
+  ]
+}

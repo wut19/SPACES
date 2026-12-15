@@ -1,0 +1,24 @@
+SPACES: A Scalable Pipeline for Generalizable Cross-Embodiment Data Synthesis
+Copyright 2026 The SPACES Authors
+
+SPACES is licensed under the Apache License, Version 2.0 (see the LICENSE file),
+except for the files below, which keep the licenses of the code they derive from:
+
+  - src/spaces/cei/mujoco_robot_model.py: derived from DexGraspNet
+    (https://github.com/PKU-EPIC/DexGraspNet), CC BY-NC 4.0 (noncommercial)
+  - src/spaces/inpainting/propainter_engine.py: derived from ProPainter
+    (https://github.com/sczhou/ProPainter), S-Lab License 1.0 (noncommercial)
+
+This repository also contains or uses third-party components under their own
+licenses, some of which allow only noncommercial use. See THIRD_PARTY_NOTICES.md
+for the full list, including:
+
+  - gsplat (Apache-2.0), fused-ssim (MIT), pycolmap (MIT): git submodules
+  - ProPainter (S-Lab License 1.0, noncommercial): git submodule
+  - SAM 3 (SAM License): vendored under thirdparty/sam3
+  - Robo-GS (modified; no upstream license), with Gaussian rasterizers under
+    Inria's research-only license: vendored under thirdparty/robogs
+
+Model weights and datasets (SAM 3, ProPainter, RoboGS Gaussians, DROID) are not
+redistributed here and carry their own licenses; see docs/installation.md and
+docs/pipeline.md for how to obtain them.

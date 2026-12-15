@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/fr3v2_ruihand.xml",
+  "initial_pose": "../initial_poses/fr3v2_ruihand_initial.npy",
+  "trajectory": "../trajectories/fr3v2_ruihand.npy",
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "ruihand_fz11",
+    "ruihand_fz12",
+    "ruihand_fz13",
+    "ruihand_fz14",
+    "ruihand_fz21",
+    "ruihand_fz22",
+    "ruihand_fz23",
+    "ruihand_fz24",
+    "ruihand_fz31",
+    "ruihand_fz32",
+    "ruihand_fz33",
+    "ruihand_fz34",
+    "ruihand_fz41",
+    "ruihand_fz42",
+    "ruihand_fz43",
+    "ruihand_fz44",
+    "ruihand_fz51",
+    "ruihand_fz52",
+    "ruihand_fz53",
+    "ruihand_fz54"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "link0",
+      "driver_body": "link0",
+      "items": [
+        {
+          "body": "link0",
+          "geoms": [
+            "link0_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "link1",
+      "driver_body": "link1",
+      "items": [
+        {
+          "body": "link1",
+          "geoms": [
+            "link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "link2",
+      "driver_body": "link2",
+      "items": [
+        {
+          "body": "link2",
+          "geoms": [
+            "link2_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "link3",
+      "driver_body": "link3",
+      "items": [
+        {
+          "body": "link3",
+          "geoms": [
+            "link3_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "link4",
+      "driver_body": "link4",
+      "items": [
+        {
+          "body": "link4",
+          "geoms": [
+            "link4_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "link5",
+      "driver_body": "link5",
+      "items": [
+        {
+          "body": "link5",
+          "geoms": [
+            "link5_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "link6",
+      "driver_body": "link6",
+      "items": [
+        {
+          "body": "link6",
+          "geoms": [
+            "link6_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "link7",
+      "driver_body": "link7",
+      "items": [
+        {
+          "body": "link7",
+          "geoms": [
+            "link7_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ruihand_basez_link",
+      "driver_body": "ruihand_basez_link",
+      "items": [
+        {
+          "body": "fr3v2_ruihand_connector",
+          "geoms": [
+            "fr3v2_ruihand_connector_visual",
+            "ruihand_connector_extension_visual"
+          ]
+        },
+        {
+          "body": "ruihand_basez_link",
+          "geoms": [
+            "ruihand_basez_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "ruihand_fz11_Link",
+      "driver_body": "ruihand_fz11_Link",
+      "items": [
+        {
+          "body": "ruihand_fz11_Link",
+          "geoms": [
+            "ruihand_fz11_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "ruihand_fz12_Link",
+      "driver_body": "ruihand_fz12_Link",
+      "items": [
+        {
+          "body": "ruihand_fz12_Link",
+          "geoms": [
+            "ruihand_fz12_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "ruihand_fz13_Link",
+      "driver_body": "ruihand_fz13_Link",
+      "items": [
+        {
+          "body": "ruihand_fz13_Link",
+          "geoms": [
+            "ruihand_fz13_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "ruihand_fz14_Link",
+      "driver_body": "ruihand_fz14_Link",
+      "items": [
+        {
+          "body": "ruihand_fz14_Link",
+          "geoms": [
+            "ruihand_fz14_Link_visual_0"
+          ]
+        },
+        {
+          "body": "ruihand_fz15_Link",
+          "geoms": [
+            "ruihand_fz15_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "ruihand_fz21_Link",
+      "driver_body": "ruihand_fz21_Link",
+      "items": [
+        {
+          "body": "ruihand_fz21_Link",
+          "geoms": [
+            "ruihand_fz21_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "ruihand_fz22_Link",
+      "driver_body": "ruihand_fz22_Link",
+      "items": [
+        {
+          "body": "ruihand_fz22_Link",
+          "geoms": [
+            "ruihand_fz22_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "ruihand_fz23_Link",
+      "driver_body": "ruihand_fz23_Link",
+      "items": [
+        {
+          "body": "ruihand_fz23_Link",
+          "geoms": [
+            "ruihand_fz23_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "ruihand_fz24_Link",
+      "driver_body": "ruihand_fz24_Link",
+      "items": [
+        {
+          "body": "ruihand_fz24_Link",
+          "geoms": [
+            "ruihand_fz24_Link_visual_0"
+          ]
+        },
+        {
+          "body": "ruihand_fz25_Link",
+          "geoms": [
+            "ruihand_fz25_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "ruihand_fz31_Link",
+      "driver_body": "ruihand_fz31_Link",
+      "items": [
+        {
+          "body": "ruihand_fz31_Link",
+          "geoms": [
+            "ruihand_fz31_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "ruihand_fz32_Link",
+      "driver_body": "ruihand_fz32_Link",
+      "items": [
+        {
+          "body": "ruihand_fz32_Link",
+          "geoms": [
+            "ruihand_fz32_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "ruihand_fz33_Link",
+      "driver_body": "ruihand_fz33_Link",
+      "items": [
+        {
+          "body": "ruihand_fz33_Link",
+          "geoms": [
+            "ruihand_fz33_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "ruihand_fz34_Link",
+      "driver_body": "ruihand_fz34_Link",
+      "items": [
+        {
+          "body": "ruihand_fz34_Link",
+          "geoms": [
+            "ruihand_fz34_Link_visual_0"
+          ]
+        },
+        {
+          "body": "ruihand_fz35_Link",
+          "geoms": [
+            "ruihand_fz35_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "ruihand_fz41_Link",
+      "driver_body": "ruihand_fz41_Link",
+      "items": [
+        {
+          "body": "ruihand_fz41_Link",
+          "geoms": [
+            "ruihand_fz41_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "ruihand_fz42_Link",
+      "driver_body": "ruihand_fz42_Link",
+      "items": [
+        {
+          "body": "ruihand_fz42_Link",
+          "geoms": [
+            "ruihand_fz42_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "ruihand_fz43_Link",
+      "driver_body": "ruihand_fz43_Link",
+      "items": [
+        {
+          "body": "ruihand_fz43_Link",
+          "geoms": [
+            "ruihand_fz43_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "ruihand_fz44_Link",
+      "driver_body": "ruihand_fz44_Link",
+      "items": [
+        {
+          "body": "ruihand_fz44_Link",
+          "geoms": [
+            "ruihand_fz44_Link_visual_0"
+          ]
+        },
+        {
+          "body": "ruihand_fz45_Link",
+          "geoms": [
+            "ruihand_fz45_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "ruihand_fz51_Link",
+      "driver_body": "ruihand_fz51_Link",
+      "items": [
+        {
+          "body": "ruihand_fz51_Link",
+          "geoms": [
+            "ruihand_fz51_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "ruihand_fz52_Link",
+      "driver_body": "ruihand_fz52_Link",
+      "items": [
+        {
+          "body": "ruihand_fz52_Link",
+          "geoms": [
+            "ruihand_fz52_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "ruihand_fz53_Link",
+      "driver_body": "ruihand_fz53_Link",
+      "items": [
+        {
+          "body": "ruihand_fz53_Link",
+          "geoms": [
+            "ruihand_fz53_Link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "ruihand_fz54_Link",
+      "driver_body": "ruihand_fz54_Link",
+      "items": [
+        {
+          "body": "ruihand_fz54_Link",
+          "geoms": [
+            "ruihand_fz54_Link_visual_0"
+          ]
+        },
+        {
+          "body": "ruihand_fz55_Link",
+          "geoms": [
+            "ruihand_fz55_Link_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_todo/fr3v2_ruiyan/fr3_ruiyan_joint_angles_20260812_224047_841939.csv",
+    "ruiyan_alias": "ruihand"
+  },
+  "mount_estimate": {
+    "connector_shape": "round",
+    "connector_radius_m": 0.045,
+    "connector_height_m": 0.04,
+    "hand_mount_rpy_rad": [
+      0.0,
+      0.0,
+      3.141592653589793
+    ],
+    "basis": "white cylindrical wrist adapter in capture video"
+  }
+}

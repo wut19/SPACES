@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "Thumb against ALL FOUR fingers (power grasp), matching the two opposing jaws of the",
+    "Robotiq source one-to-one instead of pooling all five pads into one cloud.",
+    "",
+    "Grouped for the same measured reason as the LEAP hand, and more strongly. At the zero",
+    "pose the finger->thumb distances are 113 / 141 / 159 / 173 mm, a spread of 61 mm --",
+    "wider than fr3v2_leaphand's 57 mm across three fingers, which is the case the grouping",
+    "was introduced for. A spread that large makes the index distinctly the cheapest finger",
+    "to recruit to the thumb's jaw, so pooled matching sends it there and leaves the middle,",
+    "ring and pinky trailing.",
+    "",
+    "Contrast with the hands deliberately left UNGROUPED: ur7e_ruihand's four fingers sit",
+    "16 mm apart in the same measurement and never showed the defect, and grouping xhand",
+    "measurably hurt it (gripper correlation +0.442 -> +0.324). Grouping is not a general",
+    "improvement -- it is a fix for an uneven thumb-to-finger geometry, which this hand has.",
+    "",
+    "Which target group takes which jaw is chosen by the optimiser, not declared here."
+  ],
+  "groups": {
+    "thumb": ["wujihand_r_thumb_distal"],
+    "fingers": [
+      "wujihand_r_index_finger_distal",
+      "wujihand_r_middle_finger_distal",
+      "wujihand_r_ring_finger_distal",
+      "wujihand_r_pinky_distal"
+    ]
+  }
+}

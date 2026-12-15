@@ -1,0 +1,12 @@
+[submodule "thirdparty/gsplat"]
+	path = thirdparty/gsplat
+	url = https://github.com/nerfstudio-project/gsplat.git
+[submodule "thirdparty/fused-ssim"]
+	path = thirdparty/fused-ssim
+	url = https://github.com/rahul-goel/fused-ssim.git
+[submodule "thirdparty/pycolmap"]
+	path = thirdparty/pycolmap
+	url = https://github.com/rmbrualla/pycolmap.git
+[submodule "thirdparty/ProPainter"]
+	path = thirdparty/ProPainter
+	url = https://github.com/sczhou/ProPainter.git

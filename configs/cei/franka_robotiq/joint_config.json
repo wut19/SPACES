@@ -1,0 +1,15 @@
+{
+  "_comment": [
+    "Read by spaces.cei.align_dataset only when franka_robotiq is the TARGET (for retargeting",
+    "the UR7e-XHand's native demos to it). hand_joints = the Robotiq 2F-85",
+    "linkage, which the aligner projects back onto the gripper's one-DoF closing motion after",
+    "solving; arm_home = spaces.sim's Franka ready pose (DROID-like, gripper pointing down 0.36 m",
+    "in front of the base), the arm's start for the frame-0 IK. As a SOURCE (DROID, spaces.sim",
+    "Franka demos) nothing reads this file."
+  ],
+  "hand_joints": ["left_driver_joint", "left_spring_link_joint", "left_follower",
+                  "right_driver_joint", "right_spring_link_joint", "right_follower_joint"],
+  "arm_joints": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"],
+  "arm_home": {"joint1": 0.0, "joint2": -0.6283, "joint3": 0.0, "joint4": -2.5133,
+               "joint5": 0.0, "joint6": 1.885, "joint7": 0.0}
+}

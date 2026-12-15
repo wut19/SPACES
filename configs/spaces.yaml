@@ -1,0 +1,264 @@
+# ─────────────────────────────────────────────────────────────────────────
+# SPACES pipeline config — every parameter a `spaces.pipeline.stream` run can
+# set, for the orchestrator itself AND for each stage it spawns.
+#
+#   python -m spaces.pipeline.stream --config configs/spaces.yaml \
+#       --input_dir data/droid --target franka_leap
+#
+# Each stage is a separate process that reads its own section from this file:
+# stream exports the config it resolved as $SPACES_CONFIG for every child, so one
+# file governs the whole run (it prints which file at start-up).
+#
+# Precedence, highest first:
+#   1. an explicit command-line flag        (--limit_render 2)
+#   2. this file's section for that module  (cei.align_dataset: smooth)
+#   3. the `common` section below
+#   4. the module's own argparse default
+#
+# Each stage section lists the keys the ORCHESTRATOR passes itself: setting those
+# here has no effect, because an explicit flag always wins. Where an equivalent
+# knob exists on `pipeline.stream`, use that instead.
+#
+# Values here are the current defaults, so the file changes nothing until you
+# edit one. This file was generated from the modules' own argparse definitions —
+# `tests/test_config.py` re-checks that it still covers every settable key.
+#
+# The standalone-only tools (gui_web, functional_calibration / visualizer,
+# trajectory_visualizer, render_embodiment, functional_alignment) are not part of
+# a pipeline run; their options are documented in configs/spaces.full.yaml.
+# ─────────────────────────────────────────────────────────────────────────
+
+common:
+  device: cuda                    # torch device for the stages that take one
+  source: franka_robotiq          # source embodiment (the recorded robot)
+  target: franka_allegro             # target embodiment (rendered)
+  sam3_checkpoint: ~/.cache/modelscope/hub/models/facebook/sam3/sam3.pt # 3.3 GB SAM3 weights (ModelScope facebook/sam3)
+  prompts: [robotic arm]          # obtain_mask takes a list
+  sam3_prompt: robotic arm        # stream takes a single string
+
+
+# ── The orchestrator ────────────────────────────────────────────────────────
+pipeline.stream:
+  max_episode_frames: 4000    # exclude longer episodes: SAM3/ProPainter hold the whole clip in VRAM
+  cameras: [ext1, ext2]       # world-fixed cams (wrist is gripper-mounted)
+  targets: [fr3v2_leaphand, fr3v2_ruihand, fr3v2_xhand,
+            fr3v2_inspirehand, fr3v2_wujihand,
+            ur7e_leaphand, ur7e_ruihand, ur7e_xhand,
+            ur7e_inspirehand, ur7e_wujihand]
+                              # fr3v2_ruihand is back: its Gaussians were unusable (the
+                              # ply's first 56 MiB was a hole, so it had no header) and
+                              # have been replaced with an intact copy of the SAME build
+                              # -- 698,666 vertices at 240 B, matching the num_gaussians
+                              # its stats.json already recorded, verified on the mount and
+                              # rendered locally at 316/316 frames. Re-check any asset
+                              # with an arithmetic size check,
+                              # which verifies size by arithmetic rather than sniffing.
+                              # align + render run once per target; masks, the inpainted
+                              # background and the extrinsic are properties of the
+                              # RECORDING and are computed once and shared. Requires
+                              # `order: stage` (below) -- stream/wave refuse a list.
+                              # NOTE a non-empty list here always wins over --target on
+                              # the command line (the code resolves `targets or (target,)`),
+                              # so narrow a run with --targets, not --target.
+  dashboard: true             # progress + previews + the PnP station
+  dashboard_host: 0.0.0.0
+  dashboard_open: true        # open a browser at start-up
+  dashboard_port: 8100        # next free port if taken
+  ensure_extrinsics: true     # keep true: every episode needs its own pose
+  fallback_cx: null
+  fallback_cy: null
+  fallback_fx: null
+  fallback_fy: null
+  fallback_hfov_deg: 87.0     # RealSense D435 depth FoV
+  fallback_vfov_deg: 58.0     # used when no calibration
+  gpus: null                  # null = auto-detect
+  input_dir: data/droid       # raw DROID root
+  jobs_per_gpu: 1             # pack N jobs per card
+  limit_align: null           # null = GPU pool capacity
+  limit_droid2cei: 64          # CPU/ffmpeg bound, own pool
+  limit_extrinsic: null       # null = GPU pool capacity (forced to 1 only for warm_start gui)
+  limit_fit_cei: null         # null = GPU pool capacity
+  limit_propainter: null      # null = GPU pool capacity
+  limit_render: null          # null = GPU pool capacity
+  limit_sam3: null            # null = GPU pool capacity
+  max_episodes: 0             # cap the episode count (0 = all)
+  node_rank: null             # null = auto
+  num_nodes: null             # null = auto (SPACES_*, Slurm, OpenMPI)
+  persistent_workers: true    # keep SAM3 + ProPainter resident
+  propainter_resize_ratio: 1.0 # <1 inpaints smaller, then upscales
+  propainter_max_decode_frames: 2000
+                              # Skip inpainting clips longer than this (0 = no limit).
+                              # ProPainter's reader (torchvision.io.read_video) decodes the
+                              # WHOLE clip into one in-memory tensor and dies inside
+                              # libswscale ("Failed initializing scaling graph") well below
+                              # max_episode_frames, which is sized for SAM3 and chunks.
+                              # Measured on batch4/batch5: the failures were the 99.7-100th
+                              # percentile episodes, 2,649-3,245 frames against a median of
+                              # ~200, failing identically on every retry on both cameras.
+                              # Such pairs are now skipped once with a note and the
+                              # composite falls back; 1-frame clips are always skipped.
+  sam3_det_thresh: 0.7        # lower recovers more arm, risks background
+  sam3_det_thresh_by_camera: {wrist: 0.75} # per-camera override of the gate
+  sam3_keep_top_k: 5          # 0 = merge every detection
+  sam3_keep_top_k_by_camera: {} # per-camera override
+  sam3_prompt_frames: 3       # re-detect at N frames and union
+  sam3_prompt_frames_by_camera: {} # per-camera override
+  sam3_temporal_stride: 1     # segment every N-th frame
+  extrinsic_warm_start: droid # gui = browser picker, BLOCKS for a human pick.
+                              # droid = seed from DROID's own <cam>_cam_extrinsics and
+                              #   refine coarse+fine -> the extrinsic stage never blocks.
+                              #   Matched the hand-picked fit on a measured episode, but
+                              #   verify an overlay before trusting it on a new rig.
+  order: stage                # stage = STAGE-MAJOR (default): each stage finishes the
+                              #   WHOLE dataset before the next starts (droid2cei -> sam3
+                              #   -> propainter -> align -> extrinsic -> render).
+                              # stream = per-episode chains, all stages overlap (fastest).
+                              # wave   = every prepare, then every render.
+  wave_barrier: false         # deprecated alias for `order: wave`
+
+# ── 1. raw DROID -> CEI episodes ────────────────────────────────────────────
+dataset.droid2cei:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   continue_on_error input_dir output_dir
+  fps: 30.0
+  max_time_delta_ms: 300      # max camera/wrist timestamp mismatch
+  output_height: 480          # 0 keeps source height
+  output_width: 640           # 0 keeps source width
+  overwrite: false            # redo existing episodes
+
+# ── 2. SAM3 robot masks ───────────────────────────────────────────────────
+masking.obtain_mask:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   frame_cache output_dir prompts sam3_checkpoint sam3_compile 
+  #   sam3_det_thresh sam3_keep_top_k sam3_prompt_frames 
+  #   sam3_temporal_stride serve video
+  max_mask_gap: 2             # fill empty mask spans up to N frames (0 = off)
+  sam3_prompt_every_n: null   # re-prompt every N frames
+  sam3_prompt_frame: null     # null = middle frame
+  seg_downscale: 1.0          # segment SAM3 at this fraction of source res
+  skip_existing: true         # resume: don't re-segment a camera that has masks
+
+# ── 3. ProPainter inpainting ────────────────────────────────────────────
+inpainting.inpainting:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   continue_on_error fp16 mask_dir output_dir resize_ratio video
+  height: -1                  # -1 keeps source
+  mask_dilation: 8            # grow masks (bigger = blurrier halo)
+  neighbor_length: 10
+  raft_iter: 32               # flow iterations (higher = sharper)
+  ref_stride: 15              # reference frame stride
+  skip_existing: true         # resume: don't re-inpaint a camera that has a mp4
+  subvideo_length: 120        # reference REACH; a sweep plateaued at 120
+  width: -1                   # -1 keeps source
+
+# ── 4a. Extrinsic: warm start + CMA-ES finetune (CEI entry point) ───────────
+fitting.fit_cei:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   camera episode_json extrinsic_root fallback_cx fallback_cy fallback_fx
+  #   fallback_fy fallback_hfov_deg fallback_vfov_deg gui_host gui_port
+  #   mask_root skip_existing stream warm_start
+  debug: false                # render overlay.mp4 (~40 s per fit)
+  min_area_frac: 0.01         # drop tiny masks
+  n_points_per_link: 2000
+  n_select: 24                # frames used by the finetune
+  refine_iters: 1200          # CMA-ES evaluations
+  refine_size: 480            # compare resolution (0 = full res)
+
+# ── 4b. Extrinsic: the solver underneath fit_cei ──────────────────────
+extrinsic.fit_extrinsic:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   debug_overlay_dir device intrinsics joint_names_json joints masks_dir 
+  #   min_area_frac n_points_per_link n_select no_overlay_video output 
+  #   refine_iters refine_size urdf
+  gripper_weight: 0.25        # gripper term vs global IoU. Measured: 0.9 collapses
+                              #   the pose (plain IoU 0.711 -> 0.425) because the
+                              #   gripper term is one-sided — see the note below.
+  max_area_pct: 65.0          # drop masks above this area percentile
+  refine_lr: 0.0005           # sets the CMA-ES sigma
+  refine_popsize: 12          # CMA-ES population
+  refine_seed: 17             # deterministic given the seed
+
+# ── 5. Cross-embodiment action alignment ────────────────────────────────────
+cei.align_dataset:
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   episode_json in_root out_root source target
+  downsample_ratio: 3         # align every N-th frame, interpolate back (1 = off)
+  ee_pos_weight: 0.0
+  ee_rot_weight: 0.0
+  contact_groups: true        # use configs/cei/<emb>/contact_groups.json when BOTH
+                              # embodiments declare the same number of groups: their contact
+                              # regions are then matched as a bijection instead of pooled into
+                              # one cloud. Pooled matching is ambiguous when the two hands have
+                              # different numbers of contact regions -- retargeting the 2-jaw
+                              # Robotiq onto the 4-finger LEAP pulled all four fingertips into
+                              # two pads and nothing said which finger took which, so the index
+                              # (the finger nearest the thumb) was recruited to the thumb's pad:
+                              # measured 49 mm from the thumb tip but 102 mm from the middle
+                              # finger. Grouping thumb-vs-three-fingers gives 94 mm / 28 mm, i.e.
+                              # the index back with its neighbours. false = always pool.
+  emd_dir_weight: 0.05        # EMD's OWN direction weight
+  emd_eps: 0.01               # Sinkhorn entropic regularisation
+  emd_iters: 20               # Sinkhts2_prep_gs30000_20260818orn iterations
+  emd_iters_warm: 10
+  emd_weight: 0.0             # OFF: measured worse on 5-finger hands (thumb pinned at its
+                              # limit 69% of frames at 3.0 vs 17% at 0) and on fr3v2_leaphand
+                              # (mean gripper corr +0.374 -> +0.514). See README stage 5.
+  grip_scale_gain: 6.0
+  grip_scale_strength: 0.2
+  init_ee_pos_weight: 100.0
+  init_ee_rot_weight: 10.0
+  init_epochs: 2000           # CAP on the frame-0 init IK, which early-stops once it
+                              # converges, so a seeded arm uses a fraction of it. Sized for
+                              # the worst case: a cross-arm target (no shared joint names,
+                              # e.g. UR7e vs Panda) starts ~640 mm away and needs ~1000. At
+                              # 200 it was truncated, leaving the arm 119 mm off in a
+                              # visibly wrong posture.
+  joint_weight: 1.0           # joint-limit hinge
+  pen_weight: 10.0            # self-penetration
+  per_frame_epochs: 30        # SGD epochs per frame
+  smooth: 10                  # temporal moving-average window (1 = off)
+  weight: 0.1                 # chamfer direction weight (dir_wts)
+  skip_existing: true
+
+# ── 6. RoboGS render + composite ─────────────────────────────────
+rendering.render_cei_episode:
+  composite_only: false       # true = reuse rendered frames, redo only export+composite
+  frames_scratch: /tmp/spaces_frames
+                              # Render the ~2 PNGs per frame to POD-LOCAL disk and copy only
+                              # the mp4s to the shared volume. A 316-frame episode writes 632
+                              # files / 46 MB, and every one crosses the mount twice (written
+                              # by the rasteriser, read back by ffmpeg): measured on the
+                              # cluster that is 16-18 s of export and 30-33 s of composite
+                              # against 0.3 s and 4.4 s on local disk.
+                              # TRADE-OFF: the frames no longer land on the shared volume, so
+                              # --composite_only cannot resume and post-hoc frame studies
+                              # (post-hoc frame studies) have nothing to read. Set to null,
+                              # or add keep_frames: true, when you need them.
+  keep_frames: false
+  relight: true               # false = composite without matching lightness
+  relight_reference: robot    # what the lightness is matched TO. robot = the pixels the
+                             # real robot occupied (the thing being replaced). scene =
+                             # everything outside the mask, which sounds albedo-free but
+                             # asks the robot to be as bright as the ROOM: measured on a
+                             # DROID episode room=126 vs render=140 gave gain 0.971 where
+                             # 0.70 was needed, so it removed almost none of the error
+                             # (mean |err| 34.6 vs 38.3 for no correction); robot -> 6.0.
+  relight_fit: meanstd       # gain+offset: matches contrast as well as level. Best in
+                             # 83/100 (episode,camera,target) cases and on every target
+                             # (mean |err| 22.9 vs 33.9 for a pure gain). Use percentile
+                             # if shadow detail matters more: meanstd's negative offset
+                             # can clip dark render pixels to black (it warns).
+  relight_mode: luma          # luma = one gain (keeps the robot's colour); rgb = also white balance
+  relight_percentile: 50.0    # 50 = median lightness; 90 matches lit surfaces
+  relight_clamp: 5.0          # gain confined to [1/5, 5]; raise if the log says CLAMPED
+  relight_frames: 24          # frames sampled to estimate the one per-clip gain
+  # The orchestrator passes these itself, so they are NOT settable here:
+  #   aligned_root camera composite episode_json export_video ext_json 
+  #   in_root inpainted_mp4 output_dir python robogs_jobs_dir robogs_root 
+  #   target
+  bind_pose: null             # null -> the target case default
+  mask_dilate: 0              # grow it by N px
+  mask_hard: false            # binarise the composite mask
+  mask_source: alpha          # alpha | luminance | urdf
+  mask_threshold: 6           # luminance cutoff
+  render_output_frame: robot  # robot (fitter matrix) | scene (MJCF->COLMAP bridge)

@@ -1,0 +1,64 @@
+{
+  "frame_convention": {
+    "parent": "panda_link8",
+    "child": "robotiq_arg2f_base_link",
+    "transform": "T_child_in_parent"
+  },
+  "droid_data_evidence": {
+    "verified_transform": "T_wrist_camera_in_droid_gripper_frame",
+    "h5_fields": [
+      "observation/camera_extrinsics/11744905_left_gripper_offset",
+      "observation/camera_extrinsics/11744905_right_gripper_offset"
+    ],
+    "left_mean_xyz_euler_xyz": [
+      -0.07964493,
+      0.03995454,
+      0.01261243,
+      -0.33272541,
+      0.00297082,
+      -1.58565992
+    ],
+    "right_mean_xyz_euler_xyz": [
+      -0.07805763,
+      -0.02663287,
+      0.02182701,
+      -0.33595295,
+      -0.01083836,
+      -1.57662492
+    ],
+    "note": "These fields verify the wrist camera pose in the DROID gripper frame. DROID composes full wrist camera extrinsics as change_pose_frame(gripper_offset, robot_state/cartesian_position). They do not by themselves identify whether the DROID gripper frame is panda_link8, robotiq_arg2f_base_link, or a TCP/control frame."
+  },
+  "candidates": {
+    "peter_direct": {
+      "source": "assets/franka_robotiq/upstream/peterdavidfagan_franka_robotiq/franka_robotiq_description/urdf/robot.urdf.xacro",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "verified_against_droid_data": false,
+      "note": "Public reference mounts Robotiq directly to panda_link8."
+    },
+    "soibkhon_adapter": {
+      "source": "assets/franka_robotiq/references/soibkhon_robotiq_mounted_on_panda.urdf.xacro",
+      "xyz": [
+        0.0,
+        0.0,
+        0.051
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        -0.7853
+      ],
+      "verified_against_droid_data": false,
+      "note": "Composes panda_link8 -> cylinder_link (0,0,0.025, yaw -0.7853) and cylinder_link -> robotiq_arg2f_base_link (0,0,0.026)."
+    }
+  },
+  "recommended_usage": "For the current DROID/CEI wrist pipeline, root gripper-only fitting in the DROID gripper frame and initialize from T_wrist_camera_in_droid_gripper_frame. Do not assume either panda_link8 mounting candidate is data-consistent without an additional calibration from droid_gripper_frame to panda_link8 or robotiq_arg2f_base_link."
+}

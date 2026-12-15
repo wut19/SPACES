@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "mjcf": "../../mjcf/ur7e_xhand.xml",
+  "initial_pose": "../initial_poses/ur7e_xhand_initial.npy",
+  "trajectory": "../trajectories/ur7e_xhand.npy",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+    "xhand_right_hand_thumb_bend_joint",
+    "xhand_right_hand_thumb_rota_joint1",
+    "xhand_right_hand_thumb_rota_joint2",
+    "xhand_right_hand_index_bend_joint",
+    "xhand_right_hand_index_joint1",
+    "xhand_right_hand_index_joint2",
+    "xhand_right_hand_mid_joint1",
+    "xhand_right_hand_mid_joint2",
+    "xhand_right_hand_ring_joint1",
+    "xhand_right_hand_ring_joint2",
+    "xhand_right_hand_pinky_joint1",
+    "xhand_right_hand_pinky_joint2"
+  ],
+  "semantic_groups": [
+    {
+      "id": 1,
+      "name": "base_link_inertia",
+      "driver_body": "base_link_inertia",
+      "items": [
+        {
+          "body": "base_link_inertia",
+          "geoms": [
+            "base_link_inertia_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "shoulder_link",
+      "driver_body": "shoulder_link",
+      "items": [
+        {
+          "body": "shoulder_link",
+          "geoms": [
+            "shoulder_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "upper_arm_link",
+      "driver_body": "upper_arm_link",
+      "items": [
+        {
+          "body": "upper_arm_link",
+          "geoms": [
+            "upper_arm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "forearm_link",
+      "driver_body": "forearm_link",
+      "items": [
+        {
+          "body": "forearm_link",
+          "geoms": [
+            "forearm_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "wrist_1_link",
+      "driver_body": "wrist_1_link",
+      "items": [
+        {
+          "body": "wrist_1_link",
+          "geoms": [
+            "wrist_1_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "wrist_2_link",
+      "driver_body": "wrist_2_link",
+      "items": [
+        {
+          "body": "wrist_2_link",
+          "geoms": [
+            "wrist_2_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "wrist_3_link",
+      "driver_body": "wrist_3_link",
+      "items": [
+        {
+          "body": "wrist_3_link",
+          "geoms": [
+            "wrist_3_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "xhand_right_hand_link",
+      "driver_body": "xhand_right_hand_link",
+      "items": [
+        {
+          "body": "ur7e_xhand_connector",
+          "geoms": [
+            "ur7e_xhand_connector_visual"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_link",
+          "geoms": [
+            "xhand_right_hand_link_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_ee_link",
+          "geoms": [
+            "xhand_right_hand_ee_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "xhand_right_hand_thumb_bend_link",
+      "driver_body": "xhand_right_hand_thumb_bend_link",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_bend_link",
+          "geoms": [
+            "xhand_right_hand_thumb_bend_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "xhand_right_hand_thumb_rota_link1",
+      "driver_body": "xhand_right_hand_thumb_rota_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_rota_link1",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "xhand_right_hand_thumb_rota_link2",
+      "driver_body": "xhand_right_hand_thumb_rota_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_thumb_rota_link2",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_thumb_rota_tip",
+          "geoms": [
+            "xhand_right_hand_thumb_rota_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "xhand_right_hand_index_bend_link",
+      "driver_body": "xhand_right_hand_index_bend_link",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_bend_link",
+          "geoms": [
+            "xhand_right_hand_index_bend_link_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "xhand_right_hand_index_rota_link1",
+      "driver_body": "xhand_right_hand_index_rota_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_rota_link1",
+          "geoms": [
+            "xhand_right_hand_index_rota_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "xhand_right_hand_index_rota_link2",
+      "driver_body": "xhand_right_hand_index_rota_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_index_rota_link2",
+          "geoms": [
+            "xhand_right_hand_index_rota_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_index_rota_tip",
+          "geoms": [
+            "xhand_right_hand_index_rota_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "xhand_right_hand_mid_link1",
+      "driver_body": "xhand_right_hand_mid_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_mid_link1",
+          "geoms": [
+            "xhand_right_hand_mid_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "xhand_right_hand_mid_link2",
+      "driver_body": "xhand_right_hand_mid_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_mid_link2",
+          "geoms": [
+            "xhand_right_hand_mid_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_mid_tip",
+          "geoms": [
+            "xhand_right_hand_mid_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "xhand_right_hand_ring_link1",
+      "driver_body": "xhand_right_hand_ring_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_ring_link1",
+          "geoms": [
+            "xhand_right_hand_ring_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "xhand_right_hand_ring_link2",
+      "driver_body": "xhand_right_hand_ring_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_ring_link2",
+          "geoms": [
+            "xhand_right_hand_ring_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_ring_tip",
+          "geoms": [
+            "xhand_right_hand_ring_tip_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "xhand_right_hand_pinky_link1",
+      "driver_body": "xhand_right_hand_pinky_link1",
+      "items": [
+        {
+          "body": "xhand_right_hand_pinky_link1",
+          "geoms": [
+            "xhand_right_hand_pinky_link1_visual_0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "xhand_right_hand_pinky_link2",
+      "driver_body": "xhand_right_hand_pinky_link2",
+      "items": [
+        {
+          "body": "xhand_right_hand_pinky_link2",
+          "geoms": [
+            "xhand_right_hand_pinky_link2_visual_0"
+          ]
+        },
+        {
+          "body": "xhand_right_hand_pinky_tip",
+          "geoms": [
+            "xhand_right_hand_pinky_tip_visual_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "initial_pose_csv": "2dgs_todo/ur7e_xhand/ur7e_xhand_joint_angles_20260812_222539_797627.csv"
+  },
+  "mount_estimate": {
+    "connection": "connector",
+    "hand_mount_offset_xyz_m": [
+      0.0,
+      0.0,
+      -0.018
+    ],
+    "hand_root_pos_m": [
+      0.0,
+      0.0,
+      0.0173849999607
+    ],
+    "hand_mount_rpy_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "connector_shape": "round",
+    "connector_radius_m": 0.0315,
+    "connector_height_m": 0.0353849999607,
+    "basis": "ur_xhand-style cylinder sized to the 63 mm arm endpoint flange"
+  }
+}

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPACES data viewer</title>
+<style>
+  :root { --bg:#f4f5f7; --panel:#fff; --line:#d9dce1; --text:#1d2329; --muted:#6a737d;
+          --ok:#1a7f37; --bad:#c62828; --warn:#b26a00; --accent:#2f6fde; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.4 system-ui, sans-serif; color:var(--text); background:var(--bg);
+         display:flex; flex-direction:column; height:100vh; }
+  header { display:flex; gap:12px; align-items:center; padding:8px 12px; background:var(--panel);
+           border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header b { font-size:15px; }
+  select, input, button { font:inherit; }
+  button { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:4px; padding:2px 8px; }
+  button:hover { background:#eef2f8; }
+  #summary { color:var(--muted); }
+  main { flex:1; display:flex; min-height:0; }
+  #side { width:330px; display:flex; flex-direction:column; border-right:1px solid var(--line);
+          background:var(--panel); }
+  #filters { padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; border-bottom:1px solid var(--line); }
+  #filters input { grid-column:1 / span 2; }
+  #list { flex:1; overflow:auto; }
+  .row { padding:5px 8px; border-bottom:1px solid #eef0f2; cursor:pointer; display:flex;
+         justify-content:space-between; gap:6px; }
+  .row:hover { background:#f2f6fc; }
+  .row.sel { background:#dfe9fb; }
+  .badge { font-size:11px; padding:0 5px; border-radius:8px; border:1px solid; white-space:nowrap; }
+  .b-ok { color:var(--ok); border-color:var(--ok); }
+  .b-bad { color:var(--bad); border-color:var(--bad); }
+  .b-warn { color:var(--warn); border-color:var(--warn); }
+  .b-mute { color:var(--muted); border-color:var(--line); }
+  #view { flex:1; overflow:auto; padding:10px 14px; }
+  #title { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:6px; }
+  #title h2 { margin:0; font-size:16px; }
+  #transport { position:sticky; top:-10px; z-index:5; background:var(--bg); padding:6px 0;
+               display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #slider { flex:1; min-width:200px; }
+  #toggles label { margin-right:10px; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns:110px 1fr 1fr; gap:6px; align-items:start; margin-bottom:6px; }
+  .rowlabel { font-weight:600; padding-top:4px; }
+  .rowlabel small { display:block; font-weight:400; color:var(--muted); }
+  .cell { position:relative; background:#000; aspect-ratio:4/3; border-radius:3px; overflow:hidden; }
+  .cell video, .cell canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .cell canvas { pointer-events:none; }
+  .cell .cap { position:absolute; left:4px; top:2px; color:#fff; font-size:11px; text-shadow:0 0 3px #000; }
+  .cell.missing::after { content:"not available"; color:#aaa; position:absolute; inset:0;
+                         display:flex; align-items:center; justify-content:center; }
+  .hidden { display:none !important; }
+  #plots { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+  .plot { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:6px; }
+  .plot h4 { margin:0 0 4px; font-size:12px; }
+  .plot canvas { width:100%; height:150px; display:block; }
+  .vals { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:0 10px;
+          font:11px/1.35 ui-monospace, monospace; margin-top:4px; }
+  .vals span i { display:inline-block; width:9px; height:9px; margin-right:4px; vertical-align:-1px; }
+  #info { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:8px; }
+  .card h4 { margin:0 0 6px; font-size:12px; }
+  .card table { border-collapse:collapse; width:100%; font-size:12px; }
+  .card td { padding:1px 4px; border-bottom:1px solid #f0f1f3; vertical-align:top; }
+  .card td:first-child { color:var(--muted); white-space:nowrap; }
+  #empty { color:var(--muted); padding:40px; text-align:center; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:3px; padding:0 4px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <b>SPACES data viewer</b>
+  <label>view <select id="mode"><option value="data">source vs generated</option>
+    <option value="eval">policy eval rollouts</option></select></label>
+  <label>dataset <select id="ds"></select></label>
+  <label id="target_label">target <select id="target"></select></label>
+  <button id="reload" title="re-read the filter report and replay results">reload</button>
+  <span id="summary"></span>
+  <span style="margin-left:auto;color:var(--muted)"><kbd>space</kbd> play <kbd>←</kbd><kbd>→</kbd> frame
+    <kbd>j</kbd><kbd>k</kbd> episode</span>
+</header>
+<main>
+  <div id="side">
+    <div id="filters">
+      <select id="f_task"><option value="">all tasks</option></select>
+      <select id="f_filter"><option value="">filter: all</option><option value="kept">kept (both cams)</option>
+        <option value="flagged">flagged (any cam)</option></select>
+      <select id="f_replay"><option value="">replay: all</option><option value="ok">replay success</option>
+        <option value="fail">replay failure</option><option value="video">has replay video</option></select>
+      <span id="count" style="color:var(--muted);align-self:center"></span>
+      <input id="f_text" placeholder="search episode name">
+      <label class="evalonly hidden"><input type="checkbox" id="f_video" checked> with a video</label>
+      <select id="f_outcome" class="evalonly hidden"><option value="">all outcomes</option>
+        <option value="anyok">success in some run</option><option value="allfail">failed in every run</option></select>
+    </div>
+    <div id="list"></div>
+  </div>
+  <div id="view">
+    <div id="evalview" class="hidden">
+      <div id="evaltitle"></div>
+      <div id="evalruns" class="card" style="margin:6px 0"></div>
+      <div style="margin:6px 0;display:flex;gap:8px;align-items:center">
+        <button id="e_play">▶ play all from start</button><button id="e_pause">❚❚ pause all</button>
+        <label>speed <select id="e_speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+        <span style="color:var(--muted)">each clip also has its own controls; rollouts stop at the first success or after 30 s</span>
+      </div>
+      <div id="evalgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:10px"></div>
+    </div>
+    <div id="empty">Pick a dataset and an episode.</div>
+    <div id="episode" class="hidden">
+      <div id="title"></div>
+      <div id="transport">
+        <button id="play">▶ play</button>
+        <button id="prev">◀</button><button id="next">▶</button>
+        <input type="range" id="slider" min="0" max="0" value="0">
+        <span id="frame" style="font-family:monospace;min-width:110px"></span>
+        <label>speed <select id="speed"><option>0.25</option><option>0.5</option>
+          <option selected>1</option><option>2</option></select></label>
+        <label><input type="checkbox" id="loop" checked> loop</label>
+        <div id="toggles" style="width:100%">
+          <label><input type="checkbox" data-row="source" checked> source</label>
+          <label><input type="checkbox" id="ov_sam3"> SAM 3 mask</label>
+          <label><input type="checkbox" id="ov_gt"> ground-truth mask</label>
+          <span id="ov_legend" style="color:var(--muted);margin-right:10px">(<span style="color:#e22">■</span> SAM 3 only
+            <span style="color:#2b2">■</span> truth only <span style="color:#db0">■</span> both)</span>
+          <label><input type="checkbox" data-row="generated" checked> generated</label>
+          <label><input type="checkbox" data-row="robot"> robot-only render</label>
+          <label><input type="checkbox" data-row="inpainted"> inpainted background</label>
+          <label><input type="checkbox" data-row="replay"> replay (eval scene)</label>
+          <label><input type="checkbox" data-row="wrist"> source wrist camera</label>
+        </div>
+      </div>
+      <div id="rows"></div>
+      <div id="plots"></div>
+      <div id="info"></div>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const S = { name: null, target: null, rows: [], shown: [], ep: null, meta: null,
+            frame: 0, n: 1, fps: 15, playing: false, last: 0, panels: [], masks: {} };
+const TASK_COLORS = { cube_in_bowl: "#2f6fde", stack_cubes: "#1a7f37", can_on_plate: "#b26a00" };
+
+async function api(path) {
+  const r = await fetch(path);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+const fileUrl = (key) => "/file/" + key.split("/").map(encodeURIComponent).join("/");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (v) => typeof v === "number" ? (Math.abs(v) >= 100 || Number.isInteger(v) ? String(v) : v.toFixed(3)) : esc(JSON.stringify(v));
+
+function setHash() {
+  const p = new URLSearchParams();
+  if (S.name) p.set("ds", S.name);
+  if (S.target) p.set("target", S.target);
+  if (S.ep) p.set("ep", S.ep);
+  history.replaceState(null, "", "#" + p.toString());
+}
+const hashParams = () => new URLSearchParams(location.hash.slice(1));
+
+async function init() {
+  const d = await api("/api/datasets");
+  const sel = $("ds");
+  sel.innerHTML = d.datasets.map((n) => `<option>${esc(n)}</option>`).join("");
+  const want = hashParams().get("ds");
+  const pref = ["sim_franka"].find((n) => d.datasets.includes(n));
+  sel.value = d.datasets.includes(want) ? want : (pref || d.datasets[0] || "");
+  sel.onchange = () => loadDataset(sel.value).catch(showError);
+  $("target").onchange = () => loadEpisodes($("target").value).catch(showError);
+  $("reload").onclick = () => loadEpisodes(S.target, true).catch(showError);
+  for (const id of ["f_task", "f_filter", "f_replay"]) $(id).onchange = renderList;
+  $("f_text").oninput = renderList;
+  S.mode = hashParams().get("mode") === "eval" ? "eval" : "data";
+  applyModeUI();
+  if (sel.value) await loadDataset(sel.value);
+}
+
+async function loadDataset(name) {
+  S.name = name;
+  $("summary").textContent = "loading…";
+  const d = await api(`/api/dataset?name=${encodeURIComponent(name)}`);
+  const t = $("target");
+  t.innerHTML = d.targets.map((x) => `<option>${esc(x)}</option>`).join("");
+  const want = hashParams().get("target");
+  t.value = d.targets.includes(want) ? want : d.targets[0];
+  S.target = t.value;
+  if (S.mode === "eval") return loadEvals(name);
+  await loadEpisodes(t.value);
+}
+
+async function loadEpisodes(target, refresh = false) {
+  S.target = target;
+  $("summary").textContent = "loading episodes…";
+  const d = await api(`/api/episodes?name=${encodeURIComponent(S.name)}&target=${encodeURIComponent(target)}` +
+                      (refresh ? "&refresh=1" : ""));
+  S.rows = d.episodes;
+  const s = d.summary;
+  const chain = d.chain.length > 1 ? ` · demos, masks, backgrounds from ${d.chain[d.chain.length - 1]}` : "";
+  $("summary").textContent = `${s.episodes} episodes · ${s.flagged} with a flagged camera · replay ` +
+    (s.replayed ? `${s.replay_success}/${s.replayed}` : "none") + chain;
+  const tasks = [...new Set(S.rows.map((r) => r.task))].sort();
+  $("f_task").innerHTML = '<option value="">all tasks</option>' + tasks.map((x) => `<option>${esc(x)}</option>`).join("");
+  renderList();
+  const want = hashParams().get("ep");
+  const first = S.rows.find((r) => r.ep === want) || S.shown[0];
+  if (first) openEpisode(first.ep);
+}
+
+function rowBadges(r) {
+  let b = "";
+  if (r.replay) b += r.replay.success ? '<span class="badge b-ok">replay ✓</span>' : '<span class="badge b-bad">replay ✗</span>';
+  for (const c of ["ext1", "ext2"]) {
+    const f = r.filter[c];
+    if (f && f.length) b += ` <span class="badge b-warn" title="${esc(f.join(", "))}">${c} flagged</span>`;
+  }
+  return b;
+}
+
+function renderList() {
+  if (S.mode === "eval") { if (S.ev) renderEvalList(); return; }
+  const task = $("f_task").value, fl = $("f_filter").value, rp = $("f_replay").value;
+  const text = $("f_text").value.trim().toLowerCase();
+  S.shown = S.rows.filter((r) => {
+    const flagged = Object.values(r.filter).some((x) => x && x.length);
+    if (task && r.task !== task) return false;
+    if (fl === "kept" && flagged) return false;
+    if (fl === "flagged" && !flagged) return false;
+    if (rp === "ok" && !(r.replay && r.replay.success)) return false;
+    if (rp === "fail" && !(r.replay && !r.replay.success)) return false;
+    if (rp === "video" && !r.replay_video) return false;
+    return !text || r.ep.toLowerCase().includes(text);
+  });
+  $("count").textContent = `${S.shown.length} shown`;
+  $("list").innerHTML = S.shown.map((r) =>
+    `<div class="row${r.ep === S.ep ? " sel" : ""}" data-ep="${esc(r.ep)}">
+       <span style="color:${TASK_COLORS[r.task] || "inherit"}">${esc(r.ep)}${r.replay_video ? " 🎞" : ""}</span>
+       <span>${rowBadges(r)}</span></div>`).join("");
+  for (const el of $("list").children) el.onclick = () => openEpisode(el.dataset.ep);
+}
+
+function stepEpisode(d) {
+  if (S.mode === "eval") {
+    const ls = S.shownLay || [], i = ls.findIndex((l) => `${l.task}_${l.seed}` === S.lay);
+    const l = ls[Math.min(Math.max(i + d, 0), ls.length - 1)];
+    if (l) openLayout(`${l.task}_${l.seed}`);
+    return;
+  }
+  const i = S.shown.findIndex((r) => r.ep === S.ep);
+  const r = S.shown[Math.min(Math.max(i + d, 0), S.shown.length - 1)];
+  if (r && r.ep !== S.ep) openEpisode(r.ep);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+  if (S.mode === "eval") {
+    if (e.key === " ") { e.preventDefault(); const vs = evalVideos(); (vs.some((v) => !v.paused) ? $("e_pause") : $("e_play")).click(); }
+    else if (e.key === "j") stepEpisode(1);
+    else if (e.key === "k") stepEpisode(-1);
+    return;
+  }
+  if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); seek(S.frame - 1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); seek(S.frame + 1); }
+  else if (e.key === "j") stepEpisode(1);
+  else if (e.key === "k") stepEpisode(-1);
+});
+
+const ROWS = [
+  { id: "source", label: "Source", sub: "Franka + Robotiq", cams: ["ext1", "ext2"], key: (c) => "source_" + c },
+  { id: "generated", label: "Generated", sub: "SPACES composite", cams: ["ext1", "ext2"], key: (c) => "generated_" + c },
+  { id: "robot", label: "Robot only", sub: "target render", cams: ["ext1", "ext2"], key: (c) => "robot_" + c },
+  { id: "inpainted", label: "Background", sub: "ProPainter", cams: ["ext1", "ext2"], key: (c) => "inpainted_" + c },
+  { id: "replay", label: "Replay", sub: "eval scene, open loop", cams: ["ext1", "ext2"], key: (c) => "replay_" + c, fps: true, offset: -1 },
+  { id: "wrist", label: "Wrist", sub: "source", cams: ["wrist"], key: () => "source_wrist" },
+];
+const PALETTE = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2",
+                 "#7f7f7f", "#bcbd22", "#17becf", "#393b79", "#ad494a", "#637939", "#7b4173",
+                 "#3182bd", "#e6550d", "#31a354", "#756bb1"];
+
+async function openEpisode(ep) {
+  pause();
+  S.ep = ep;
+  setHash();
+  for (const el of $("list").children) el.classList.toggle("sel", el.dataset.ep === ep);
+  $("empty").classList.add("hidden");
+  $("episode").classList.remove("hidden");
+  $("title").innerHTML = `<h2>${esc(ep)}</h2><span style="color:var(--muted)">loading…</span>`;
+  const m = await api(`/api/episode?name=${encodeURIComponent(S.name)}&target=${encodeURIComponent(S.target)}&ep=${encodeURIComponent(ep)}`);
+  if (S.ep !== ep) return;
+  S.meta = m; S.n = Math.max(1, m.num_frames); S.fps = m.fps || 15; S.frame = 0; S.masks = {}; S.drawn = -1;
+  $("slider").max = S.n - 1;
+  const row = S.rows.find((r) => r.ep === ep) || { filter: {}, replay: null };
+  $("title").innerHTML = `<h2>${esc(ep)}</h2>${rowBadges(row)}<span>“${esc(m.prompt || "")}”</span>` +
+    `<span style="color:var(--muted)">${S.n} frames @ ${S.fps} fps · target ${esc(m.target)}` +
+    (m.origin !== m.dataset ? ` · source from ${esc(m.origin)}` : "") + `</span>`;
+  buildRows(m);
+  buildPlots(m);
+  buildInfo(m);
+  adaptToKind(m);
+  applyToggles();
+  seek(0);
+}
+
+// Native demonstrations (spaces.sim.collect_robot) and target-robot replays (spaces.sim.record)
+// have only the robot's own videos: no Franka source, render, background or masks.
+function adaptToKind(m) {
+  const native = m.kind !== "spaces_composite";
+  const g = document.querySelector('#rows .grid[data-row="generated"] .rowlabel');
+  if (g) g.innerHTML = native ? `Robot<small>${m.kind === "native_robot_demo" ? "native demo (scripted expert)" : "replayed trajectory"}</small>`
+                              : "Generated<small>SPACES composite</small>";
+  const sl = document.querySelector('#rows .grid[data-row="source"] .rowlabel');
+  if (sl) sl.innerHTML = `Source<small>${m.source_robot && m.source_robot !== "franka_robotiq"
+                                         ? esc(m.source_robot) : "Franka + Robotiq"}</small>`;
+  for (const cb of document.querySelectorAll("#toggles input[data-row]")) {
+    const only = ["source", "robot", "inpainted", "replay", "wrist"].includes(cb.dataset.row);
+    cb.parentElement.classList.toggle("hidden", native && only);
+    if (native && only) cb.checked = false;
+    if (cb.dataset.row === "generated") { if (native) cb.checked = true; cb.nextSibling.textContent = native ? " robot video" : " generated"; }
+  }
+  $("ov_legend").classList.toggle("hidden", native);
+  for (const id of ["ov_sam3", "ov_gt"]) {
+    $(id).parentElement.classList.toggle("hidden", native);
+    if (native) $(id).checked = false;
+  }
+  if (!native && !S.wasComposite) {
+    for (const cb of document.querySelectorAll('#toggles input[data-row="source"]')) cb.checked = true;
+  }
+  S.wasComposite = !native;
+}
+
+function buildRows(m) {
+  S.panels = [];
+  $("rows").innerHTML = "";
+  for (const r of ROWS) {
+    const g = document.createElement("div");
+    g.className = "grid"; g.dataset.row = r.id;
+    g.innerHTML = `<div class="rowlabel">${r.label}<small>${r.sub}</small></div>`;
+    const cams = r.cams.length === 1 ? [r.cams[0], null] : r.cams;
+    for (const c of cams) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      const key = c && m.media[r.key(c)];
+      if (!key) { cell.classList.add(c ? "missing" : "hidden"); g.appendChild(cell); continue; }
+      const v = document.createElement("video");
+      v.muted = true; v.preload = "auto"; v.playsInline = true; v.src = fileUrl(key);
+      v.onerror = () => cell.classList.add("missing");
+      v.addEventListener("loadedmetadata", () => syncPanel(S.panels.find((p) => p.v === v), true));
+      cell.appendChild(v);
+      const p = { v, row: r.id, cam: c, fps: !!r.fps, offset: r.offset || 0, canvas: null };
+      if (r.id === "source" && c !== "wrist") {
+        p.canvas = document.createElement("canvas");
+        p.canvas.width = 640; p.canvas.height = 480;
+        cell.appendChild(p.canvas);
+      }
+      cell.insertAdjacentHTML("beforeend", `<span class="cap">${c}</span>`);
+      S.panels.push(p);
+      g.appendChild(cell);
+    }
+    $("rows").appendChild(g);
+  }
+}
+
+function applyToggles() {
+  for (const cb of document.querySelectorAll("#toggles input[data-row]")) {
+    const g = document.querySelector(`#rows .grid[data-row="${cb.dataset.row}"]`);
+    if (g) g.classList.toggle("hidden", !cb.checked);
+  }
+  if ($("ov_sam3").checked || $("ov_gt").checked) preloadMasks();
+  S.drawn = -1;
+  drawMasks(Math.round(S.frame));
+}
+for (const cb of document.querySelectorAll("#toggles input")) cb.onchange = applyToggles;
+
+// ── time mapping and playback ───────────────────────────────────────────────
+function panelTime(p, f) {
+  const v = p.v;
+  if (p.fps || !isFinite(v.duration) || !v.duration) return Math.max(0, f + p.offset + 0.5) / S.fps;
+  return Math.min(v.duration, (f + 0.5) / S.n * v.duration);
+}
+function panelRate(p) {
+  const sp = parseFloat($("speed").value);
+  if (p.fps || !isFinite(p.v.duration) || !p.v.duration) return sp;
+  return sp * (p.v.duration * S.fps / S.n);
+}
+function syncPanel(p, force) {
+  if (!p || p.v.readyState < 1) return;
+  const t = panelTime(p, S.frame);
+  const visible = !p.v.closest(".grid").classList.contains("hidden");
+  if (!visible) { if (!p.v.paused) p.v.pause(); return; }
+  if (S.playing) {
+    if (t >= p.v.duration - 0.02) { if (!p.v.paused) p.v.pause(); return; }   // shorter clip: hold last frame
+    p.v.playbackRate = panelRate(p);
+    if (force || Math.abs(p.v.currentTime - t) > 2 / S.fps) p.v.currentTime = t;
+    if (p.v.paused) p.v.play().catch(() => {});
+  } else {
+    if (!p.v.paused) p.v.pause();
+    if (force || Math.abs(p.v.currentTime - t) > 0.25 / S.fps) p.v.currentTime = t;
+  }
+}
+function updateUI() {
+  const f = Math.round(S.frame);
+  $("slider").value = f;
+  $("frame").textContent = `frame ${f} / ${S.n - 1}`;
+  drawPlots(f);
+  drawMasks(f);
+}
+function seek(f) {
+  S.frame = Math.min(Math.max(Math.round(f), 0), S.n - 1);
+  for (const p of S.panels) syncPanel(p, true);
+  updateUI();
+}
+function play() {
+  if (!S.meta) return;
+  if (S.frame >= S.n - 1) S.frame = 0;
+  S.playing = true; S.last = performance.now();
+  $("play").textContent = "❚❚ pause";
+  for (const p of S.panels) syncPanel(p, true);
+}
+function pause() {
+  if (!S.playing) return;
+  S.playing = false;
+  $("play").textContent = "▶ play";
+  seek(Math.round(S.frame));
+}
+function togglePlay() { S.playing ? pause() : play(); }
+$("play").onclick = togglePlay;
+$("prev").onclick = () => { pause(); seek(S.frame - 1); };
+$("next").onclick = () => { pause(); seek(S.frame + 1); };
+$("slider").oninput = (e) => { pause(); seek(+e.target.value); };
+$("speed").onchange = () => { for (const p of S.panels) syncPanel(p, false); };
+
+function tick(ts) {
+  if (S.playing) {
+    S.frame += (ts - S.last) / 1000 * S.fps * parseFloat($("speed").value);
+    if (S.frame > S.n - 1) {
+      if ($("loop").checked) { S.frame = 0; for (const p of S.panels) syncPanel(p, true); }
+      else { S.frame = S.n - 1; pause(); }
+    }
+    for (const p of S.panels) syncPanel(p, false);
+    updateUI();
+  }
+  S.last = ts;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// ── mask overlays (SAM 3 red, ground truth green; overlap shows yellow) ─────
+const pad5 = (i) => String(i).padStart(5, "0");
+function maskImage(kind, cam, f) {
+  const dir = S.meta && S.meta.masks[`${kind}_${cam}`];
+  if (!dir) return null;
+  const k = `${kind}_${cam}_${f}`;
+  if (!S.masks[k]) {
+    const img = new Image();
+    img.onload = () => { if (Math.round(S.frame) === f) { S.drawn = -1; drawMasks(f); } };
+    img.src = fileUrl(`${dir}/${pad5(f)}.png`);
+    S.masks[k] = img;
+  }
+  return S.masks[k];
+}
+function preloadMasks() {
+  for (const cam of ["ext1", "ext2"]) for (let f = 0; f < S.n; f++) {
+    if ($("ov_sam3").checked) maskImage("sam3", cam, f);
+    if ($("ov_gt").checked) maskImage("gt", cam, f);
+  }
+}
+const scratch = document.createElement("canvas");
+function maskBits(img, w, h) {
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  scratch.width = w; scratch.height = h;
+  const x = scratch.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0, w, h);
+  return x.getImageData(0, 0, w, h).data;
+}
+function drawMasks(f) {
+  if (S.drawn === f) return;
+  S.drawn = f;
+  const on = { sam3: $("ov_sam3").checked, gt: $("ov_gt").checked };
+  for (const p of S.panels) {
+    if (!p.canvas) continue;
+    const w = p.canvas.width, h = p.canvas.height, ctx = p.canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    const s = on.sam3 ? maskBits(maskImage("sam3", p.cam, f), w, h) : null;
+    const g = on.gt ? maskBits(maskImage("gt", p.cam, f), w, h) : null;
+    if (!s && !g) continue;
+    const out = ctx.createImageData(w, h), o = out.data;
+    for (let i = 0; i < o.length; i += 4) {
+      const a = s && s[i] > 127, b = g && g[i] > 127;
+      if (!a && !b) continue;
+      if (a && b) { o[i] = 255; o[i + 1] = 215; o[i + 2] = 0; }        // both: yellow
+      else if (a) { o[i] = 255; o[i + 1] = 40; o[i + 2] = 40; }        // SAM 3 only: red
+      else { o[i] = 40; o[i + 1] = 220; o[i + 2] = 40; }               // ground truth only: green
+      o[i + 3] = 120;
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+}
+
+// ── joint trajectories ──────────────────────────────────────────────────────
+function buildPlots(m) {
+  const groups = [];
+  const sq = m.source_qpos.filter(Boolean), tq = m.target_qpos.filter(Boolean);
+  const short = (n) => n.replace(/^(xhand_right_hand_|dex3_right_hand_)/, "").replace(/_joint$/, "");
+  const na = (m.source_arm_joints || []).length;
+  if (sq.length && na) {
+    // a dexterous source: its own joints (arm, hand) and its measured closure
+    const sj = m.source_joints;
+    groups.push({ title: "source arm (rad)", names: sj.slice(0, na), data: sq.map((q) => q.slice(0, na)) });
+    groups.push({ title: "source hand (rad)", names: sj.slice(na).map(short), data: sq.map((q) => q.slice(na)) });
+    const sc = (m.source_closure || []).filter((v) => v !== null && v !== undefined);
+    if (sc.length === sq.length)
+      groups.push({ title: "source hand closure (0 open, 1 closed)", names: ["closure"], data: sc.map((v) => [v]) });
+  } else if (sq.length) {
+    groups.push({ title: "source arm (rad)", names: m.source_joints.slice(0, 7), data: sq.map((q) => q.slice(0, 7)) });
+    groups.push({ title: "source gripper", names: m.source_joints.slice(7, 8), data: sq.map((q) => q.slice(7, 8)) });
+  }
+  if (tq.length) {
+    const tj = m.target_joints;
+    const armSet = new Set(m.target_arm_joints && m.target_arm_joints.length ? m.target_arm_joints
+                                                                          : tj.filter((n) => !n.startsWith("xhand")));
+    const ia = tj.map((n, i) => i).filter((i) => armSet.has(tj[i])), ih = tj.map((n, i) => i).filter((i) => !armSet.has(tj[i]));
+    const native = m.kind !== "spaces_composite";
+    const who = native ? "robot" : "target";
+    groups.push({ title: `${who} arm, measured (rad)`, names: ia.map((i) => tj[i]), data: tq.map((q) => ia.map((i) => q[i])) });
+    groups.push({ title: `${who} hand, measured (rad)`, names: ih.map((i) => short(tj[i])), data: tq.map((q) => ih.map((i) => q[i])) });
+    const ta = (m.target_action || []).filter(Boolean);
+    if (native && ta.length === tq.length) {
+      groups.push({ title: "arm, commanded (action)", names: ia.map((i) => tj[i]), data: ta.map((q) => ia.map((i) => q[i])) });
+      groups.push({ title: "hand, commanded (action)", names: ih.map((i) => short(tj[i])), data: ta.map((q) => ih.map((i) => q[i])) });
+    }
+  }
+  S.plots = groups;
+  $("plots").innerHTML = groups.map((g, k) =>
+    `<div class="plot"><h4>${esc(g.title)}</h4><canvas id="plot${k}"></canvas><div class="vals" id="vals${k}"></div></div>`).join("");
+  for (const g of S.plots) g.static = null;
+}
+function drawPlots(f) {
+  (S.plots || []).forEach((g, k) => {
+    const c = $("plot" + k);
+    if (!c) return;
+    const w = c.clientWidth * devicePixelRatio, h = c.clientHeight * devicePixelRatio;
+    if (!g.static || g.static.width !== w) {
+      c.width = w; c.height = h;
+      const off = document.createElement("canvas"); off.width = w; off.height = h;
+      const x = off.getContext("2d");
+      const flat = g.data.flat().filter(Number.isFinite);
+      let lo = Math.min(...flat), hi = Math.max(...flat);
+      if (hi - lo < 1e-6) { lo -= 1; hi += 1; }
+      const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+      g.y = (v) => h - (v - lo) / (hi - lo) * h;
+      g.x = (i) => i / Math.max(1, g.data.length - 1) * w;
+      x.strokeStyle = "#e3e6ea"; x.lineWidth = 1;
+      if (lo < 0 && hi > 0) { x.beginPath(); x.moveTo(0, g.y(0)); x.lineTo(w, g.y(0)); x.stroke(); }
+      g.names.forEach((_, j) => {
+        x.strokeStyle = PALETTE[j % PALETTE.length]; x.lineWidth = 1.3 * devicePixelRatio;
+        x.beginPath();
+        g.data.forEach((row, i) => (i ? x.lineTo(g.x(i), g.y(row[j])) : x.moveTo(g.x(i), g.y(row[j]))));
+        x.stroke();
+      });
+      x.fillStyle = "#6a737d"; x.font = `${10 * devicePixelRatio}px sans-serif`;
+      x.fillText(hi.toFixed(2), 2, 11 * devicePixelRatio); x.fillText(lo.toFixed(2), 2, h - 3);
+      g.static = off;
+    }
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, w, h); ctx.drawImage(g.static, 0, 0);
+    const i = Math.min(f, g.data.length - 1);
+    ctx.strokeStyle = "#000"; ctx.lineWidth = devicePixelRatio;
+    ctx.beginPath(); ctx.moveTo(g.x(i), 0); ctx.lineTo(g.x(i), h); ctx.stroke();
+    const row = g.data[i] || [];
+    $("vals" + k).innerHTML = g.names.map((n, j) =>
+      `<span><i style="background:${PALETTE[j % PALETTE.length]}"></i>${esc(n)} ${Number.isFinite(row[j]) ? row[j].toFixed(3) : "–"}</span>`).join("");
+  });
+}
+window.addEventListener("resize", () => { for (const g of S.plots || []) g.static = null; drawPlots(Math.round(S.frame)); });
+
+// ── verdicts ────────────────────────────────────────────────────────────────
+function table(obj, skip = []) {
+  if (!obj) return '<span style="color:var(--muted)">none</span>';
+  return "<table>" + Object.entries(obj).filter(([k, v]) => !skip.includes(k) && v !== null && v !== undefined)
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${Array.isArray(v) ? esc(v.join(", ") || "—") :
+      (typeof v === "object" ? esc(JSON.stringify(v)) : fmt(v))}</td></tr>`).join("") + "</table>";
+}
+function buildInfo(m) {
+  const cards = [];
+  const sim = m.sim || {};
+  const native = m.kind !== "spaces_composite";
+  cards.push(["Episode", table({ dataset: m.dataset, kind: m.kind, robot: native ? m.target : undefined,
+    source_from: native ? undefined : m.origin, task: sim.task, prompt: m.prompt,
+    seed: sim.seed, frames: m.num_frames, fps: m.fps, shadows: sim.shadows, layout: sim.layout })]);
+  if (native && sim.success_info) cards.push(["Task check at the end", table(sim.success_info)]);
+  if (native && sim.expert) cards.push(["Scripted expert", table(sim.expert)]);
+  if (!native) {
+    for (const c of ["ext1", "ext2"]) {
+      const f = m.filter[c];
+      const verdict = !f ? "not in the filter report" : (f.reasons && f.reasons.length ? "FLAGGED" : "kept");
+      cards.push([`Filter · ${c} · ${verdict}`, table(f)]);
+    }
+    for (const c of ["ext1", "ext2"]) cards.push([`SAM 3 / ProPainter vs ground truth · ${c}`,
+      table(m.qa[c], ["episode", "ep", "camera"])]);
+    cards.push(["Replay in the evaluation scene", table(m.replay, ["episode", "task", "seed"])]);
+  }
+  $("info").innerHTML = cards.map(([h, b]) => `<div class="card"><h4>${esc(h)}</h4>${b}</div>`).join("");
+}
+
+// ── policy eval rollouts ────────────────────────────────────────────────────
+S.mode = "data"; S.ev = null; S.lay = null;
+function applyModeUI() {
+  $("mode").value = S.mode;
+  for (const el of document.querySelectorAll(".evalonly")) el.classList.toggle("hidden", S.mode !== "eval");
+  for (const id of ["f_filter", "f_replay", "target_label", "reload"]) $(id).classList.toggle("hidden", S.mode === "eval");
+  $("episode").classList.add("hidden"); $("evalview").classList.add("hidden"); $("empty").classList.remove("hidden");
+}
+function setMode(mode) {
+  S.mode = mode;
+  applyModeUI();
+  pause();
+  for (const p of S.panels) p.v.pause();
+  (mode === "eval" ? loadEvals(S.name) : loadEpisodes(S.target)).catch(showError);
+}
+function showError(e) {
+  $("summary").innerHTML = `<span style="color:var(--bad)">error: ${esc(e.message)} — is the viewer still running? reload the page to retry</span>`;
+}
+async function loadEvals(name) {
+  $("summary").textContent = "loading eval runs…";
+  $("list").innerHTML = "";
+  S.ev = await api(`/api/evals?name=${encodeURIComponent(name)}`);
+  if (!S.ev.runs.length) { $("summary").textContent = `no policy eval runs under ${name}_eval`; return; }
+  $("summary").textContent = S.ev.runs.map((r) => `${r.run}: ${r.summary.success}/${r.summary.episodes}`).join(" · ");
+  const tasks = [...new Set(S.ev.layouts.map((l) => l.task))].sort();
+  $("f_task").innerHTML = '<option value="">all tasks</option>' + tasks.map((x) => `<option>${esc(x)}</option>`).join("");
+  renderEvalList();
+  const want = hashParams().get("layout");
+  const first = S.ev.layouts.find((l) => `${l.task}_${l.seed}` === want) || S.shownLay[0];
+  if (first) openLayout(`${first.task}_${first.seed}`);
+}
+function layoutBadges(l) {
+  return S.ev.runs.map((r) => {
+    const x = l.runs[r.run];
+    if (!x) return "";
+    const cls = x.error ? "b-mute" : (x.success ? "b-ok" : "b-bad");
+    return `<span class="badge ${cls}" title="${esc(r.run)}">${esc(r.run.replace("policy_", ""))} ${x.success ? "✓" : "✗"}${x.video ? " 🎞" : ""}</span>`;
+  }).join(" ");
+}
+function renderEvalList() {
+  const task = $("f_task").value, text = $("f_text").value.trim().toLowerCase();
+  const vid = $("f_video").checked, out = $("f_outcome").value;
+  S.shownLay = S.ev.layouts.filter((l) => {
+    const rs = Object.values(l.runs);
+    if (task && l.task !== task) return false;
+    if (vid && !rs.some((x) => x.video)) return false;
+    if (out === "anyok" && !rs.some((x) => x.success)) return false;
+    if (out === "allfail" && rs.some((x) => x.success)) return false;
+    return !text || `${l.task}_${l.seed}`.includes(text);
+  });
+  $("count").textContent = `${S.shownLay.length} layouts`;
+  $("list").innerHTML = S.shownLay.map((l) => {
+    const k = `${l.task}_${l.seed}`;
+    return `<div class="row${k === S.lay ? " sel" : ""}" data-lay="${esc(k)}" style="flex-direction:column">
+      <span style="color:${TASK_COLORS[l.task] || "inherit"}">${esc(l.task)} · seed ${esc(l.seed)}</span>
+      <span>${layoutBadges(l)}</span></div>`;
+  }).join("");
+  for (const el of $("list").children) el.onclick = () => openLayout(el.dataset.lay);
+}
+function outcome(x) {
+  if (!x) return "not evaluated";
+  if (x.error) return "error: " + x.error;
+  if (x.success) return `success at step ${x.first_success_step} (${(x.first_success_step / 15).toFixed(1)} s)`;
+  const fi = x.final_info || {};
+  const flags = Object.entries(fi).filter(([k]) => k !== "success").map(([k, v]) => `${k}=${v}`).join(", ");
+  return `failed after ${x.steps} steps · ${flags}`;
+}
+function openLayout(k) {
+  S.lay = k;
+  const p = new URLSearchParams(location.hash.slice(1)); p.set("mode", "eval"); p.set("ds", S.name); p.set("layout", k);
+  history.replaceState(null, "", "#" + p.toString());
+  for (const el of $("list").children) el.classList.toggle("sel", el.dataset.lay === k);
+  const l = S.ev.layouts.find((x) => `${x.task}_${x.seed}` === k);
+  $("empty").classList.add("hidden"); $("episode").classList.add("hidden"); $("evalview").classList.remove("hidden");
+  $("evaltitle").innerHTML = `<h2 style="margin:0">${esc(l.task)} · layout seed ${esc(l.seed)}</h2>`;
+  $("evalruns").innerHTML = "<h4>Runs (success / episodes, per task)</h4><table>" + S.ev.runs.map((r) =>
+    `<tr><td>${esc(r.run)}</td><td>${r.summary.success}/${r.summary.episodes}</td><td>${esc(Object.entries(r.summary.per_task || {})
+      .map(([t, v]) => `${t} ${v.success}/${v.episodes}`).join(" · "))}</td><td>${r.videos} videos saved</td></tr>`).join("") + "</table>";
+  $("evalgrid").innerHTML = S.ev.runs.map((r) => {
+    const x = l.runs[r.run];
+    const body = x && x.video
+      ? `<video controls muted preload="auto" src="${fileUrl(x.video)}" style="width:100%;display:block;background:#000"></video>`
+      : `<div style="padding:30px;color:var(--muted);text-align:center">no video saved for this rollout<br>(the eval records the first 3 layouts of each task)</div>`;
+    const cls = !x ? "b-mute" : (x.success ? "b-ok" : "b-bad");
+    return `<div class="card"><h4>${esc(r.run)} <span class="badge ${cls}">${x && x.success ? "success" : "fail"}</span></h4>
+      ${body}<div style="margin-top:4px;color:var(--muted)">${esc(outcome(x))}</div></div>`;
+  }).join("");
+  watchEvalVideos();
+  applyEvalSpeed();
+}
+function evalVideos() { return [...document.querySelectorAll("#evalgrid video")]; }
+const MEDIA_ERR = { 1: "aborted", 2: "network error", 3: "decode error (codec not supported by this browser?)",
+                    4: "format not supported / file not served" };
+async function explainFailure(v) {
+  const note = document.createElement("div");
+  note.style.cssText = "color:var(--bad);margin-top:4px;word-break:break-all";
+  let why = MEDIA_ERR[v.error && v.error.code] || "unknown error";
+  try {
+    const r = await fetch(v.src, { headers: { Range: "bytes=0-15" } });
+    why += ` · server answered ${r.status} ${r.headers.get("content-type") || ""}`;
+    if (!r.ok) why += ` ${(await r.text()).slice(0, 200)}`;
+  } catch (e) { why += ` · request failed: ${e.message}`; }
+  note.textContent = `could not play: ${why} · ${decodeURIComponent(v.src.split("/file/")[1] || v.src)}`;
+  v.after(note);
+}
+function watchEvalVideos() { for (const v of evalVideos()) v.addEventListener("error", () => explainFailure(v), { once: true }); }
+function applyEvalSpeed() { for (const v of evalVideos()) v.playbackRate = parseFloat($("e_speed").value); }
+$("e_play").onclick = () => { for (const v of evalVideos()) { v.currentTime = 0; v.play().catch(() => {}); } applyEvalSpeed(); };
+$("e_pause").onclick = () => { for (const v of evalVideos()) v.pause(); };
+$("e_speed").onchange = applyEvalSpeed;
+$("mode").onchange = () => setMode($("mode").value);
+for (const id of ["f_video", "f_outcome"]) $(id).onchange = () => S.mode === "eval" && renderEvalList();
+
+init().catch(showError);
+</script>
+</body>
+</html>

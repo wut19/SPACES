@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="franka_robotiq">
+  <!-- Self-contained Franka Panda arm plus Robotiq 2F-85 gripper. -->
+  <!-- Franka meshes from franka_ros/franka_description; Robotiq meshes from assets/robotiq_2f_85. -->
+  <link name="panda_link0">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link0.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link0.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link1">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link1.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link2">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link2.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link3">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link3.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link3.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link4">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link4.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link4.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link5">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link5.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link5.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link6">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link6.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link6.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="panda_link7">
+    <visual>
+      <geometry>
+        <mesh filename="../meshes/visual/link7.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="../meshes/collision/link7.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="panda_joint1" type="revolute">
+    <origin xyz="0 0 0.333" rpy="0 0 0"/>
+    <parent link="panda_link0"/>
+    <child link="panda_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="87.0" velocity="2.175"/>
+  </joint>
+  <joint name="panda_joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 0"/>
+    <parent link="panda_link1"/>
+    <child link="panda_link2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.7628" upper="1.7628" effort="87.0" velocity="2.175"/>
+  </joint>
+  <joint name="panda_joint3" type="revolute">
+    <origin xyz="0 -0.316 0" rpy="1.57079632679 0 0"/>
+    <parent link="panda_link2"/>
+    <child link="panda_link3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="87.0" velocity="2.175"/>
+  </joint>
+  <joint name="panda_joint4" type="revolute">
+    <origin xyz="0.0825 0 0" rpy="1.57079632679 0 0"/>
+    <parent link="panda_link3"/>
+    <child link="panda_link4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.0718" upper="-0.0698" effort="87.0" velocity="2.175"/>
+  </joint>
+  <joint name="panda_joint5" type="revolute">
+    <origin xyz="-0.0825 0.384 0" rpy="-1.57079632679 0 0"/>
+    <parent link="panda_link4"/>
+    <child link="panda_link5"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="12.0" velocity="2.61"/>
+  </joint>
+  <joint name="panda_joint6" type="revolute">
+    <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+    <parent link="panda_link5"/>
+    <child link="panda_link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.0175" upper="3.7525" effort="12.0" velocity="2.61"/>
+  </joint>
+  <joint name="panda_joint7" type="revolute">
+    <origin xyz="0.088 0 0" rpy="1.57079632679 0 0"/>
+    <parent link="panda_link6"/>
+    <child link="panda_link7"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="12.0" velocity="2.61"/>
+  </joint>
+  <link name="panda_link8"/>
+  <joint name="panda_joint8" type="fixed">
+    <origin xyz="0 0 0.107" rpy="0 0 0"/>
+    <parent link="panda_link7"/>
+    <child link="panda_link8"/>
+  </joint>
+  <joint name="panda_link8_to_robotiq_base" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="panda_link8"/>
+    <child link="robotiq_arg2f_base_link"/>
+  </joint>
+  <link name="robotiq_arg2f_base_link">
+      <inertial>
+        <origin rpy="0 0 0" xyz="8.625E-08 -4.6583E-06 0.03145"/>
+        <mass value="0.22652"/>
+        <inertia ixx="0.00020005" ixy="-4.2442E-10" ixz="-2.9069E-10" iyy="0.00017832" iyz="-3.4402E-08" izz="0.00013478"/>
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_base_link.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_base_link.stl"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="left_outer_knuckle">
+      <inertial>
+          <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
+          <mass value="0.00853198276973456" />
+          <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="left_outer_finger">
+      <inertial>
+          <origin xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385" rpy="0 0 0" />
+          <mass value="0.022614240507152" />
+          <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="left_inner_finger">
+      <inertial>
+          <origin xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257" rpy="0 0 0" />
+          <mass value="0.0104003125914103" />
+          <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="left_inner_finger_pad">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <box size="0.022 0.00635 0.0375"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.9 0.9 0.9 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <box size="0.022 0.00635 0.0375"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.9 0.0 0.0 1"/>
+        </material>
+      </collision>
+    </link>
+    <link name="left_inner_knuckle">
+      <inertial>
+          <origin xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166" rpy="0 0 0" />
+         <mass value="0.0271177346495152" />
+          <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="right_outer_knuckle">
+      <inertial>
+          <origin xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331" rpy="0 0 0" />
+          <mass value="0.00853198276973456" />
+          <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="right_outer_finger">
+      <inertial>
+          <origin xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385" rpy="0 0 0" />
+          <mass value="0.022614240507152" />
+          <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="right_inner_finger">
+      <inertial>
+          <origin xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257" rpy="0 0 0" />
+          <mass value="0.0104003125914103" />
+          <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <link name="right_inner_finger_pad">
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <box size="0.022 0.00635 0.0375"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.9 0.9 0.9 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <box size="0.022 0.00635 0.0375"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.9 0.0 0.0 1"/>
+        </material>
+      </collision>
+    </link>
+    <link name="right_inner_knuckle">
+      <inertial>
+          <origin xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166" rpy="0 0 0" />
+         <mass value="0.0271177346495152" />
+          <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/visual/robotiq_arg2f_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="">
+          <color rgba="0.1 0.1 0.1 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="../meshes/collision/robotiq_arg2f_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="finger_joint" type="revolute">
+      <origin rpy="0 0 3.14159265359" xyz="0 -0.0306011 0.054904"/>
+      <parent link="robotiq_arg2f_base_link"/>
+      <child link="left_outer_knuckle"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.8" velocity="2.0"/>
+    </joint>
+    <joint name="left_outer_finger_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
+      <parent link="left_outer_knuckle"/>
+      <child link="left_outer_finger"/>
+      <axis xyz="1 0 0"/>
+    </joint>
+    <joint name="left_inner_knuckle_joint" type="revolute">
+      <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+      <origin rpy="0 0 3.14159265359" xyz="0 -0.0127 0.06142"/>
+      <parent link="robotiq_arg2f_base_link"/>
+      <child link="left_inner_knuckle"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.8757" velocity="2.0"/>
+      <mimic joint="finger_joint" multiplier="1" offset="0"/>
+    </joint>
+    <joint name="left_inner_finger_joint" type="revolute">
+      <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
+      <parent link="left_outer_finger"/>
+      <child link="left_inner_finger"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.8757" velocity="2.0"/>
+      <mimic joint="finger_joint" multiplier="-1" offset="0"/>
+    </joint>
+    <joint name="left_inner_finger_pad_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
+      <parent link="left_inner_finger"/>
+      <child link="left_inner_finger_pad"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+    <joint name="right_outer_knuckle_joint" type="revolute">
+      <origin rpy="0 0 0" xyz="0 0.0306011 0.054904"/>
+      <parent link="robotiq_arg2f_base_link"/>
+      <child link="right_outer_knuckle"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.81" velocity="2.0"/>
+      <mimic joint="finger_joint" multiplier="1" offset="0"/>
+    </joint>
+    <joint name="right_outer_finger_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
+      <parent link="right_outer_knuckle"/>
+      <child link="right_outer_finger"/>
+      <axis xyz="1 0 0"/>
+    </joint>
+    <joint name="right_inner_knuckle_joint" type="revolute">
+      <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+      <origin rpy="0 0 0.0" xyz="0 0.0127 0.06142"/>
+      <parent link="robotiq_arg2f_base_link"/>
+      <child link="right_inner_knuckle"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.8757" velocity="2.0"/>
+      <mimic joint="finger_joint" multiplier="1" offset="0"/>
+    </joint>
+    <joint name="right_inner_finger_joint" type="revolute">
+      <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
+      <parent link="right_outer_finger"/>
+      <child link="right_inner_finger"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="1000" lower="0" upper="0.8757" velocity="2.0"/>
+      <mimic joint="finger_joint" multiplier="-1" offset="0"/>
+    </joint>
+    <joint name="right_inner_finger_pad_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
+      <parent link="right_inner_finger"/>
+      <child link="right_inner_finger_pad"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+    <transmission name="finger_joint_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="finger_joint">
+        <hardwareInterface>PositionJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="finger_joint_motor">
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+</robot>

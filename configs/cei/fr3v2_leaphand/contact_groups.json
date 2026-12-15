@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "Thumb against ALL THREE fingers (power grasp) — the same LEAP hand as",
+    "ur7e_leaphand, so the same fix. Verified identical: same contact link names and",
+    "the same zero-pose finger->thumb distances (223 / 248 / 280 mm, spread 57 mm).",
+    "That 57 mm spread across only three fingers is what made this hand the one that",
+    "needed grouping: the index is distinctly the cheapest finger to recruit to the",
+    "thumb's gripper jaw, so pooled matching sent it there and left the middle and",
+    "ring trailing. Hands whose fingers sit evenly around the thumb (ur7e_ruihand,",
+    "spread 16 mm across four) never showed the defect and are deliberately NOT",
+    "grouped — see configs/cei/README.md."
+  ],
+  "groups": {
+    "thumb": ["leaphand_thumb_fingertip"],
+    "fingers": [
+      "leaphand_fingertip",
+      "leaphand_fingertip_2",
+      "leaphand_fingertip_3"
+    ]
+  }
+}

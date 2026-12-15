@@ -1,0 +1,49 @@
+{
+  "hand_joints": [
+    "leaphand_1",
+    "leaphand_0",
+    "leaphand_2",
+    "leaphand_3",
+    "leaphand_5",
+    "leaphand_4",
+    "leaphand_6",
+    "leaphand_7",
+    "leaphand_9",
+    "leaphand_8",
+    "leaphand_10",
+    "leaphand_11",
+    "leaphand_12",
+    "leaphand_13",
+    "leaphand_14",
+    "leaphand_15"
+  ],
+  "arm_joints": [
+    "tidybot_base_x",
+    "tidybot_base_y",
+    "tidybot_base_yaw",
+    "gen3_joint_1",
+    "gen3_joint_2",
+    "gen3_joint_3",
+    "gen3_joint_4",
+    "gen3_joint_5",
+    "gen3_joint_6",
+    "gen3_joint_7"
+  ],
+  "base_joints": [
+    "tidybot_base_x",
+    "tidybot_base_y",
+    "tidybot_base_yaw"
+  ],
+  "arm_home": {
+    "tidybot_base_x": 0.0,
+    "tidybot_base_y": 0.0,
+    "tidybot_base_yaw": 0.0,
+    "gen3_joint_1": 0.248107,
+    "gen3_joint_2": 0.722494,
+    "gen3_joint_3": 2.903663,
+    "gen3_joint_4": -2.049194,
+    "gen3_joint_5": -0.125491,
+    "gen3_joint_6": -0.525666,
+    "gen3_joint_7": 1.631374
+  }
+}

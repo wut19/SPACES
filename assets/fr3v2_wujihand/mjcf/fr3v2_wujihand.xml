@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="fr3v2_wujihand">
+  <compiler angle="radian" meshdir="assets" autolimits="true" balanceinertia="true" />
+  <option integrator="implicitfast" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.15 0.55 0.85 0.0" />
+    </default>
+  </default>
+  <asset>
+    <material name="fr3v2_material" rgba="0.82 0.82 0.80 1" />
+    <material name="ur7e_material" rgba="0.70 0.70 0.70 1" />
+    <material name="leaphand_material" rgba="0.08 0.08 0.08 1" />
+    <material name="ruihand_material" rgba="0.898 0.918 0.929 1" />
+    <material name="xhand_material" rgba="0.792 0.820 0.933 1" />
+    <material name="wujihand_material" rgba="0.16 0.16 0.18 1" />
+    <mesh name="link0_collision_0" file="fr3v2/meshes/collision/link0.stl" />
+    <mesh name="link0_visual_0" file="fr3v2/meshes/visual/link0.obj" />
+    <mesh name="link1_collision_0" file="fr3v2/meshes/collision/link1.stl" />
+    <mesh name="link1_visual_0" file="fr3v2/meshes/visual/link1.obj" />
+    <mesh name="link2_collision_0" file="fr3v2/meshes/collision/link2.stl" />
+    <mesh name="link2_visual_0" file="fr3v2/meshes/visual/link2.obj" />
+    <mesh name="link3_collision_0" file="fr3v2/meshes/collision/link3.stl" />
+    <mesh name="link3_visual_0" file="fr3v2/meshes/visual/link3.obj" />
+    <mesh name="link4_collision_0" file="fr3v2/meshes/collision/link4.stl" />
+    <mesh name="link4_visual_0" file="fr3v2/meshes/visual/link4.obj" />
+    <mesh name="link5_collision_0" file="fr3v2/meshes/collision/link5.stl" />
+    <mesh name="link5_visual_0" file="fr3v2/meshes/visual/link5.obj" />
+    <mesh name="link6_collision_0" file="fr3v2/meshes/collision/link6.stl" />
+    <mesh name="link6_visual_0" file="fr3v2/meshes/visual/link6.obj" />
+    <mesh name="link7_collision_0" file="fr3v2/meshes/collision/link7.stl" />
+    <mesh name="link7_visual_0" file="fr3v2/meshes/visual/link7.obj" />
+    <mesh name="wujihand_r_index_finger_distal_visual_0" file="wujihand/r_index_finger_distal.STL" />
+    <mesh name="wujihand_r_index_finger_middle_visual_0" file="wujihand/r_index_finger_middle.STL" />
+    <mesh name="wujihand_r_index_finger_proximal_abd_visual_0" file="wujihand/r_index_finger_proximal_abd.STL" />
+    <mesh name="wujihand_r_index_finger_proximal_visual_0" file="wujihand/r_index_finger_proximal.STL" />
+    <mesh name="wujihand_r_middle_finger_distal_visual_0" file="wujihand/r_middle_finger_distal.STL" />
+    <mesh name="wujihand_r_middle_finger_middle_visual_0" file="wujihand/r_middle_finger_middle.STL" />
+    <mesh name="wujihand_r_middle_finger_proximal_abd_visual_0" file="wujihand/r_middle_finger_proximal_abd.STL" />
+    <mesh name="wujihand_r_middle_finger_proximal_visual_0" file="wujihand/r_middle_finger_proximal.STL" />
+    <mesh name="wujihand_r_mount_visual_0" file="wujihand/r_mount.STL" />
+    <mesh name="wujihand_r_pinky_distal_visual_0" file="wujihand/r_pinky_distal.STL" />
+    <mesh name="wujihand_r_pinky_middle_visual_0" file="wujihand/r_pinky_middle.STL" />
+    <mesh name="wujihand_r_pinky_proximal_abd_visual_0" file="wujihand/r_pinky_proximal_abd.STL" />
+    <mesh name="wujihand_r_pinky_proximal_visual_0" file="wujihand/r_pinky_proximal.STL" />
+    <mesh name="wujihand_r_ring_finger_distal_visual_0" file="wujihand/r_ring_finger_distal.STL" />
+    <mesh name="wujihand_r_ring_finger_middle_visual_0" file="wujihand/r_ring_finger_middle.STL" />
+    <mesh name="wujihand_r_ring_finger_proximal_abd_visual_0" file="wujihand/r_ring_finger_proximal_abd.STL" />
+    <mesh name="wujihand_r_ring_finger_proximal_visual_0" file="wujihand/r_ring_finger_proximal.STL" />
+    <mesh name="wujihand_r_thumb_distal_visual_0" file="wujihand/r_thumb_distal.STL" />
+    <mesh name="wujihand_r_thumb_middle_visual_0" file="wujihand/r_thumb_middle.STL" />
+    <mesh name="wujihand_r_thumb_proximal_abd_visual_0" file="wujihand/r_thumb_proximal_abd.STL" />
+    <mesh name="wujihand_r_thumb_proximal_visual_0" file="wujihand/r_thumb_proximal.STL" />
+    <mesh name="wujihand_r_wrist_visual_0" file="wujihand/r_wrist.STL" />
+  </asset>
+  <worldbody>
+    <light name="top" pos="0 0 2" mode="trackcom" />
+    <body name="base">
+      <body name="link0">
+        <inertial pos="-0.0172 0.0004 0.0745" mass="2.3966" fullinertia="0.009 0.0115 0.0085 0 0.002 0" />
+        <geom name="link0_visual_0" type="mesh" mesh="link0_visual_0" class="visual" material="fr3v2_material" />
+        <geom name="link0_collision_0" type="mesh" mesh="link0_collision_0" class="collision" />
+        <body name="link0_accelerometer_top" pos="-0.017402 -0.007872 0.04715" quat="-3.67320510335e-06 0.999999999993 0 -0" />
+        <body name="link0_accelerometer_bottom" pos="-0.019739 0.0015506 0.05075" quat="0.707105482511 0 0 -0.707108079859" />
+        <body name="link1" pos="0 0 0.333">
+          <joint name="joint1" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+          <inertial pos="-0.00458 0.027016 -0.0618" mass="2.4377" fullinertia="0.02324 0.02146 0.0055 0.000333 -0.000676 0.003739" />
+          <geom name="link1_visual_0" type="mesh" mesh="link1_visual_0" class="visual" material="fr3v2_material" />
+          <geom name="link1_collision_0" type="mesh" mesh="link1_collision_0" class="collision" />
+          <body name="link1_accelerometer_top" pos="0.017402 -0.093352 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 -0.707108079855 0.707105482506" />
+          <body name="link1_accelerometer_bottom" pos="0.01974 -0.08975 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+          <body name="link2" quat="0.707106781187 -0.707106781187 0 0">
+            <joint name="joint2" type="hinge" axis="0 0 1" range="-1.83609001667 1.83609001667" damping="0.003" />
+            <inertial pos="0.004541 -0.180691 -0.010479" mass="2.2375" fullinertia="0.019026 0.00566 0.017114 0.001241 0.000499 -0.001804" />
+            <geom name="link2_visual_0" type="mesh" mesh="link2_visual_0" class="visual" material="fr3v2_material" />
+            <geom name="link2_collision_0" type="mesh" mesh="link2_collision_0" class="collision" />
+            <body name="link2_accelerometer_top" pos="0.017403 -0.11515 0.00787" quat="-2.59734346696e-06 -2.59735300756e-06 0.707108079855 0.707105482506" />
+            <body name="link2_accelerometer_bottom" pos="0.019737 -0.11875 -0.00155" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" />
+            <body name="link3" pos="0 -0.316 0" quat="0.707106781187 0.707106781187 0 0">
+              <joint name="joint3" type="hinge" axis="0 0 1" range="-2.90074001667 2.90074001667" damping="0.003" />
+              <inertial pos="0.08254 0.019082 0.042027" mass="2.193082" fullinertia="0.010225 0.012398 0.006877 0.001144 0.003497 0.002156" />
+              <geom name="link3_visual_0" type="mesh" mesh="link3_visual_0" class="visual" material="fr3v2_material" />
+              <geom name="link3_collision_0" type="mesh" mesh="link3_collision_0" class="collision" />
+              <body name="link3_accelerometer_top" pos="0.065099 0.077352 -0.00787" quat="0.707105482511 -0.707108079859 0 0" />
+              <body name="link3_accelerometer_bottom" pos="0.062769 0.073756 0.00155" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+              <body name="link4" pos="0.0825 0 0" quat="0.707106781187 0.707106781187 0 0">
+                <joint name="joint4" type="hinge" axis="0 0 1" range="-3.07702001667 -0.116937083333" damping="0.003" />
+                <inertial pos="-0.087533 0.096335 0.01012" mass="2.181537" fullinertia="0.008878 0.007628 0.010295 -0.003749 0.001139 -0.00046" />
+                <geom name="link4_visual_0" type="mesh" mesh="link4_visual_0" class="visual" material="fr3v2_material" />
+                <geom name="link4_collision_0" type="mesh" mesh="link4_collision_0" class="collision" />
+                <body name="link4_accelerometer_top" pos="-0.0651 0.046152 -0.00787" quat="-2.59734346696e-06 2.59735300756e-06 0.707108079855 -0.707105482506" />
+                <body name="link4_accelerometer_bottom" pos="-0.062775 0.049753 0.00155" quat="0.499998163397 -0.499999999997 0.499999999997 0.500001836603" />
+                <body name="link5" pos="-0.0825 0.384 0" quat="0.707106781187 -0.707106781187 0 0">
+                  <joint name="joint5" type="hinge" axis="0 0 1" range="-2.87630335 2.87630335" damping="0.003" />
+                  <inertial pos="0.008383 0.01018 -0.053265" mass="2.186881" fullinertia="0.031874 0.029674 0.004751 0.000134 -0.000265 -0.004734" />
+                  <geom name="link5_visual_0" type="mesh" mesh="link5_visual_0" class="visual" material="fr3v2_material" />
+                  <geom name="link5_collision_0" type="mesh" mesh="link5_collision_0" class="collision" />
+                  <body name="link5_accelerometer_top" pos="-0.017363 0.085872 -0.00795" quat="0.707105482511 -0.707108079859 0 0" />
+                  <body name="link5_accelerometer_bottom" pos="-0.019742 0.082275 0.00146" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603" />
+                  <body name="link6" quat="0.707106781187 0.707106781187 0 0">
+                    <joint name="joint6" type="hinge" axis="0 0 1" range="0.43982265 4.62163335" damping="0.003" />
+                    <inertial pos="0.070391 -0.016074 -0.035025" mass="1.579681" fullinertia="0.00286 0.00391 0.00453 -0.000553 -0.000638 -0.00024" />
+                    <geom name="link6_visual_0" type="mesh" mesh="link6_visual_0" class="visual" material="fr3v2_material" />
+                    <geom name="link6_collision_0" type="mesh" mesh="link6_collision_0" class="collision" />
+                    <body name="link7" pos="0.088 0 0" quat="0.707106781187 0.707106781187 0 0">
+                      <joint name="joint7" type="hinge" axis="0 0 1" range="-3.05083335 3.05083335" damping="0.003" />
+                      <inertial pos="-0.009108 0.018151 0.064946" mass="0.694841" fullinertia="0.000899 0.001099 0.000702 0 -1.3e-05 -2.2e-05" />
+                      <geom name="link7_visual_0" type="mesh" mesh="link7_visual_0" class="visual" material="fr3v2_material" />
+                      <geom name="link7_collision_0" type="mesh" mesh="link7_collision_0" class="collision" />
+                      <body name="link8" pos="0 0 0.107">
+                        <body name="wujihand_r_mount" pos="0 0 0" quat="6.12323399574e-17 1 0 0">
+                          <inertial pos="-0.00285955798829 -0.00108266456258 -0.0169824080918" mass="0.069" fullinertia="1.88383383719e-05 2.51546999611e-05 2.40566043668e-05 -4.89630318986e-07 -3.62094690649e-06 -6.20117672158e-07" />
+                          <geom name="wujihand_r_mount_visual_0" type="mesh" mesh="wujihand_r_mount_visual_0" class="visual" material="wujihand_material" />
+                          <geom name="wujihand_r_mount_collision_0" type="mesh" mesh="wujihand_r_mount_visual_0" class="collision" />
+                          <body name="wujihand_r_wrist" pos="0.003 0.00025016 -0.0285" quat="0.999999999966 0 0 8.19949999991e-06">
+                            <inertial pos="-0.00354289960216 -0.00346747236064 -0.0356950477108" mass="0.2323" fullinertia="9.85805046027e-05 0.000154959113329 7.88501370904e-05 -5.2154599592e-07 4.69877332366e-06 -7.30730040342e-06" />
+                            <geom name="wujihand_r_wrist_visual_0" type="mesh" mesh="wujihand_r_wrist_visual_0" class="visual" material="wujihand_material" />
+                            <geom name="wujihand_r_wrist_collision_0" type="mesh" mesh="wujihand_r_wrist_visual_0" class="collision" />
+                            <body name="wujihand_r_thumb_proximal" pos="0.0172101334567 0.00813795777212 -0.016457" quat="0.629431983957 -0.0606504886584 -0.720104608183 0.285633067187">
+                              <joint name="wujihand_r_thumb_cmc_flex" type="hinge" axis="1 0 0" range="-1.187 1.291" />
+                              <inertial pos="0.00085365742995 -0.00195618452656 -0.00731808573221" mass="0.011" fullinertia="8.07001987681e-07 8.07898105946e-07 6.3787801648e-07 -2.76970722044e-08 2.8571196011e-08 -8.77269995534e-09" />
+                              <geom name="wujihand_r_thumb_proximal_visual_0" type="mesh" mesh="wujihand_r_thumb_proximal_visual_0" class="visual" material="wujihand_material" />
+                              <geom name="wujihand_r_thumb_proximal_collision_0" type="mesh" mesh="wujihand_r_thumb_proximal_visual_0" class="collision" />
+                              <body name="wujihand_r_thumb_proximal_abd" pos="0.00024788 -0.00053658 -0.014754" quat="0.934710708791 0.0919289140798 0.342518567098 -0.0233665748436">
+                                <joint name="wujihand_r_thumb_cmc_abd" type="hinge" axis="0 1 0" range="-1.484 0.698" />
+                                <inertial pos="1.27934027459e-05 6.47331010437e-06 -0.0130543616151" mass="0.0336" fullinertia="4.11671493729e-06 4.19675217767e-06 1.23568384429e-06 -5.99297846629e-08 1.30616608491e-08 8.0909513254e-09" />
+                                <geom name="wujihand_r_thumb_proximal_abd_visual_0" type="mesh" mesh="wujihand_r_thumb_proximal_abd_visual_0" class="visual" material="wujihand_material" />
+                                <geom name="wujihand_r_thumb_proximal_abd_collision_0" type="mesh" mesh="wujihand_r_thumb_proximal_abd_visual_0" class="collision" />
+                                <body name="wujihand_r_thumb_middle" pos="0 0 -0.0325" quat="0.959136389867 -0.0122058634753 0.0418765768884 0.279561719194">
+                                  <joint name="wujihand_r_thumb_mcp" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                  <inertial pos="-4.92924283153e-05 4.31168707134e-08 -0.0143055726355" mass="0.0358" fullinertia="4.81959717163e-06 4.92858743739e-06 1.32688022322e-06 -2.57766425883e-10 3.27141642542e-10 5.19951983288e-12" />
+                                  <geom name="wujihand_r_thumb_middle_visual_0" type="mesh" mesh="wujihand_r_thumb_middle_visual_0" class="visual" material="wujihand_material" />
+                                  <geom name="wujihand_r_thumb_middle_collision_0" type="mesh" mesh="wujihand_r_thumb_middle_visual_0" class="collision" />
+                                  <body name="wujihand_r_thumb_distal" pos="-5e-05 0 -0.035">
+                                    <joint name="wujihand_r_thumb_ip" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                    <inertial pos="-1.96899979162e-05 0.000584113313185 -0.0149296905328" mass="0.0159" fullinertia="1.33389005598e-06 1.37313267819e-06 6.878500352e-07 -1.5118799021e-09 9.97976948535e-09 -7.31345395381e-08" />
+                                    <geom name="wujihand_r_thumb_distal_visual_0" type="mesh" mesh="wujihand_r_thumb_distal_visual_0" class="visual" material="wujihand_material" />
+                                    <geom name="wujihand_r_thumb_distal_collision_0" type="mesh" mesh="wujihand_r_thumb_distal_visual_0" class="collision" />
+                                    <body name="wujihand_r_thumb_tip" pos="0 0 -0.02978" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="wujihand_r_index_finger_proximal" pos="0.0226609454742 -0.00332513161729 -0.069975" quat="0.996267343158 -0.0163877276688 -0.069367572641 0.0486925374649">
+                              <joint name="wujihand_r_index_finger_mcp_flex" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                              <inertial pos="1.83161025002e-09 -0.00178136940445 -0.00760138673373" mass="0.0116" fullinertia="9.19684021219e-07 9.07912667641e-07 7.89107764312e-07 5.2824718575e-13 2.26060089847e-13 -9.11687066972e-09" />
+                              <geom name="wujihand_r_index_finger_proximal_visual_0" type="mesh" mesh="wujihand_r_index_finger_proximal_visual_0" class="visual" material="wujihand_material" />
+                              <geom name="wujihand_r_index_finger_proximal_collision_0" type="mesh" mesh="wujihand_r_index_finger_proximal_visual_0" class="collision" />
+                              <body name="wujihand_r_index_finger_proximal_abd" pos="0 -0.001201 -0.0145">
+                                <joint name="wujihand_r_index_finger_mcp_abd" type="hinge" axis="0 1 0" range="-0.698 0.698" />
+                                <inertial pos="8.04675146187e-08 7.30403684728e-07 -0.0187993794551" mass="0.0339" fullinertia="7.0158413388e-06 7.01558877904e-06 9.1448041068e-07 1.13787856175e-10 -1.1906249837e-11 -1.97233402203e-10" />
+                                <geom name="wujihand_r_index_finger_proximal_abd_visual_0" type="mesh" mesh="wujihand_r_index_finger_proximal_abd_visual_0" class="visual" material="wujihand_material" />
+                                <geom name="wujihand_r_index_finger_proximal_abd_collision_0" type="mesh" mesh="wujihand_r_index_finger_proximal_abd_visual_0" class="collision" />
+                                <body name="wujihand_r_index_finger_middle" pos="0 0 -0.0376">
+                                  <joint name="wujihand_r_index_finger_pip" type="hinge" axis="1 0 0" range="-1.047 2.094" />
+                                  <inertial pos="-5.07335390505e-08 -0.000247886788911 -0.0190348353019" mass="0.0212" fullinertia="2.40525408841e-06 2.47626497451e-06 6.54181652504e-07 4.36771620897e-11 -1.01321951276e-11 5.57378703987e-08" />
+                                  <geom name="wujihand_r_index_finger_middle_visual_0" type="mesh" mesh="wujihand_r_index_finger_middle_visual_0" class="visual" material="wujihand_material" />
+                                  <geom name="wujihand_r_index_finger_middle_collision_0" type="mesh" mesh="wujihand_r_index_finger_middle_visual_0" class="collision" />
+                                  <body name="wujihand_r_index_finger_distal" pos="0 0 -0.0295">
+                                    <joint name="wujihand_r_index_finger_dip" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                    <inertial pos="0.000273616411848 -3.02074856552e-05 -0.0121848684419" mass="0.0078" fullinertia="5.38224802904e-07 5.71398964852e-07 2.79172555327e-07 -2.79679442692e-10 -2.55304646318e-08 -2.9232774644e-08" />
+                                    <geom name="wujihand_r_index_finger_distal_visual_0" type="mesh" mesh="wujihand_r_index_finger_distal_visual_0" class="visual" material="wujihand_material" />
+                                    <geom name="wujihand_r_index_finger_distal_collision_0" type="mesh" mesh="wujihand_r_index_finger_distal_visual_0" class="collision" />
+                                    <body name="wujihand_r_index_finger_tip" pos="0 0 -0.02475" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="wujihand_r_middle_finger_proximal" pos="0.000952063839631 -0.00830297561401 -0.07392" quat="0.999841012246 -0.0169519548868 0.00552374244115 -0.000264056433663">
+                              <joint name="wujihand_r_middle_finger_mcp_flex" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                              <inertial pos="1.83161025002e-09 -0.00178136940445 -0.00760138673373" mass="0.0116" fullinertia="9.19684021219e-07 9.07912667641e-07 7.89107764312e-07 5.2824718575e-13 2.2606008985e-13 -9.11687066972e-09" />
+                              <geom name="wujihand_r_middle_finger_proximal_visual_0" type="mesh" mesh="wujihand_r_middle_finger_proximal_visual_0" class="visual" material="wujihand_material" />
+                              <geom name="wujihand_r_middle_finger_proximal_collision_0" type="mesh" mesh="wujihand_r_middle_finger_proximal_visual_0" class="collision" />
+                              <body name="wujihand_r_middle_finger_proximal_abd" pos="0 -0.001201 -0.0145">
+                                <joint name="wujihand_r_middle_finger_mcp_abd" type="hinge" axis="0 1 0" range="-0.698 0.698" />
+                                <inertial pos="8.04675146187e-08 7.30403684728e-07 -0.0187993794551" mass="0.0339" fullinertia="7.0158413388e-06 7.01558877904e-06 9.1448041068e-07 1.13787856175e-10 -1.1906249837e-11 -1.97233402203e-10" />
+                                <geom name="wujihand_r_middle_finger_proximal_abd_visual_0" type="mesh" mesh="wujihand_r_middle_finger_proximal_abd_visual_0" class="visual" material="wujihand_material" />
+                                <geom name="wujihand_r_middle_finger_proximal_abd_collision_0" type="mesh" mesh="wujihand_r_middle_finger_proximal_abd_visual_0" class="collision" />
+                                <body name="wujihand_r_middle_finger_middle" pos="0 0 -0.0376">
+                                  <joint name="wujihand_r_middle_finger_pip" type="hinge" axis="1 0 0" range="-1.047 2.094" />
+                                  <inertial pos="-5.07335390506e-08 -0.000247886788911 -0.0190348353019" mass="0.0212" fullinertia="2.40525408841e-06 2.47626497451e-06 6.54181652504e-07 4.36771620897e-11 -1.01321951276e-11 5.57378703987e-08" />
+                                  <geom name="wujihand_r_middle_finger_middle_visual_0" type="mesh" mesh="wujihand_r_middle_finger_middle_visual_0" class="visual" material="wujihand_material" />
+                                  <geom name="wujihand_r_middle_finger_middle_collision_0" type="mesh" mesh="wujihand_r_middle_finger_middle_visual_0" class="collision" />
+                                  <body name="wujihand_r_middle_finger_distal" pos="0 0 -0.0295">
+                                    <joint name="wujihand_r_middle_finger_dip" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                    <inertial pos="0.000273616411848 -3.02074856552e-05 -0.0121848684419" mass="0.0078" fullinertia="5.38224802904e-07 5.71398964852e-07 2.79172555327e-07 -2.79679442692e-10 -2.55304646318e-08 -2.9232774644e-08" />
+                                    <geom name="wujihand_r_middle_finger_distal_visual_0" type="mesh" mesh="wujihand_r_middle_finger_distal_visual_0" class="visual" material="wujihand_material" />
+                                    <geom name="wujihand_r_middle_finger_distal_collision_0" type="mesh" mesh="wujihand_r_middle_finger_distal_visual_0" class="collision" />
+                                    <body name="wujihand_r_middle_finger_tip" pos="0 0 -0.02475" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="wujihand_r_ring_finger_proximal" pos="-0.0197440917212 -0.00559293621739 -0.0654" quat="0.996897298952 -0.00588524257644 0.0709957916958 -0.0334774076523">
+                              <joint name="wujihand_r_ring_finger_mcp_flex" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                              <inertial pos="1.83161025032e-09 -0.00178136940445 -0.00760138673373" mass="0.0116" fullinertia="9.19684021219e-07 9.07912667641e-07 7.89107764312e-07 5.28247185742e-13 2.26060089821e-13 -9.11687066972e-09" />
+                              <geom name="wujihand_r_ring_finger_proximal_visual_0" type="mesh" mesh="wujihand_r_ring_finger_proximal_visual_0" class="visual" material="wujihand_material" />
+                              <geom name="wujihand_r_ring_finger_proximal_collision_0" type="mesh" mesh="wujihand_r_ring_finger_proximal_visual_0" class="collision" />
+                              <body name="wujihand_r_ring_finger_proximal_abd" pos="0 -0.001201 -0.0145">
+                                <joint name="wujihand_r_ring_finger_mcp_abd" type="hinge" axis="0 1 0" range="-0.698 0.698" />
+                                <inertial pos="8.04675146187e-08 7.30403684728e-07 -0.0187993794551" mass="0.0339" fullinertia="7.0158413388e-06 7.01558877904e-06 9.1448041068e-07 1.13787856175e-10 -1.1906249837e-11 -1.97233402203e-10" />
+                                <geom name="wujihand_r_ring_finger_proximal_abd_visual_0" type="mesh" mesh="wujihand_r_ring_finger_proximal_abd_visual_0" class="visual" material="wujihand_material" />
+                                <geom name="wujihand_r_ring_finger_proximal_abd_collision_0" type="mesh" mesh="wujihand_r_ring_finger_proximal_abd_visual_0" class="collision" />
+                                <body name="wujihand_r_ring_finger_middle" pos="0 0 -0.0376">
+                                  <joint name="wujihand_r_ring_finger_pip" type="hinge" axis="1 0 0" range="-1.047 2.094" />
+                                  <inertial pos="-5.07335390505e-08 -0.000247886788911 -0.0190348353019" mass="0.0212" fullinertia="2.40525408841e-06 2.47626497451e-06 6.54181652504e-07 4.36771620897e-11 -1.01321951276e-11 5.57378703987e-08" />
+                                  <geom name="wujihand_r_ring_finger_middle_visual_0" type="mesh" mesh="wujihand_r_ring_finger_middle_visual_0" class="visual" material="wujihand_material" />
+                                  <geom name="wujihand_r_ring_finger_middle_collision_0" type="mesh" mesh="wujihand_r_ring_finger_middle_visual_0" class="collision" />
+                                  <body name="wujihand_r_ring_finger_distal" pos="0 0 -0.0295">
+                                    <joint name="wujihand_r_ring_finger_dip" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                    <inertial pos="0.000273616411848 -3.02074856552e-05 -0.0121848684419" mass="0.0078" fullinertia="5.38224802904e-07 5.71398964852e-07 2.79172555327e-07 -2.79679442692e-10 -2.55304646318e-08 -2.9232774644e-08" />
+                                    <geom name="wujihand_r_ring_finger_distal_visual_0" type="mesh" mesh="wujihand_r_ring_finger_distal_visual_0" class="visual" material="wujihand_material" />
+                                    <geom name="wujihand_r_ring_finger_distal_collision_0" type="mesh" mesh="wujihand_r_ring_finger_distal_visual_0" class="collision" />
+                                    <body name="wujihand_r_ring_finger_tip" pos="0 0 -0.02475" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="wujihand_r_pinky_proximal" pos="-0.0373510120379 -0.000733757480852 -0.055296" quat="0.98999010935 -0.00638538818975 0.124817717129 -0.0655694112904">
+                              <joint name="wujihand_r_pinky_mcp_flex" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                              <inertial pos="-2.12647665764e-07 -0.0017813564704 -0.0076014490021" mass="0.0116" fullinertia="9.1966404572e-07 9.07907928442e-07 7.89108884464e-07 1.97416924666e-12 -5.47629031711e-12 -9.11609971605e-09" />
+                              <geom name="wujihand_r_pinky_proximal_visual_0" type="mesh" mesh="wujihand_r_pinky_proximal_visual_0" class="visual" material="wujihand_material" />
+                              <geom name="wujihand_r_pinky_proximal_collision_0" type="mesh" mesh="wujihand_r_pinky_proximal_visual_0" class="collision" />
+                              <body name="wujihand_r_pinky_proximal_abd" pos="0 -0.001201 -0.0145" quat="0.999999999836 0 0 1.8136499999e-05">
+                                <joint name="wujihand_r_pinky_mcp_abd" type="hinge" axis="0 1 0" range="-0.698 0.698" />
+                                <inertial pos="1.55646906609e-06 5.45320202996e-07 -0.0167849719553" mass="0.0304" fullinertia="5.37945679676e-06 5.38012309356e-06 8.17709812023e-07 1.1227842735e-10 -1.6416535738e-10 -2.32489803822e-10" />
+                                <geom name="wujihand_r_pinky_proximal_abd_visual_0" type="mesh" mesh="wujihand_r_pinky_proximal_abd_visual_0" class="visual" material="wujihand_material" />
+                                <geom name="wujihand_r_pinky_proximal_abd_collision_0" type="mesh" mesh="wujihand_r_pinky_proximal_abd_visual_0" class="collision" />
+                                <body name="wujihand_r_pinky_middle" pos="0.0001 0 -0.0336" quat="0.999999999836 0 0 -1.8136499999e-05">
+                                  <joint name="wujihand_r_pinky_pip" type="hinge" axis="1 0 0" range="-1.047 2.094" />
+                                  <inertial pos="-3.23236358886e-07 -0.000264490618234 -0.0178806678505" mass="0.0188" fullinertia="1.98647409647e-06 2.05807093166e-06 5.86414432802e-07 4.62365895207e-11 4.73744493482e-12 4.70563185911e-08" />
+                                  <geom name="wujihand_r_pinky_middle_visual_0" type="mesh" mesh="wujihand_r_pinky_middle_visual_0" class="visual" material="wujihand_material" />
+                                  <geom name="wujihand_r_pinky_middle_collision_0" type="mesh" mesh="wujihand_r_pinky_middle_visual_0" class="collision" />
+                                  <body name="wujihand_r_pinky_distal" pos="0 0 -0.0275">
+                                    <joint name="wujihand_r_pinky_dip" type="hinge" axis="1 0 0" range="-1.047 1.57" />
+                                    <inertial pos="0.000273616414031 -3.02074827007e-05 -0.0121848684429" mass="0.0078" fullinertia="5.38224803027e-07 5.71398964736e-07 2.79172555431e-07 -2.79678599158e-10 -2.55304645983e-08 -2.92327743255e-08" />
+                                    <geom name="wujihand_r_pinky_distal_visual_0" type="mesh" mesh="wujihand_r_pinky_distal_visual_0" class="visual" material="wujihand_material" />
+                                    <geom name="wujihand_r_pinky_distal_collision_0" type="mesh" mesh="wujihand_r_pinky_distal_visual_0" class="collision" />
+                                    <body name="wujihand_r_pinky_tip" pos="0 0 -0.02475" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

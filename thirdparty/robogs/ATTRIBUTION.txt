@@ -1,0 +1,23 @@
+ATTRIBUTION AND LICENSE NOTICE FOR thirdparty/robogs
+=====================================================
+
+This directory contains a MODIFIED copy of Robo-GS:
+
+  Robo-GS: A Physics Consistent Spatial-Temporal Model for Robotic Arm
+  with Hybrid Representation
+  Lou et al., 2024. arXiv:2408.14873  (project: robostudioapp.com)
+
+SPACES modifies this component substantially (rendering pipeline, embodiment
+assets, forward-kinematics binding, two-camera single-deform rendering).
+
+LICENSE: The upstream Robo-GS release does not include an explicit open-source
+license. This vendored, modified copy is provided for NONCOMMERCIAL RESEARCH
+REPRODUCIBILITY ONLY. For any use or redistribution beyond noncommercial
+research, please contact the original Robo-GS authors for licensing terms.
+
+This directory also bundles small CUDA/C++ rasterization extensions
+(diff-surfel-rasterization, simple-knn) originating from the 3D Gaussian
+Splatting / Gaussian Surfel research line (Inria/GRAPHDECO), which carry their
+own research-only terms — see the headers in those subdirectories.
+
+See ../../THIRD_PARTY_NOTICES.md for the full third-party license inventory.
