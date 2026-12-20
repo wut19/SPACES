@@ -7,7 +7,7 @@ A Scalable Pipeline for Generalizable Cross-Embodiment Data Synthesis
 </h3>
 
 <p align="center">
-| <a href="#"><b>Paper</b></a> | <a href="#"><b>Project Page</b></a> | <a href="#"><b>Dataset</b></a> | <a href="docs/README.md"><b>Documentation</b></a> |
+| <a href="#"><b>Paper</b></a> | <a href="https://spaces-robot.github.io/"><b>Project Page</b></a> | <a href="https://huggingface.co/datasets/Geoffrey19/xsyn"><b>Dataset</b></a> | <a href="docs/README.md"><b>Documentation</b></a> |
 </p>
 
 ---
